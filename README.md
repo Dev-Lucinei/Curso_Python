@@ -4,44 +4,44 @@ Uma plataforma de aprendizado interativo para Python, construída com Flask.
 
 ## Sumário
 
-*   [Funcionalidades](#funcionalidades)
-*   [Tecnologias Utilizadas](#tecnologias-utilizadas)
-*   [Pré-requisitos](#pré-requisitos)
-*   [Instalação](#instalação)
-*   [Execução](#execução)
-*   [Documentação da API](#documentação-da-api)
-*   [Detalhes da Arquitetura e Implementação](#detalhes-da-arquitetura-e-implementação)
-    *   [Visão Geral e Estrutura Principal](#visão-geral-e-estrutura-principal)
-    *   [Gerenciamento de Dados (Managers)](#gerenciamento-de-dados-managers)
-    *   [Execução Segura de Código do Usuário (`code_executor.py`)](#execução-segura-de-código-do-usuário-code_executorpy)
-    *   Verificação de Exercícios (`api/check-exercise`)
-    *   Estratégia de Testes Automáticos
-    *   Outros Aspectos
-    *   Considerações sobre Escalabilidade
+- [Funcionalidades](#funcionalidades)
+- [Tecnologias Utilizadas](#tecnologias-utilizadas)
+- [Pré-requisitos](#pré-requisitos)
+- [Instalação](#instalação)
+- [Execução](#execução)
+- [Documentação da API](#documentação-da-api)
+- [Detalhes da Arquitetura e Implementação](#detalhes-da-arquitetura-e-implementação)
+    - [Visão Geral e Estrutura Principal](#visão-geral-e-estrutura-principal)
+    - [Gerenciamento de Dados (Managers)](#gerenciamento-de-dados-managers)
+    - [Execução Segura de Código do Usuário (`code_executor.py`)](#execução-segura-de-código-do-usuário-code_executorpy)
+    - Verificação de Exercícios (`api/check-exercise`)
+    - Estratégia de Testes Automáticos
+    - Outros Aspectos
+    - Considerações sobre Escalabilidade
 
 ## Funcionalidades
 
-*   Visualização de cursos e suas respectivas lições.
-*   Conteúdo de lições apresentado de forma clara.
-*   Editor de código integrado para resolução de exercícios.
-*   Execução de código Python submetido pelo usuário.
-*   Verificação automática de exercícios com base em testes predefinidos.
-*   Navegação intuitiva entre cursos, lições e exercícios.
-*   API para interações programáticas (execução de código, verificação de exercícios).
+- Visualização de cursos e suas respectivas lições.
+- Conteúdo de lições apresentado de forma clara.
+- Editor de código integrado para resolução de exercícios.
+- Execução de código Python submetido pelo usuário.
+- Verificação automática de exercícios com base em testes predefinidos.
+- Navegação intuitiva entre cursos, lições e exercícios.
+- API para interações programáticas (execução de código, verificação de exercícios).
 
 ## Tecnologias Utilizadas
 
-*   **Backend:** Python, Flask
-*   **Frontend:** HTML, CSS, JavaScript (implícito pelos templates Flask)
-*   **Armazenamento de Dados:** Arquivos JSON
-*   **Testes:** Pytest
-*   **Outros:** `pathlib`, `logging`, `uuid`
+- **Backend:** Python, Flask
+- **Frontend:** HTML, CSS, JavaScript (implícito pelos templates Flask)
+- **Armazenamento de Dados:** Arquivos JSON
+- **Testes:** Pytest
+- **Outros:** `pathlib`, `logging`, `uuid`
 
 ## Pré-requisitos
 
-*   Python 3.8 ou superior
-*   uv (gerenciador de pacotes Python - recomendado) ou pip
-*   Node.js e npm (para Prettier)
+- Python 3.8 ou superior
+- uv (gerenciador de pacotes Python - recomendado) ou pip
+- Node.js e npm (para Prettier)
 
 ## Instalação
 
@@ -149,31 +149,37 @@ Para mais informações sobre contribuição, veja [CONTRIBUTING.md](CONTRIBUTIN
 ### Documentação Principal
 
 - **[docs/INDEX.md](docs/INDEX.md)** - Índice completo da documentação técnica
+- **[docs/inteligencia-artificial/ementa.md](docs/inteligencia-artificial/ementa.md)** - Ementa do curso Especialista em IA
 - **[docs/ARCHITECTURE_OVERVIEW.md](docs/ARCHITECTURE_OVERVIEW.md)** - Visão geral da arquitetura
 - **[docs/DOCUMENTATION_STANDARDS.md](docs/DOCUMENTATION_STANDARDS.md)** - Padrões de documentação
 
 ### Documentação por Categoria
 
 #### Arquitetura e Design
+
 - [Sistema de Roadmap](docs/architecture/ROADMAP_SYSTEM.md) - Roadmap visual e rastreamento de progresso
 
 #### Guias Práticos
+
 - [Guia do UV](docs/guides/GUIDE_UV_SETUP.md) - Gerenciador de pacotes Python
 - [Migração de Dados](docs/guides/MIGRATION_USER_PROGRESS.md) - Migração de progresso do usuário
 
 #### Refatorações
+
 - [SOLID/DRY - Sistema de Conquistas](docs/refactoring/REFACTOR_ACHIEVEMENTS_SOLID_DRY.md) - Refatoração aplicando princípios SOLID
 - [Remoção de Rota Legada](docs/refactoring/LEGACY_ROUTE_REMOVAL.md) - Elimina código duplicado
 - [ProgressManager](docs/refactoring/REFACTOR_PROGRESS_MANAGER.md) - Proposta de refatoração
 - [Rotas da Aplicação](docs/refactoring/REFACTOR_APP_ROUTES.md) - Proposta de refatoração
 
 #### Implementações
+
 - [Roadmap Implementation](docs/implementation/ROADMAP_IMPLEMENTATION.md) - Sistema de roadmap visual
 - [Exercise Improvements](docs/implementation/EXERCISE_IMPROVEMENTS.md) - Melhorias no sistema de exercícios
 - [Summary](docs/implementation/SUMMARY.md) - Resumo de implementações
 - [Final Summary](docs/implementation/FINAL_SUMMARY.md) - Resumo final completo
 
 #### Manutenção
+
 - [Progress Fix](docs/maintenance/PROGRESS_FIX.md) - Correção do sistema de progresso
 - [Rollback Notes](docs/maintenance/ROLLBACK_NOTES.md) - Notas sobre rollback
 
