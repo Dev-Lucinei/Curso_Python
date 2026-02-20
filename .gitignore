@@ -13,3 +13,4 @@ ENV/
 instance/
 user_progress.json
 .agent/
+projects/data/opal/
