@@ -25,27 +25,14 @@
                     {
                         "id": "ambiente-desenvolvimento",
                         "title": "Ambiente de Desenvolvimento",
-                        "concepts": [
-                            "instalação",
-                            "IDE",
-                            "primeiro programa"
-                        ],
-                        "revisited_in": [
-                            "python-intermediario.ambientes-virtuais"
-                        ]
+                        "concepts": ["instalação", "IDE", "primeiro programa"],
+                        "revisited_in": ["python-intermediario.ambientes-virtuais"]
                     },
                     {
                         "id": "variaveis-tipos",
                         "title": "Variáveis e Tipos de Dados",
-                        "concepts": [
-                            "números",
-                            "strings",
-                            "booleanos"
-                        ],
-                        "revisited_in": [
-                            "python-intermediario.poo",
-                            "python-avancado.metaclasses"
-                        ]
+                        "concepts": ["números", "strings", "booleanos"],
+                        "revisited_in": ["python-intermediario.poo", "python-avancado.metaclasses"]
                     }
                 ]
             },
@@ -55,10 +42,7 @@
                     {
                         "id": "estruturas-controle",
                         "title": "Estruturas de Controle",
-                        "concepts": [
-                            "if/else",
-                            "loops básicos"
-                        ],
+                        "concepts": ["if/else", "loops básicos"],
                         "revisited_in": [
                             "python-intermediario.funcoes-avancadas",
                             "python-avancado.generators"
@@ -67,11 +51,7 @@
                     {
                         "id": "funcoes-basicas",
                         "title": "Funções Básicas",
-                        "concepts": [
-                            "definição",
-                            "parâmetros",
-                            "retorno"
-                        ],
+                        "concepts": ["definição", "parâmetros", "retorno"],
                         "revisited_in": [
                             "python-intermediario.decoradores",
                             "python-avancado.functional"
@@ -85,20 +65,14 @@
                 {
                     "id": "calculadora",
                     "title": "Calculadora Simples",
-                    "concepts": [
-                        "variaveis-tipos",
-                        "funcoes-basicas"
-                    ],
+                    "concepts": ["variaveis-tipos", "funcoes-basicas"],
                     "difficulty": "🐍"
                 }
             ],
             "final": {
                 "id": "jogo-adivinhacao",
                 "title": "Jogo de Adivinhação",
-                "concepts": [
-                    "estruturas-controle",
-                    "funcoes-basicas"
-                ],
+                "concepts": ["estruturas-controle", "funcoes-basicas"],
                 "difficulty": "🐍🐍"
             }
         },
@@ -130,17 +104,9 @@
                     {
                         "id": "poo-fundamentos",
                         "title": "POO Fundamentos",
-                        "concepts": [
-                            "classes",
-                            "objetos",
-                            "herança"
-                        ],
-                        "builds_on": [
-                            "python-basico.variaveis-tipos"
-                        ],
-                        "revisited_in": [
-                            "python-avancado.design-patterns"
-                        ]
+                        "concepts": ["classes", "objetos", "herança"],
+                        "builds_on": ["python-basico.variaveis-tipos"],
+                        "revisited_in": ["python-avancado.design-patterns"]
                     }
                 ]
             }
@@ -217,21 +183,12 @@
                     {
                         "id": "ml-fundamentos",
                         "title": "Fundamentos de Machine Learning",
-                        "concepts": [
-                            "conceitos",
-                            "tipos de aprendizado",
-                            "workflow"
-                        ]
+                        "concepts": ["conceitos", "tipos de aprendizado", "workflow"]
                     },
                     {
                         "id": "ml-ferramentas",
                         "title": "Ecossistema de Data Science",
-                        "concepts": [
-                            "numpy",
-                            "pandas",
-                            "matplotlib",
-                            "scikit-learn"
-                        ]
+                        "concepts": ["numpy", "pandas", "matplotlib", "scikit-learn"]
                     }
                 ]
             }
@@ -241,59 +198,101 @@
     },
     {
         "id": "shell-script",
-        "name": "Shell Script: Automação e Linha de Comando",
-        "short_description": "Domine a linha de comando e aprenda a criar scripts poderosos para automatizar tarefas no Linux/Unix.",
-        "description": "Este curso completo de Shell Script ensina desde os comandos básicos do terminal até a criação de scripts avançados para automação de tarefas. Você aprenderá a manipular arquivos, processar texto, controlar fluxo de execução, trabalhar com variáveis e funções, e criar ferramentas úteis para o dia a dia. Ideal para desenvolvedores, administradores de sistemas e qualquer pessoa que queira aumentar sua produtividade na linha de comando.",
+        "name": "Shell Script: Preparatório LPIC-1 (Tópico 105)",
+        "short_description": "Domine Shell Scripting para a certificação LPIC-1: ambiente, variáveis, condicionais, loops e scripts profissionais.",
+        "description": "Curso preparatório completo para o Tópico 105 da certificação LPIC-1 (Exame 101). Cobre 100% dos objetivos 105.1 (Customize and use the shell environment) e 105.2 (Customize or write simple scripts). Aprenda a personalizar o ambiente Bash, dominar variáveis de ambiente, criar scripts robustos com condicionais, loops, funções e tratamento de sinais. Inclui laboratórios práticos e exercícios no formato da prova.",
         "level": "Intermediário",
-        "duration": "25 horas",
-        "prerequisites": "Conhecimentos básicos de sistemas operacionais Linux/Unix",
+        "duration": "30 horas",
+        "prerequisites": "Conhecimentos básicos de sistemas operacionais Linux/Unix e linha de comando",
         "objectives": [
-            "Dominar os comandos essenciais do terminal Linux/Unix.",
-            "Criar e executar scripts shell para automatizar tarefas repetitivas.",
-            "Manipular arquivos e diretórios através da linha de comando.",
-            "Processar e filtrar texto usando ferramentas como grep, sed e awk.",
-            "Implementar estruturas de controle (if, loops) em scripts.",
-            "Trabalhar com variáveis, arrays e funções em shell script.",
-            "Processar argumentos de linha de comando e entrada do usuário.",
-            "Criar scripts robustos com tratamento de erros.",
-            "Automatizar tarefas de backup, monitoramento e manutenção do sistema."
+            "Personalizar o ambiente Shell (variáveis, aliases, arquivos de configuração) — LPIC-1 105.1.",
+            "Diferenciar login shell vs non-login shell e seus arquivos de inicialização.",
+            "Criar e executar scripts Shell com Shebang, permissões e modos de execução.",
+            "Utilizar variáveis especiais ($?, $0, $#, $@) e argumentos posicionais.",
+            "Implementar testes condicionais (if, test, case) com operadores numéricos, de string e de arquivo.",
+            "Automatizar tarefas com loops (for, while, until) e controle de fluxo (break, continue).",
+            "Criar funções reutilizáveis com variáveis locais e retorno de valores.",
+            "Tratar sinais com trap e usar substituição de comandos $(cmd).",
+            "Estar preparado para responder questões do Tópico 105 no exame LPIC-1."
         ],
         "learning_path": {
             "stage1": {
-                "name": "Fundamentos do Shell",
+                "name": "Módulo 1: O Ambiente Shell (105.1)",
                 "modules": [
                     {
-                        "id": "shell-basico",
-                        "title": "Comandos Básicos e Navegação",
-                        "concepts": [
-                            "terminal",
-                            "navegação",
-                            "manipulação de arquivos"
-                        ]
+                        "id": "lpic1-env-vars",
+                        "title": "Variáveis de Ambiente e Locais",
+                        "concepts": ["export", "unset", "env", "set", "PATH"]
                     },
                     {
-                        "id": "shell-texto",
-                        "title": "Processamento de Texto",
-                        "concepts": [
-                            "grep",
-                            "sed",
-                            "awk",
-                            "pipes"
-                        ]
+                        "id": "lpic1-aliases",
+                        "title": "Aliases e Funções Inline",
+                        "concepts": ["alias", "unalias", "functions", "PS1"]
+                    },
+                    {
+                        "id": "lpic1-config-files",
+                        "title": "Arquivos de Inicialização",
+                        "concepts": [".bashrc", ".profile", "/etc/profile", "login vs non-login"]
                     }
                 ]
             },
             "stage2": {
-                "name": "Programação Shell",
+                "name": "Módulo 2: Fundamentos de Scripting (105.2)",
                 "modules": [
                     {
-                        "id": "shell-scripting",
-                        "title": "Scripts e Automação",
-                        "concepts": [
-                            "variáveis",
-                            "estruturas de controle",
-                            "funções"
-                        ]
+                        "id": "lpic1-script-structure",
+                        "title": "Estrutura de um Script",
+                        "concepts": ["shebang", "echo", "printf", "read", "comentários"]
+                    },
+                    {
+                        "id": "lpic1-execution",
+                        "title": "Execução e Permissões",
+                        "concepts": ["chmod", "./", "source", "$?", "exit"]
+                    }
+                ]
+            },
+            "stage3": {
+                "name": "Módulo 3: Testes Condicionais (105.2)",
+                "modules": [
+                    {
+                        "id": "lpic1-conditionals",
+                        "title": "if, test e Operadores",
+                        "concepts": ["if/elif/else", "test", "-eq", "-f", "-z", "&&", "||"]
+                    },
+                    {
+                        "id": "lpic1-case",
+                        "title": "Estrutura case/esac",
+                        "concepts": ["case", "padrões", "menus interativos"]
+                    }
+                ]
+            },
+            "stage4": {
+                "name": "Módulo 4: Loops e Iteração (105.2)",
+                "modules": [
+                    {
+                        "id": "lpic1-loops",
+                        "title": "for, while e until",
+                        "concepts": ["for", "while", "until", "break", "continue"]
+                    },
+                    {
+                        "id": "lpic1-seq-redirect",
+                        "title": "seq e Redirecionamento em Loops",
+                        "concepts": ["seq", "while read", "redirecionamento"]
+                    }
+                ]
+            },
+            "stage5": {
+                "name": "Módulo 5: Scripts Avançados (105.2)",
+                "modules": [
+                    {
+                        "id": "lpic1-functions",
+                        "title": "Funções e Escopo",
+                        "concepts": ["function", "local", "return", "argumentos"]
+                    },
+                    {
+                        "id": "lpic1-signals-exec",
+                        "title": "Sinais, exec e Substituição",
+                        "concepts": ["trap", "exec", "$(cmd)", "sinais"]
                     }
                 ]
             }
