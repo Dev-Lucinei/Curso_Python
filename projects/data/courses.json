@@ -299,5 +299,24 @@
         },
         "lessons_file": "shell-script/lessons.json",
         "exercises_file": "shell-script/exercises.json"
+    },
+    {
+        "id": "especialista-ia",
+        "name": "Especialista em Inteligência Artificial",
+        "short_description": "Domine IA, Automação, LLMs, RAG e Agentes: do protótipo ao produto final.",
+        "description": "Este curso completo forma profissionais capazes de criar soluções avançadas com Inteligência Artificial. Abrange desde os fundamentos de lógica e Python até arquiteturas complexas de agentes, sistemas RAG, automação com N8N, fine-tuning e governança. O foco é totalmente prático, preparando você para construir e publicar aplicações de IA reais e escaláveis.",
+        "level": "Especialização",
+        "duration": "130+ horas",
+        "prerequisites": "Conhecimentos intermediários de programação (preferencialmente Python).",
+        "objectives": [
+            "Construir automações inteligentes com N8N integrando LLMs e serviços externos.",
+            "Desenvolver aplicações utilizando APIs da OpenAI, explorando Assistentes e Threads.",
+            "Implementar sistemas de RAG, agentes e pipelines avançados com LangChain e LangGraph.",
+            "Utilizar Hugging Face para aplicar modelos pré-treinados e realizar transfer learning.",
+            "Projetar e publicar aplicações web dinâmicas com Lovable, Supabase e React.",
+            "Planejar soluções de IA considerando governança, compliance e legislação (LGPD, AI Act)."
+        ],
+        "lessons_file": "especialista-ia/lessons.json",
+        "exercises_file": "especialista-ia/exercises.json"
     }
 ]

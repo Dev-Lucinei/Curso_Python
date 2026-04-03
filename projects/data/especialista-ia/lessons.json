@@ -1,0 +1,853 @@
+[
+  {
+    "id": "ia-pensamento-computacional",
+    "course_id": "especialista-ia",
+    "title": "Pensamento Computacional e Decomposição",
+    "order": 1,
+    "description": "Entenda os 4 pilares do pensamento computacional e como decompor problemas complexos em passos simples.",
+    "learning_objectives": [
+      "Compreender os pilares: decomposição, reconhecimento de padrões, abstração e algoritmos.",
+      "Aplicar a decomposição em problemas do cotidiano.",
+      "Identificar padrões para otimizar soluções.",
+      "Desenvolver algoritmos simples em linguagem natural."
+    ],
+    "key_concepts": [
+      "Decomposição",
+      "Reconhecimento de Padrões",
+      "Abstração",
+      "Algoritmos"
+    ],
+    "content": "# Pensamento Computacional e Decomposição\n\nO **Pensamento Computacional** não é sobre computadores, mas sobre uma forma de resolver problemas que pode ser automatizada. É a habilidade de decompor desafios complexos em partes menores e mais fáceis de gerenciar.\n\n## Operações Lógico-Aritméticas: O Pensamento Matemático\n\nO computador não entende \"problemas\", ele entende operações. No centro do pensamento computacional estão:\n\n- **Operações Aritméticas:** Soma, subtração, multiplicação e divisão — a base do processamento de dados.\n- **Operações Lógicas:** `E` (AND), `OU` (OR) e `NÃO` (NOT). Elas permitem que o sistema tome decisões (ex: SE o saldo > valor DA compra E a senha está correta, ENTÃO autoriza).\n\n## Algoritmos e Fluxogramas\n\nUm algoritmo pode ser representado de várias formas. A mais visual é o **Fluxograma**. Vamos usar a sintaxe `Mermaid` para representar a lógica de uma decisão simples:\n\n```mermaid\ngraph TD\n    A[Início: Acordar] --> B{Está chovendo?}\n    B -- Sim --> C[Pegar Guarda-chuva]\n    B -- Não --> D[Colocar Óculos de Sol]\n    C --> E[Ir para o trabalho]\n    D --> E\n    E --> F[Fim]\n```\n\n### Por que usar Fluxogramas?\n\n- **Clareza:** Permite ver o \"caminho\" dos dados e das decisões.\n- **Comunicação:** Facilita explicar a lógica para outras pessoas ou para a própria IA.\n- **Depuração:** Ajuda a encontrar \"loops infinitos\" ou falhas na lógica antes de escrever o código.\n\n## Os 4 Pilares do Pensamento Computacional\n\nPara resolver qualquer problema usando IA ou programação, utilizamos quatro processos fundamentais:\n\n### 1. Decomposição\n\nA técnica de quebrar um problema complexo em partes menores e mais simples.\n\n- **Exemplo:** Para criar um assistente de IA, primeiro precisamos decompor em: entrada de texto, processamento de linguagem e resposta.\n\n### 2. Reconhecimento de Padrões\n\nIdentificar semelhanças ou características comuns entre problemas anteriores ou partes do problema atual.\n\n- **Exemplo:** Se você sabe como a IA resume um texto curto, pode aplicar o mesmo padrão para resumir um livro inteiro capitulo por capitulo.\n\n### 3. Abstração\n\nFocar nos detalhes importantes e ignorar o que é irrelevante para a solução do problema.\n\n- **Exemplo:** Ao usar o ChatGPT, você não precisa saber como os neurônios da rede neural funcionam individualmente, você foca apenas na qualidade do _prompt_.\n\n### 4. Algoritmos\n\nCriar um conjunto de passos ordenados e finitos para resolver o problema.\n\n- **Exemplo:** Uma receita de bolo ou um passo a passo para configurar um ambiente de desenvolvimento.\n\n## Decompondo Problemas para a IA\n\nMuitas vezes, falhamos ao usar IAs Generativas porque pedimos algo \"grande demais\". A chave do sucesso é a **Decomposição**.\n\n**Exemplo Ruim:** \"Escreva um livro sobre IA.\"\n\n- A IA pode se perder em detalhes ou gerar algo genérico.\n\n**Exemplo Bom (Decomposto):**\n\n1. \"Crie o sumário de um livro sobre IA para iniciantes.\"\n2. \"Desenvolva o conteúdo técnico do Capítulo 1 focado em Pensamento Computacional.\"\n3. \"Crie 3 exercícios práticos para o Capítulo 1.\"\n\n## Exercício Prático: O Desafio da Automação\n\nImagine que você quer criar um chatbot de atendimento para uma pizzaria. Decomponha esse problema em pelo menos 4 subtarefas menores.\n\n---\n\n### Resumo do Aprendizado\n\n- Pensamento computacional é uma habilidade humana de resolução de problemas.\n- **Decompor** é o primeiro passo para qualquer automação.\n- **Abstrair** economiza tempo ao focar no que realmente importa.\n- **Algoritmos** são os guias para a execução final.",
+    "examples": [],
+    "summary": "- Pensamento computacional é uma habilidade humana de resolução de problemas.\n- **Decompor** é o primeiro passo para qualquer automação.\n- **Abstrair** economiza tempo ao focar no que realmente importa.\n- **Algoritmos** são os guias para a execução final.",
+    "estimated_time_minutes": 30
+  },
+  {
+    "id": "ia-hardware-software",
+    "course_id": "especialista-ia",
+    "title": "Hardware, Software e Arquitetura de Von Neumann",
+    "order": 2,
+    "description": "Conheça os componentes base do computador e como a arquitetura de Von Neumann permite a execução de programas e IAs.",
+    "learning_objectives": [
+      "Diferenciar Hardware de Software.",
+      "Identificar os componentes principais: CPU, Memória, E/S.",
+      "Explicar o ciclo de execução na arquitetura de Von Neumann.",
+      "Compreender a relação entre hardware e o treinamento de modelos de IA."
+    ],
+    "key_concepts": [
+      "Hardware vs Software",
+      "CPU, RAM, Armazenamento",
+      "Von Neumann",
+      "Ciclo de Instrução"
+    ],
+    "content": "# Hardware, Software e a Máquina de IA\n\nPara entender como a Inteligência Artificial \"pensa\", precisamos primeiro entender o \"corpo\" e o \"espírito\" do computador: o **Hardware** e o **Software**.\n\n## Hardware vs. Software\n\n- **Hardware:** É a parte física. Os chips, cabos, memória e processadores. É o que \"esquenta\" quando você roda uma IA pesada.\n- **Software:** É a parte lógica. São as instruções, códigos e dados. A IA (como o Gemini ou o GPT) é um software extremamente complexo.\n\n## A Arquitetura de Von Neumann\n\nA maioria dos computadores modernos segue o modelo proposto por John von Neumann em 1945. Ele divide o computador em quatro partes essenciais:\n\n1.  **Unidade de Processamento Central (CPU):** O \"cérebro\" que executa cálculos.\n2.  **Unidade de Controle:** Coordena as instruções.\n3.  **Memória (RAM):** Onde os dados e programas ficam \"vivos\" enquanto são usados.\n4.  **Entrada e Saída (E/S):** Teclado, monitor, e até a interface de chat da IA.\n\n### O Ciclo de Execução\n\nTudo o que a IA faz segue este ciclo:\n**Busca (Fetch) ➔ Decodifica ➔ Executa ➔ Armazena**\n\n## A Estrutura do Software\n\nO software não é um bloco único. Ele é organizado em camadas:\n\n1.  **Firmware:** Software básico gravado no hardware (como a BIOS).\n2.  **Sistema Operacional (S.O.):** Gerencia o hardware e permite que outros programas rodem (Linux, Windows, MacOS).\n3.  **Aplicativos:** Programas que resolvem tarefas específicas (Navegador, VS Code, ChatGPT).\n\n## Traduzindo o Pensamento: Compiladores vs. Interpretadores\n\nComo o computador só entende `0` e `1` (binário), precisamos de um tradutor para as linguagens de alto nível (esquema humano):\n\n- **Compiladores:** Traduzem todo o código de uma vez antes de rodar (ex: C, C++, Rust). É mais rápido na execução, mas o processo de \"tradução\" leva tempo.\n- **Interpretadores:** Traduzem linha por linha enquanto o programa roda (ex: **Python**, JavaScript). É mais fácil de testar e aprender, pois você vê o resultado na hora.\n\n> **💡 IA e Python:** Python é uma linguagem interpretada, o que facilita muito a experimentação necessária para desenvolver Inteligência Artificial.\n\n## O Impacto do Software na Economia Criativa\n\nO software transformou a forma como criamos e consumimos valor. Na **Economia Criativa**, o software permite:\n\n- **Democratização:** Qualquer pessoa com um computador pode criar e distribuir um app ou uma obra de arte gerada por IA.\n- **Transformação Digital:** Empresas físicas tornam-se digitais para ganhar escala e inteligência.\n- **Escalabilidade:** Um único algoritmo de IA pode atender milhões de pessoas simultaneamente.\n\n## Por que isso importa para a IA?\n\nAs IAs modernas (como as redes neurais) exigem bilhões de cálculos matemáticos simultâneos.\n\n- **CPUs** são ótimas para tarefas gerais e sequenciais.\n- **GPUs (Placas de Vídeo)** e **TPUs** são hardwares especializados em fazer muitos cálculos matemáticos simples ao mesmo tempo, tornando o treinamento de IAs possível.\n\n> **💡 Curiosidade:** Quando você usa o Gemini, você está enviando dados (E/S) para um servidor gigante cheio de GPUs que processam sua requisição seguindo a lógica de Von Neumann em escala massiva.\n\n## Exercício de Reflexão\n\n1.  Um modelo de IA salvo no seu HD é hardware ou software?\n2.  Por que um computador com pouca RAM tem dificuldade em rodar modelos de IA localmente?\n\n---\n\n### Resumo do Aprendizado\n\n- Hardware é o componente físico; Software é o conjunto de instruções.\n- A Arquitetura de Von Neumann unifica código e dados na memória.\n- IAs modernas dependem de hardwares especializados para processamento paralelo.",
+    "examples": [],
+    "summary": "- Hardware é o componente físico; Software é o conjunto de instruções.\n- A Arquitetura de Von Neumann unifica código e dados na memória.\n- IAs modernas dependem de hardwares especializados para processamento paralelo.",
+    "estimated_time_minutes": 25
+  },
+  {
+    "id": "ia-terminal-ide",
+    "course_id": "especialista-ia",
+    "title": "Terminal e IDEs para IA",
+    "order": 3,
+    "description": "Domine as ferramentas básicas de trabalho de um desenvolvedor de IA: Terminal, VS Code e Google Colab.",
+    "learning_objectives": [
+      "Executar comandos básicos de navegação no terminal.",
+      "Configurar e utilizar o ambiente do Google Colab.",
+      "Compreender o conceito de IDE (Integrated Development Environment).",
+      "Instalar extensões úteis para Python e IA no VS Code."
+    ],
+    "key_concepts": [
+      "Terminal (Bash/Zsh)",
+      "IDE vs Editor de Texto",
+      "Google Colab",
+      "Runtime / Kernel"
+    ],
+    "content": "# Terminal e IDEs: Seu Laboratório de IA\n\nPara construir IAs, você precisa de ferramentas que permitam escrever código, gerenciar arquivos e executar experimentos. As três principais são o **Terminal**, o **VS Code** e o **Google Colab**.\n\n## 1. O Terminal: Domando a Linha de Comando\n\nO terminal é uma interface poderosa. Além da navegação básica, podemos usar comandos para manipular dados:\n\n**Comandos de Manipulação:**\n\n- `cat arquivo.txt`: Exibir o conteúdo de um arquivo.\n- `grep \"termo\" arquivo.txt`: Buscar um termo dentro de um arquivo.\n- `echo \"texto\" > arquivo.txt`: Escrever um texto em um arquivo (substitui tudo).\n- `echo \"texto\" >> arquivo.txt`: Adicionar um texto ao final do arquivo.\n\n## Modularização: O Segredo da Reutilização\n\nEm programação e IA, nunca queremos fazer a mesma coisa duas vezes. Para isso, usamos **Funções**. Modularizar é o ato de quebrar um código grande em \"módulos\" ou funções menores que realizam tarefas específicas.\n\n### O que é uma Função?\n\nPense nela como uma \"máquina\" que:\n\n1.  Recebe uma **Entrada** (Parâmetros).\n2.  Faz um **Processamento**.\n3.  Retorna uma **Saída** (Resultado).\n\n**Exemplo Conceitual em Python:**\n\n```python\ndef saudar(nome):\n    return \"Olá, \" + nome + \"! Bem-vindo ao curso de IA.\"\n\n# Chamando a função\nprint(saudar(\"Lucinei\"))\n```\n\n### Por que Modularizar?\n\n- **Reutilização:** Você escreve a lógica uma vez e usa em mil lugares.\n- **Manutenção:** Se houver um erro, você conserta em apenas um lugar.\n- **Leitura:** O código fica mais limpo e fácil de entender por humanos e IAs.\n\n## 2. IDE (Ambiente de Desenvolvimento Integrado)\n\nUma IDE é um software que reúne tudo o que um programador precisa: editor de texto, depurador (debugger) e terminal.\n\n- **VS Code (Local):** É a IDE mais popular do mundo.\n    - **Extensão Python:** Essencial para indentação e execução.\n    - **Extensão Jupyter:** Permite rodar \"células\" de código estilo notebook.\n    - **GitHub Copilot / Cursor:** IAs que ajudam a escrever código dentro do VS Code.\n\n## 3. Google Colab (Nuvem)\n\nO Google Colab é uma versão gratuita baseada em nuvem do Jupyter Notebook. É a ferramenta favorita para Data Science e IA porque:\n\n1.  **Não requer instalação:** Tudo roda no navegador.\n2.  **GPU Gratuita:** O Google empresta hardware potente para rodar seus modelos.\n3.  **Compartilhamento:** Funciona como um \"Google Docs\" para código.\n\n### Conceito de Células\n\nNo Colab, o código é dividido em **Células**:\n\n- **Célula de Texto:** Usa Markdown (como este arquivo).\n- **Célula de Código:** Onde o Python é executado.\n\n## Exercício Prático\n\n1.  Abra o [Google Colab](https://colab.research.google.com/).\n2.  Crie um novo Notebook.\n3.  Na primeira célula de código, digite: `print(\"Olá, Especialista em IA!\")` e clique no botão de \"Play\".\n4.  No seu terminal local, use o comando `ls` para ver o que há na sua pasta de documentos.\n\n---\n\n### Resumo do Aprendizado\n\n- O Terminal é a forma mais direta de controlar o computador.\n- O VS Code é sua ferramenta profissional para projetos locais.\n- O Google Colab é ideal para protótipos e uso de hardware gratuito (GPU).",
+    "examples": [],
+    "summary": "- O Terminal é a forma mais direta de controlar o computador.\n- O VS Code é sua ferramenta profissional para projetos locais.\n- O Google Colab é ideal para protótipos e uso de hardware gratuito (GPU).",
+    "estimated_time_minutes": 30
+  },
+  {
+    "id": "ia-produtividade-generativa",
+    "course_id": "especialista-ia",
+    "title": "Produtividade com IA Generativa",
+    "order": 4,
+    "description": "Aprenda a utilizar ChatGPT, Gemini e Maritaca AI para otimizar seu fluxo de trabalho, estudos e produção de conteúdo.",
+    "learning_objectives": [
+      "Compreender o papel das IAs Generativas na produtividade atual.",
+      "Diferenciar as funcionalidades do ChatGPT, Gemini e Maritaca AI.",
+      "Aplicar técnicas de resumo, tradução e geração de ideias.",
+      "Explorar o Google AI Studio para tarefas multimodais."
+    ],
+    "key_concepts": [
+      "IA Generativa",
+      "LLM (Large Language Model)",
+      "Multimodalidade",
+      "IA Brasileira (Maritaca)"
+    ],
+    "content": "# Produtividade com IA Generativa\n\nA Inteligência Artificial Generativa não é apenas uma ferramenta de chat; é um copiloto para sua inteligência. Nesta aula, exploraremos como usar as principais ferramentas do mercado.\n\n## 1. ChatGPT (OpenAI)\n\nO ChatGPT é o pioneiro. Ele é excelente para:\n\n- **Geração de código:** Ajuda a escrever e depurar Python.\n- **Brainstorming:** Sugerir ideias para projetos.\n- **Tradução contextual:** Traduzir mantendo o sentido técnico.\n\n## 2. Google Gemini & AI Studio: O Poder Multimodal\n\nO Gemini é a IA do Google e brilha pela sua **janela de contexto gigante** e **multimodalidade**.\n\n### O que é Multimodalidade?\n\nSignifica que a IA pode processar diferentes tipos de mídia simultaneamente:\n\n- **Visão:** Analisar imagens, gráficos, capturas de tela e até vídeos quadro a quadro.\n- **Áudio:** Transcrever e resumir gravações de reuniões ou podcasts.\n- **Documentos Extensos:** Ler PDFs de centenas de páginas e encontrar informações específicas em segundos.\n\n### Resumo Eficiente com Gemini\n\nO Gemini é especialmente bom para lidar com textos longos. Estratégias para resumos melhores:\n\n1.  **Resumo em Tópicos:** Peça os \"Key Takeaways\".\n2.  **Resumo Comparativo:** Envie dois documentos e peça para a IA listar as diferenças.\n3.  **Explicação Multinível:** Peça para resumir um texto técnico para um CEO (visão estratégica) e para um Engenheiro (detalhes técnicos).\n\n## 3. Maritaca AI: A IA do Brasil\n\nA Maritaca AI (Mariitalk) é um modelo desenvolvido por brasileiros (equipe da Unicamp).\n\n- **Foco Regional:** Entende muito melhor as gírias, leis e o contexto cultural e histórico do Brasil.\n- **Uso:** Ótima para análise de documentos jurídicos ou textos que exigem um domínio profundo do português brasileiro.\n\n## Estratégias de Produtividade\n\nPara ser produtivo com IA, você deve seguir o ciclo:\n**Planejar ➔ Interagir ➔ Validar ➔ Ajustar**\n\n### Exemplos Práticos de Uso:\n\n1.  **Resumo de PDFs:** \"Resuma os 3 pontos principais deste edital em uma lista de tópicos.\"\n2.  **Explicação Técnica:** \"Explique como funciona um loop 'for' como se eu tivesse 10 anos.\"\n3.  **Geração de E-mails:** \"Escreva um e-mail profissional pedindo desculpas pelo atraso no relatório.\"\n\n## Cuidado com as Alucinações!\n\nIAs podem inventar fatos com muita confiança. Sempre **valide** informações críticas, especialmente datas, leis e cálculos matemáticos complexos.\n\n## Exercício Prático\n\n1.  Acesse o [Google AI Studio](https://aistudio.google.com/).\n2.  Suba uma imagem de um objeto qualquer e peça para o Gemini descrevê-lo e sugerir 3 usos criativos para ele.\n3.  Compare a resposta com o ChatGPT (versão gratuita ou paga).\n\n---\n\n### Resumo do Aprendizado\n\n- ChatGPT é versátil para texto e código.\n- Gemini se destaca em contexto longo e arquivos multimodais.\n- Maritaca AI é a referência para contexto cultural brasileiro.\n- Nunca confie 100% na IA: o papel do humano é validar e refinar.",
+    "examples": [],
+    "summary": "O Gemini é especialmente bom para lidar com textos longos. Estratégias para resumos melhores:\n\n1.  **Resumo em Tópicos:** Peça os \"Key Takeaways\".\n2.  **Resumo Comparativo:** Envie dois documentos e peça para a IA listar as diferenças.\n3.  **Explicação Multinível:** Peça para resumir um texto técnico para um CEO (visão estratégica) e para um Engenheiro (detalhes técnicos).",
+    "estimated_time_minutes": 35
+  },
+  {
+    "id": "ia-lab-roadmap",
+    "course_id": "especialista-ia",
+    "title": "LAB 1: Roadmap de Estudos com IA",
+    "order": 5,
+    "description": "Pratique a criação de um roadmap de aprendizado personalizado utilizando IA e a Taxonomia de Bloom.",
+    "learning_objectives": [
+      "Identificar seu estilo de aprendizado com ajuda da IA.",
+      "Aplicar a Taxonomia de Bloom para estruturar objetivos de estudo.",
+      "Criar um cronograma flexível e focado em resultados."
+    ],
+    "key_concepts": [
+      "Taxonomia de Bloom",
+      "Aprendizado Autônomo",
+      "Iteração de Prompts"
+    ],
+    "content": "# LAB 1: Criando seu Futuro com IA\n\nNeste laboratório, você não vai apenas \"estudar sobre IA\", você vai usar a IA para desenhar como você vai aprender qualquer coisa daqui para frente.\n\n## O que é a Taxonomia de Bloom?\n\nÉ uma estrutura que divide o aprendizado em níveis de complexidade:\n\n1.  **Lembrar:** Reconhecer e recordar fatos.\n2.  **Compreender:** Entender o significado dos fatos.\n3.  **Aplicar:** Usar o conhecimento em situações novas.\n4.  **Analisar:** Quebrar o conhecimento em partes e ver como se relacionam.\n5.  **Avaliar:** Julgar o valor das ideias ou materiais.\n6.  **Criar:** Juntar partes para formar um todo novo e original.\n\n---\n\n## Passo 1: Definindo seu Perfil\n\nUse o prompt abaixo no ChatGPT ou Gemini para descobrir como você aprende melhor:\n\n> **Prompt:** \"Eu quero aprender Inteligência Artificial. Para me ajudar, aja como um mentor de aprendizagem. Faça-me 5 perguntas rápidas para identificar meu estilo de aprendizado (se sou mais visual, prático, teórico, etc.) e quanto tempo tenho disponível por semana.\"\n\n## Passo 2: O Desafio do Roadmap\n\nAgora que a IA conhece você, vamos criar o roadmap baseado na Taxonomia de Bloom.\n\n> **Prompt:** \"Com base no meu perfil, crie um roadmap de estudos de 4 semanas para eu dominar 'Python para Iniciantes'. Estruture o roadmap usando a Taxonomia de Bloom, garantindo que eu passe pelos níveis de Lembrar (sintaxe), Aplicar (pequenos scripts) e Criar (um mini-projeto final). Divida por dias da semana.\"\n\n## Passo 3: Refinando os Materiais\n\nPeça para a IA sugerir onde encontrar o conteúdo.\n\n> **Prompt:** \"Para cada tópico do roadmap, sugira 1 vídeo gratuito no YouTube (em português) e 1 exercício prático que eu possa fazer no Google Colab.\"\n\n## Passo 4: Criando um Guia de Revisão\n\nPara garantir o nível \"Avaliar\" e \"Criar\", peça um teste:\n\n> **Prompt:** \"Crie um questionário de 5 perguntas de múltipla escolha sobre os fundamentos do Python para eu testar meus conhecimentos ao final da primeira semana. Não me dê as respostas agora, apenas quando eu pedir.\"\n\n---\n\n## Entrega do Lab\n\nPara concluir este lab, tire um print do roadmap gerado pela IA e anote:\n\n1.  Qual foi o seu estilo de aprendizado identificado?\n2.  Qual é o projeto final que a IA sugeriu para você \"Criar\"?\n\n---\n\n### Dica de Ouro\n\nSe o roadmap estiver muito pesado, peça: \"Otimize este planejamento para alguém que só tem 30 minutos por dia\". A IA é flexível!",
+    "examples": [],
+    "summary": "Se o roadmap estiver muito pesado, peça: \"Otimize este planejamento para alguém que só tem 30 minutos por dia\". A IA é flexível!",
+    "estimated_time_minutes": 45
+  },
+  {
+    "id": "ia-planejamento-erros",
+    "course_id": "especialista-ia",
+    "title": "Planejamento e Tratamento de Erros",
+    "order": 6,
+    "description": "Aprenda a planejar soluções de IA com clareza e como reagir a erros de forma estruturada.",
+    "learning_objectives": [
+      "Estruturar o planejamento de uma solução antes de codificar.",
+      "Identificar diferentes tipos de erros (Lógica, Sintaxe, Tempo de Execução).",
+      "Aplicar estratégias de depuração (debugging) assistidas por IA.",
+      "Compreender o conceito de tratamento de exceções."
+    ],
+    "key_concepts": [
+      "Planejamento (Mockup/Draft)",
+      "Tipos de Erros",
+      "Debugging",
+      "Try/Except (Conceitual)"
+    ],
+    "content": "# Planejamento e Tratamento de Erros\n\nUm especialista em IA não é apenas alguém que escreve código que funciona, mas alguém que sabe o que fazer quando algo **não funciona**.\n\n## 1. Planejando com Clareza\n\nAntes de abrir o VS Code ou o Colab, você deve planejar. Um bom plano economiza horas de depuração.\n\n**O Método do Rascunho:**\n\n1.  **Defina a Entrada:** O que o usuário vai enviar? (ex: uma pergunta).\n2.  **Defina a Saída:** O que o sistema deve responder? (ex: uma resposta em JSON).\n3.  **Mapeie o Processo:** Quais as etapas intermediárias? (ex: buscar no banco de dados, enviar para o LLM, formatar resposta).\n\n## 2. Entendendo os Erros\n\nErros são seus amigos; eles dizem o que está errado. Existem três tipos principais:\n\n- **Erros de Sintaxe:** O \"erro de português\" do código. Se você esquecer um parêntese, o programa nem começa a rodar.\n- **Erros de Tempo de Execução (Runtime):** O programa começa a rodar, mas para no meio devido a algo inesperado (ex: tentar dividir por zero ou abrir um arquivo que não existe).\n- **Erros de Lógica:** O programa roda até o fim, mas o resultado está errado (ex: um script que deveria somar, mas subtrai).\n\n## 3. Estratégias de Depuração (Debugging)\n\nQuando o erro aparecer (e ele vai aparecer!), siga este roteiro:\n\n1.  **Leia a Mensagem de Erro:** O Python geralmente te diz a linha exata e o motivo.\n2.  **Use a IA como Detetive:** Cole o erro no ChatGPT/Gemini e pergunte: \"O que este erro significa e como posso resolvê-lo?\".\n3.  **Print Debugging:** Adicione o comando `print()` em diferentes partes do código para ver o valor das variáveis em tempo real.\n\n## 4. Tratando Erros de forma Estruturada\n\nEm Python, usamos o bloco `try...except` para evitar que o programa \"quebre\":\n\n```python\ntry:\n    numero = int(input(\"Digite um número: \"))\n    resultado = 10 / numero\n    print(resultado)\nexcept ZeroDivisionError:\n    print(\"Erro: Você não pode dividir por zero!\")\nexcept ValueError:\n    print(\"Erro: Por favor, digite um número válido.\")\n```\n\n## Exercício de Reflexão\n\nImagine que sua IA de atendimento parou de responder porque a internet caiu.\n\n1. Isso é um erro de sintaxe ou de runtime?\n2. Como você planejaria o sistema para avisar o usuário graciosamente em vez de apenas travar?\n\n---\n\n### Resumo do Aprendizado\n\n- Planeje antes de agir: defina Entradas, Processos e Saídas.\n- Aprenda a diferenciar erros de sintaxe, runtime e lógica.\n- Use a IA para ajudar a interpretar mensagens de erro complexas.\n- Trate erros previsíveis para criar softwares robustos e profissionais.",
+    "examples": [],
+    "summary": "- Planeje antes de agir: defina Entradas, Processos e Saídas.\n- Aprenda a diferenciar erros de sintaxe, runtime e lógica.\n- Use a IA para ajudar a interpretar mensagens de erro complexas.\n- Trate erros previsíveis para criar softwares robustos e profissionais.",
+    "estimated_time_minutes": 30
+  },
+  {
+    "id": "ia-python-variaveis",
+    "course_id": "especialista-ia",
+    "title": "Variáveis, Tipos de Dados e Operadores",
+    "order": 7,
+    "description": "A base da programação em Python: como armazenar informações e realizar cálculos básicos.",
+    "learning_objectives": [
+      "Declarar variáveis seguindo as boas práticas do Python.",
+      "Identificar e utilizar tipos básicos: int, float, str, bool.",
+      "Realizar operações aritméticas e de comparação.",
+      "Compreender a tipagem dinâmica do Python."
+    ],
+    "key_concepts": [
+      "Variáveis",
+      "Tipos Dinâmicos",
+      "Operadores Aritméticos",
+      "F-strings"
+    ],
+    "content": "# Variáveis, Tipos de Dados e Operadores\n\nSe o pensamento computacional é a planta de uma casa, o Python é o tijolo e o cimento. Começaremos entendendo como o Python armazena e manipula informações.\n\n## 1. O que são Variáveis?\n\nUma variável é um espaço na memória do computador onde guardamos um valor e damos a ele um nome. No Python, não precisamos dizer \"o tipo\" da variável; ele descobre sozinho (**Tipagem Dinâmica**).\n\n```python\n# Declarando variáveis\nnome_da_ia = \"Gemini\"\nversao = 1.5\nesta_ativa = True\ntentativas = 10\n```\n\n### Boas Práticas (PEP 8):\n\n- Use nomes descritivos em minúsculo: `salario_atual` em vez de `s`.\n- Use sublinhado (snake_case) para separar palavras.\n\n## 2. Tipos de Dados Básicos\n\n| Tipo      | Nome      | Descrição                          | Exemplo            |\n| :-------- | :-------- | :--------------------------------- | :----------------- |\n| **int**   | Inteiro   | Números sem casas decimais         | `42`, `-5`         |\n| **float** | Flutuante | Números com casas decimais         | `3.14`, `10.0`     |\n| **str**   | String    | Textos (sempre entre aspas)        | `\"Olá\"`, `'Mundo'` |\n| **bool**  | Booleano  | Valores lógicos (Verdadeiro/Falso) | `True`, `False`    |\n\n## 3. Operadores Aritméticos\n\nPython funciona como uma calculadora potente:\n\n- `+` (Adição)\n- `-` (Subtração)\n- `*` (Multiplicação)\n- `/` (Divisão)\n- `//` (Divisão Inteira - ignora o resto)\n- `%` (Módulo - pega apenas o resto)\n- `**` (Exponenciação)\n\n## 4. Manipulando Textos com F-strings\n\nPara exibir variáveis dentro de um texto de forma elegante, usamos as **f-strings**:\n\n```python\nnome = \"Lucinei\"\nobjetivo = \"Especialista em IA\"\nprint(f\"Olá {nome}, seu objetivo é se tornar um {objetivo}!\")\n```\n\n## Operadores de Comparação\n\nUsados para tomar decisões (retornam sempre um Booleano):\n\n- `==` (Igual a)\n- `!=` (Diferente de)\n- `>` (Maior que)\n- `<` (Menor que)\n- `>=` (Maior ou igual)\n- `<=` (Menor ou igual)\n\n## Exercício Prático no Google Colab\n\n1. Crie uma variável chamada `token_custo` com o valor `0.00002`.\n2. Crie uma variável `quantidade_tokens` com o valor `1500`.\n3. Calcule o custo total da requisição e exiba o resultado usando uma f-string formatada: `f\"O custo total é: R${custo}\"`.\n\n---\n\n### Resumo do Aprendizado\n\n- Variáveis guardam dados e têm nomes amigáveis.\n- Python é dinâmico: ele entende o tipo do dado automaticamente.\n- Operadores permitem cálculos e comparações fundamentais.\n- F-strings facilitam a exibição de resultados dinâmicos.",
+    "examples": [],
+    "summary": "- Variáveis guardam dados e têm nomes amigáveis.\n- Python é dinâmico: ele entende o tipo do dado automaticamente.\n- Operadores permitem cálculos e comparações fundamentais.\n- F-strings facilitam a exibição de resultados dinâmicos.",
+    "estimated_time_minutes": 30
+  },
+  {
+    "id": "ia-python-fluxo",
+    "course_id": "especialista-ia",
+    "title": "Controle de Fluxo: Decisões e Repetições",
+    "order": 8,
+    "description": "Aprenda como o Python toma decisões com if/else e como automatiza tarefas repetitivas com loops for e while.",
+    "learning_objectives": [
+      "Construir estruturas condicionais if, elif e else.",
+      "Utilizar operadores lógicos and, or e not.",
+      "Executar repetições com loops for e while.",
+      "Utilizar as instruções break e continue para controle refinado."
+    ],
+    "key_concepts": [
+      "Condicionais",
+      "Operadores Lógicos",
+      "Loops (for/while)",
+      "Indentação"
+    ],
+    "content": "# Controle de Fluxo: O Cérebro do Script\n\nAté agora, nossos scripts rodavam de cima para baixo. Mas para criar uma IA, o programa precisa tomar caminhos diferentes baseados nos dados.\n\n## 1. Condicionais: Tomando Decisões\n\nNo Python, o `if` (se) avalia se uma condição é verdadeira.\n\n```python\nscore_humor = 0.8  # Vem de uma IA de análise de sentimentos\n\nif score_humor > 0.7:\n    print(\"O cliente está feliz! Enviar mensagem de agradecimento.\")\nelif score_humor > 0.4:\n    print(\"O humor é neutro. Monitorar próxima interação.\")\nelse:\n    print(\"Alerta: Cliente insatisfeito! Notificar suporte.\")\n```\n\n> **⚠️ Atenção:** A **indentação** (esse espaço no início da linha) é obrigatória no Python. Ela define o que está dentro do `if`.\n\n### Operadores Lógicos\n\nPodemos combinar condições:\n\n- `and`: As duas condições devem ser verdadeiras.\n- `or`: Pelo menos uma condição deve ser verdadeira.\n- `not`: Inverte o valor lógico.\n\n## 2. Estruturas de Repetição (Loops)\n\nLoops permitem que o computador faça a mesma tarefa milhares de vezes em milissegundos.\n\n### O Loop `for`\n\nIdeal para percorrer listas ou sequências conhecidas.\n\n```python\nmodelos_ia = [\"GPT-4o\", \"Gemini 1.5\", \"Llama 3\", \"Claude 3.5\"]\n\nfor modelo in modelos_ia:\n    print(f\"Testando o modelo: {modelo}\")\n```\n\n### O Loop `while`\n\nExecuta \"enquanto\" uma condição for verdadeira. Cuidado para não criar um loop infinito!\n\n```python\nchat_ativo = True\ntentativas = 0\n\nwhile chat_ativo and tentativas < 3:\n    print(\"Processando resposta da IA...\")\n    tentativas += 1\n    if tentativas == 3:\n        chat_ativo = False\n```\n\n## 3. Break e Continue\n\n- `break`: Sai do loop imediatamente.\n- `continue`: Pula para a próxima rodada do loop sem terminar a atual.\n\n## Exercício Prático: Validador de Prompt\n\n1. Crie uma variável `prompt = input(\"Digite seu prompt: \")`.\n2. Se o prompt tiver menos de 10 caracteres, exiba: \"Erro: Prompt muito curto!\".\n3. Se o prompt contiver a palavra \"segredo\", exiba: \"Alerta: Conteúdo restrito!\".\n4. Caso contrário, exiba: \"Processando prompt: [texto do prompt]\".\n\n---\n\n### Resumo do Aprendizado\n\n- `if/elif/else` direcionam o comportamento do programa.\n- A indentação é a alma da estrutura do código Python.\n- `for` é para listas e sequências; `while` é para condições dinâmicas.\n- Use operadores lógicos (`and`, `or`) para criar regras complexas.",
+    "examples": [],
+    "summary": "- `if/elif/else` direcionam o comportamento do programa.\n- A indentação é a alma da estrutura do código Python.\n- `for` é para listas e sequências; `while` é para condições dinâmicas.\n- Use operadores lógicos (`and`, `or`) para criar regras complexas.",
+    "estimated_time_minutes": 35
+  },
+  {
+    "id": "ia-anatomia-llm",
+    "course_id": "especialista-ia",
+    "title": "Anatomia de um LLM: Tokens e Probabilidades",
+    "order": 9,
+    "description": "Abra a caixa preta das IAs! Entenda o que são tokens e como modelos de linguagem prevêem a próxima palavra.",
+    "learning_objectives": [
+      "Explicar o conceito de token e por que as IAs não leem letras.",
+      "Diferenciar tokenização de palavras e caracteres.",
+      "Compreender o cálculo de probabilidade na geração de texto.",
+      "Identificar como a temperatura afeta a criatividade da IA."
+    ],
+    "key_concepts": [
+      "Tokens",
+      "Tokenização",
+      "Predição de Próximo Token",
+      "Temperatura"
+    ],
+    "content": "# Anatomia de um LLM: Por trás da Magia\n\nMuitos acham que a IA entende o significado das palavras como um humano. Na verdade, ela é uma **calculadora de probabilidades estatísticas** extremamente sofisticada.\n\n## 1. O que são Tokens?\n\nAs IAs (LLMs) não processam palavras ou letras diretamente. Elas quebram o texto em pequenos pedaços chamados **Tokens**.\n\n- Um token pode ser uma palavra inteira (`gato`), um sufixo (`mente`), ou apenas um caractere especial (`!`).\n- **Regra de ouro:** ~1.000 tokens equivalem a aproximadamente 750 palavras em inglês.\n\n### Por que usar Tokens?\n\n1. **Eficiência:** Reduz o tamanho do vocabulário que a IA precisa aprender.\n2. **Compressão:** Permite representar conceitos complexos com menos recursos.\n\n## 2. O Processo de Tokenização\n\nExistem diferentes formas de quebrar um texto em tokens:\n\n- **Por Palavra:** Falha com palavras novas ou erros de digitação.\n- **Por Caractere:** Gera sequências longas demais e perde o sentido semântico.\n- **Subword (BPE):** O padrão atual! Quebra palavras raras em pedaços comuns (ex: `inconstitucionalmente` vira `in-const-it-ucional-mente`).\n\n> **💡 Dica:** Você pode visualizar isso usando o [Tokenizer da OpenAI](https://platform.openai.com/tokenizer).\n\n## 3. Predição de Próximo Token\n\nA única tarefa de um LLM é: **\"Dado o texto anterior, qual é o próximo token mais provável?\"**.\n\n**Exemplo:**\n\"O céu hoje está azul e...\"\n\n- IA calcula: `ensolarado` (40%), `bonito` (20%), `triste` (5%), `pizza` (0.01%).\n\nA IA escolhe um desses tokens e repete o processo até terminar a frase.\n\n## 4. O Parâmetro da Temperatura\n\nVocê pode controlar o quão \"ousada\" ou \"conservadora\" a IA é na escolha do próximo token:\n\n- **Temperatura 0 (Fria):** A IA sempre escolhe o token mais provável. É determinística e ótima para tarefas técnicas ou fatos.\n- **Temperatura 1 (Quente):** A IA arrisca mais nos tokens menos prováveis. Ótima para poesias, contos e escrita criativa.\n\n## Exercício de Reflexão\n\n1. Se você pedir para a IA contar quantas vezes a letra \"r\" aparece na palavra \"strawberry\" e ela errar, isso tem a ver com tokens? (Dica: A palavra é um único token para muitas IAs).\n2. Em um chatbot de suporte técnico, você usaria uma temperatura alta ou baixa? Por quê?\n\n---\n\n### Resumo do Aprendizado\n\n- Tokens são a unidade de medida das IAs.\n- Tokenização Subword é o equilíbrio ideal entre flexibilidade e sentido.\n- IAs são motores de probabilidade: elas prevêem o próximo pedaço do texto.\n- Temperatura controla o nível de aleatoriedade/criatividade da resposta.",
+    "examples": [],
+    "summary": "- Tokens são a unidade de medida das IAs.\n- Tokenização Subword é o equilíbrio ideal entre flexibilidade e sentido.\n- IAs são motores de probabilidade: elas prevêem o próximo pedaço do texto.\n- Temperatura controla o nível de aleatoriedade/criatividade da resposta.",
+    "estimated_time_minutes": 30
+  },
+  {
+    "id": "ia-prompt-techniques",
+    "course_id": "especialista-ia",
+    "title": "Técnicas de Prompt: O Guia do Engenheiro",
+    "order": 10,
+    "description": "Domine as técnicas avançadas de prompt: Zero-shot, Few-shot, Chain-of-Thought e muito mais.",
+    "learning_objectives": [
+      "Identificar as limitações do Zero-shot prompting.",
+      "Aplicar o Few-shot prompting para ensinar novos padrões à IA.",
+      "Utilizar Chain-of-Thought (CoT) para melhorar o raciocínio lógico.",
+      "Compreender as técnicas Least-to-Most e Self-Consistency."
+    ],
+    "key_concepts": [
+      "Zero-shot",
+      "Few-shot",
+      "Chain-of-Thought",
+      "Prompt Engineering"
+    ],
+    "content": "# Técnicas de Prompt: O Guia do Engenheiro\n\nEngenharia de Prompt não é sobre \"pedir por favor\" para a IA, mas sobre estruturar a informação de forma que reduza as dúvidas do modelo e maximize a precisão do resultado.\n\n## 1. Zero-shot Prompting\n\nÉ quando você faz uma pergunta direta sem dar exemplos.\n\n- **Exemplo:** \"Classifique este e-mail como 'SPAM' ou 'IMPORTANTE': [texto do e-mail]\".\n- **Uso:** Tarefas simples e comuns onde o modelo já tem muito conhecimento prévio.\n\n## 2. Few-shot Prompting\n\nVocê fornece **exemplos** (shots) para que a IA aprenda o padrão de resposta desejado.\n\n- **Exemplo:**\n    > **Prompt:** \"Determine o sentimento destas avaliações:\n    >\n    > 1. Adorei o curso! -> Positivo\n    > 2. Achei a voz do instrutor irritante. -> Negativo\n    > 3. O conteúdo é ok, mas o áudio é ruim. -> Neutro\n    > 4. É o melhor investimento que já fiz! ->\"\n- **Uso:** Ótimo para tarefas específicas, formatos de saída complexos (ex: JSON) ou quando a IA não entende bem o seu nicho.\n\n## 3. Chain-of-Thought (Cadeia de Pensamento - CoT)\n\nFocalizada em forçar a IA a \"pensar alto\" antes de dar a resposta final. Isso melhora drasticamente o desempenho em lógica e matemática.\n\n- **Exemplo:** \"O instrutor tem 5 cursos. Ele criou mais 2 hoje. Durante a tarde, ele deletou 1. Quantos cursos ele tem agora? **Pense passo a passo antes da resposta final.**\"\n\n## 4. Técnicas Avançadas: Least-to-Most\n\nConsiste em pedir que a IA decomponha um problema grande em subproblemas (Pensamento Computacional!) e resolva um por um.\n\n**Exemplo:**\n\n1. \"Decomponha a tarefa de criar uma estratégia de marketing em subtarefas.\"\n2. \"Agora, resolva a subtarefa 1...\"\n\n## 5. Chain-of-Verification (Cadeia de Verificação)\n\nA IA gera uma resposta inicial, gera perguntas para verificar se os fatos na resposta estão corretos, responde essas perguntas e refina a resposta final. Isso reduz as **Alucinações**.\n\n## Exercício Prático: O Mestre dos Prompts\n\n1. Vá ao ChatGPT e peça para ele classificar o humor de um texto usando **Zero-shot**.\n2. Agora, crie um prompt de **Few-shot** com 3 exemplos de humor \"Sarcástico\", \"Triste\" e \"Eufórico\" e peça para ele classificar o mesmo texto inicial. Observe a diferença na precisão!\n\n---\n\n### Resumo do Aprendizado\n\n- Zero-shot é para o óbvio.\n- Few-shot é para o padrão específico e customizado.\n- CoT (Pense passo a passo) é o \"segredo\" para evitar erros bobos de lógica.\n- Técnicas avançadas focam em reduzir erros e aumentar a robustez das respostas.",
+    "examples": [],
+    "summary": "- Zero-shot é para o óbvio.\n- Few-shot é para o padrão específico e customizado.\n- CoT (Pense passo a passo) é o \"segredo\" para evitar erros bobos de lógica.\n- Técnicas avançadas focam em reduzir erros e aumentar a robustez das respostas.",
+    "estimated_time_minutes": 40
+  },
+  {
+    "id": "ia-lab-prompts",
+    "course_id": "especialista-ia",
+    "title": "LAB 2: Extração de Dados com Prompts Refinados",
+    "order": 11,
+    "description": "Coloque em prática as técnicas de Few-shot e CoT para transformar um texto desorganizado em uma estrutura de dados profissional.",
+    "learning_objectives": [
+      "Aplicar a técnica de Few-shot para guiar o formato da resposta.",
+      "Utilizar Chain-of-Thought para lidar com ambiguidade textual.",
+      "Validar a extração de dados em formato JSON."
+    ],
+    "key_concepts": [
+      "Extração de Entidades",
+      "JSON (JavaScript Object Notation)",
+      "Análise de Casos de Borda"
+    ],
+    "content": "# LAB 2: O Desafio da Extração de Dados\n\nNeste laboratório, você vai assumir o papel de um Engenheiro de Dados de IA. Seu objetivo é extrair informações de um e-mail de reserva de hotel \"bagunçado\" e transformá-lo em um arquivo JSON que um sistema de software possa processar.\n\n## O Texto Base\n\nCopie o texto abaixo:\n\n> \"Olá! Queria reservar um quarto para mim, Carlos Silva, e meus dois filhos. Chegamos no dia 15 de março e saímos no dia 20. Ah, o Carlos tem 10 anos e a Maria tem 7. Queremos vista para o mar e se tiver café da manhã incluso melhor ainda. Meu e-mail é carlos@email.com. Valeu!\"\n\n---\n\n## Passo 1: O Prompt Zero-shot (O Erro Comum)\n\nTente extrair os dados pedindo de forma genérica no ChatGPT/Gemini:\n\n> **Prompt:** \"Extraia os nomes, datas e preferências deste texto: [Cole o texto aqui]\"\n\n_Observe: A IA provavelmente vai responder com um texto corrido ou uma lista simples. Isso é difícil de usar em um programa real._\n\n## Passo 2: O Prompt Few-shot (Dando a Direção)\n\nAgora, vamos ensinar o formato desejado (JSON) usando exemplos.\n\n> **Prompt:** \"Aja como um extrator de dados de alta precisão. Sua tarefa é extrair as informações de reserva e retornar APENAS um JSON.\n>\n> Exemplo 1: 'João viaja dia 10 e volta dia 12.' -> {\"hospede\": \"João\", \"entrada\": \"10\", \"saida\": \"12\"}\n>\n> Use este formato para o texto abaixo: [Cole o texto aqui]\"\n\n## Passo 3: Adicionando Chain-of-Thought (Lógica Complexa)\n\nNo texto base, temos datas incompletas (não diz o ano) e idades de crianças. Vamos forçar a IA a pensar sobre isso.\n\n> **Prompt:** \"Analise o e-mail de reserva abaixo passo a passo (Chain-of-Thought):\n>\n> 1. Identifique o hóspede principal.\n> 2. Calcule o número total de pessoas (adultos e crianças).\n> 3. Identifique as datas. Assuma o ano corrente se não houver.\n> 4. Liste as preferências.\n>\n> Retorne o resultado final em um objeto JSON estruturado.\n>\n> [Cole o texto aqui]\"\n\n---\n\n## Entrega do Lab\n\nPara concluir este lab, envie o JSON final gerado no Passo 3 e responda:\n\n1.  Como a IA lidou com a \"Maria\" (ela não foi mencionada no início como hóspede, apenas no final)?\n2.  O JSON gerado foi válido? (Dica: Use um [JSON Validator](https://jsonlint.com/) online para testar).\n\n---\n\n### Dica de Especialista\n\nEm aplicações reais, pedimos para a IA responder apenas o JSON, sem o \"Pensamento Alto\". Para isso, pedimos o CoT primeiro e, no final, dizemos: \"Envie apenas o JSON final no bloco de código\".",
+    "examples": [],
+    "summary": "Em aplicações reais, pedimos para a IA responder apenas o JSON, sem o \"Pensamento Alto\". Para isso, pedimos o CoT primeiro e, no final, dizemos: \"Envie apenas o JSON final no bloco de código\".",
+    "estimated_time_minutes": 50
+  },
+  {
+    "id": "ia-python-bibliotecas",
+    "course_id": "especialista-ia",
+    "title": "Bibliotecas, Pacotes e Built-ins",
+    "order": 12,
+    "description": "Aprenda a utilizar o vasto ecossistema do Python através de bibliotecas e funções integradas.",
+    "learning_objectives": [
+      "Identificar e utilizar as principais Built-in Functions do Python.",
+      "Compreender a diferença entre bibliotecas e pacotes.",
+      "Importar e utilizar módulos externos usando import e as.",
+      "Explorar o gerenciador de pacotes pip."
+    ],
+    "key_concepts": [
+      "Built-in Functions",
+      "Standard Library",
+      "PIP",
+      "Importação de Módulos"
+    ],
+    "content": "# Bibliotecas, Pacotes e Built-ins: O Ecossistema Python\n\nUma das maiores forças do Python é sua enorme comunidade e as milhares de ferramentas prontas para uso. Você não precisa \"reinventar a roda\" para cada projeto de IA.\n\n## 1. Built-in Functions (Funções Integradas)\n\nSão funções que já vêm \"dentro\" do Python e estão sempre disponíveis.\n\n- `print()`: Exibe dados no console.\n- `len()`: Conta o número de itens (em textos ou listas).\n- `type()`: Revela o tipo de uma variável.\n- `int()`, `float()`, `str()`: Convertem tipos de dados.\n- `input()`: Recebe dados do usuário.\n\n## 2. Bibliotecas e Pacotes\n\n- **Módulo:** Um arquivo `.py` com códigos que você pode reutilizar.\n- **Biblioteca/Pacote:** Uma coleção de módulos organizados para resolver um problema (ex: `math` para matemática, `random` para aleatoriedade).\n\n### Como importar ferramentas:\n\n```python\n# Importando a biblioteca inteira\nimport math\nprint(math.sqrt(25)) # Saída: 5.0\n\n# Importando apenas o necessário (economiza memória)\nfrom random import randint\nprint(randint(1, 10)) # Gera um número entre 1 e 10\n\n# Usando um apelido (alias) - Padrão em Data Science\nimport pandas as pd\nimport numpy as np\n```\n\n## 3. PIP: O Instalador de Pacotes\n\nPara usar bibliotecas famosas como o `pandas` ou a biblioteca da `openai`, você usa o terminal.\n\n```bash\n# No terminal\npip install pandas\npip install openai\n```\n\n## 4. Bibliotecas Essenciais para IA (Standard Library)\n\n- `os`: Para interagir com o sistema operacional (pastas, arquivos).\n- `datetime`: Para lidar com datas e horários.\n- `json`: Para ler e escrever dados estruturados.\n- `random`: Essencial para algoritmos de busca e jogos.\n\n## Exercício Prático no Google Colab\n\n1. Importe a biblioteca `datetime`.\n2. Use `datetime.datetime.now()` para exibir a data e hora exata do seu computador.\n3. Importe a biblioteca `math` e calcule a raiz quadrada de 144.\n\n---\n\n### Resumo do Aprendizado\n\n- Built-ins são ferramentas nativas e imediatas.\n- Bibliotecas permitem expandir as capacidades do Python sem escrever tudo do zero.\n- `import` é a porta de entrada para o ecossistema.\n- O `pip` é o seu melhor amigo para baixar novas ferramentas na internet.",
+    "examples": [],
+    "summary": "- Built-ins são ferramentas nativas e imediatas.\n- Bibliotecas permitem expandir as capacidades do Python sem escrever tudo do zero.\n- `import` é a porta de entrada para o ecossistema.\n- O `pip` é o seu melhor amigo para baixar novas ferramentas na internet.",
+    "estimated_time_minutes": 25
+  },
+  {
+    "id": "ia-python-funcoes-custom",
+    "course_id": "especialista-ia",
+    "title": "Funções Personalizadas e Escopo",
+    "order": 13,
+    "description": "Aprenda a criar suas próprias ferramentas e a organizar a lógica do seu código de forma modular e eficiente.",
+    "learning_objectives": [
+      "Definir funções usando o comando def.",
+      "Diferenciar entre parâmetros e argumentos.",
+      "Compreender o escopo de variáveis: Local vs. Global.",
+      "Identificar casos de uso para funções anônimas (Lambdas)."
+    ],
+    "key_concepts": [
+      "def",
+      "return",
+      "Escopo",
+      "Lambda"
+    ],
+    "content": "# Funções Personalizadas: Criando suas Ferramentas\n\nSe as built-ins são as ferramentas de uma caixa, as funções personalizadas são os robôs que você constrói para automatizar um trabalho específico.\n\n## 1. Definindo uma Função (`def`)\n\nUsamos a palavra-chave `def` (do inglês _define_) para criar um bloco de código que só é executado quando chamado.\n\n```python\n# Definindo a função\ndef calcular_area_circulo(raio):\n    pi = 3.14159\n    area = pi * (raio ** 2)\n    return area\n\n# Chamando a função\nresultado = calcular_area_circulo(5)\nprint(f\"A área é: {resultado:.2f}\")\n```\n\n### Componentes:\n\n- **Parâmetros:** São os nomes colocados entre parênteses (`raio`).\n- **Corpo:** O código indentado que faz o trabalho.\n- **Return:** A saída da função. Sem ele, a função retorna `None`.\n\n## 2. Escopo de Variáveis (A Lei da Vizinhança)\n\n- **Escopo Local:** Variáveis criadas dentro de uma função só existem lá dentro.\n- **Escopo Global:** Variáveis criadas fora das funções podem ser lidas por qualquer pessoa, mas alterá-las dentro de uma função requer cuidado.\n\n```python\nia_nome = \"Gemini\" # Global\n\ndef mostrar_ia():\n    versao = \"1.5\" # Local\n    print(f\"IA: {ia_nome}, Versão: {versao}\")\n\nmostrar_ia()\n# print(versao) # Erro! versao não existe fora da função.\n```\n\n## 3. Funções Anônimas (Lambdas)\n\nSão funções de uma linha só, usadas para tarefas rápidas e passageiras.\n\n```python\n# Sintaxe: lambda argumentos: expressao\ndobro = lambda x: x * 2\n\nprint(dobro(10)) # Saída: 20\n```\n\n> **💡 IA e Lambdas:** Usamos muito lambdas em bibliotecas como o `Pandas` para aplicar limpezas de dados rápidas em milhares de linhas de uma vez.\n\n## Exercício Prático\n\n1. Crie uma função chamada `converter_celsius` que receba uma temperatura em Fahrenheit e retorne o valor em Celsius. (Fórmula: `C = (F - 32) * 5/9`).\n2. Crie uma função que receba uma frase e retorne o número de palavras nela (use o método `.split()`).\n3. Tente criar um lambda que retorne o quadrado de um número.\n\n---\n\n### Resumo do Aprendizado\n\n- `def` cria blocos de código reutilizáveis.\n- `return` envia o resultado de volta para quem chamou.\n- Variáveis locais \"morrem\" quando a função termina.\n- Lambdas são atalhos para funções simples e diretas.",
+    "examples": [],
+    "summary": "- `def` cria blocos de código reutilizáveis.\n- `return` envia o resultado de volta para quem chamou.\n- Variáveis locais \"morrem\" quando a função termina.\n- Lambdas são atalhos para funções simples e diretas.",
+    "estimated_time_minutes": 35
+  },
+  {
+    "id": "ia-python-estruturas-compostas",
+    "course_id": "especialista-ia",
+    "title": "Estruturas de Dados e Comprehensions",
+    "order": 14,
+    "description": "Vá além das variáveis simples! Domine Listas, Dicionários e aprenda a criar coleções de forma ultra-eficiente.",
+    "learning_objectives": [
+      "Manipular Listas (Lists) e Dicionários (Dicts) complexos.",
+      "Compreender a imutabilidade das Tuplas.",
+      "Utilizar Conjuntos (Sets) para remover duplicatas.",
+      "Escrever List e Dict Comprehensions seguindo o padrão Pythonic."
+    ],
+    "key_concepts": [
+      "Métodos de Lista",
+      "Chave-Valor",
+      "List Comprehension",
+      "Dict Comprehension"
+    ],
+    "content": "# Estruturas de Dados e Comprehensions\n\nNa Inteligência Artificial, raramente trabalhamos com um dado isolado. Trabalhamos com **Coleções** de dados: listas de usuários, dicionários de configurações ou conjuntos de palavras únicas.\n\n## 1. Listas e Tuplas (Sequências)\n\n- **Listas `[]`:** São mutáveis (você pode alterar, adicionar e remover itens).\n- **Tuplas `()`:** São imutáveis (uma vez criadas, nunca mudam). São ótimas para dados que devem ser protegidos, como coordenadas GPS ou constantes.\n\n```python\n# Lista de Notas\nnotas = [10, 8.5, 9, 7.5]\nnotas.append(9.5) # Adiciona\nnotas.remove(7.5) # Remove\n\n# Tupla de Coordenadas\nlocal = (-23.55, -46.63)\n```\n\n## 2. Dicionários `{}` (Mapeamentos)\n\nDicionários guardam informações no formato **Chave: Valor**. É o formato base para quase todas as APIs de IA (conhecido como JSON).\n\n```python\nusuario_ia = {\n    \"nome\": \"Carlos\",\n    \"nivel\": \"Especialista\",\n    \"tokens_usados\": 4500\n}\n\nprint(usuario_ia[\"nome\"])\n```\n\n## 3. Conjuntos (Sets)\n\nConjuntos não admitem itens repetidos. Úteis para limpar dados.\n\n```python\npalavras = [\"ia\", \"ia\", \"python\", \"dados\"]\npalavras_unicas = set(palavras) # Resutado: {\"ia\", \"python\", \"dados\"}\n```\n\n## 4. Comprehensions: O Jeito Pythonico\n\nComprehensions são formas curtas e poderosas de criar e filtrar coleções em uma única linha.\n\n### List Comprehension\n\n```python\n# Tradicional (4 linhas)\nquadrados = []\nfor x in range(1, 6):\n    quadrados.append(x**2)\n\n# Comprehension (1 linha!)\nquadrados = [x**2 for x in range(1, 6)]\n```\n\n### Dict Comprehension\n\n```python\nnomes = [\"ia\", \"python\", \"data\"]\ntamanho_nomes = {nome: len(nome) for nome in nomes}\n# Resultado: {\"ia\": 2, \"python\": 6, \"data\": 4}\n```\n\n## Exercício Prático\n\n1. Dada a lista `precos = [100, 250, 400, 50, 10]`, crie uma nova lista chamada `promocao` que contenha apenas os preços maiores que 100, aplicando um desconto de 10% em cada um (Dica: Use List Comprehension).\n2. Crie um dicionário com os nomes de 3 linguagens de programação e seus criadores.\n3. Use um `set` para descobrir quantas palavras únicas existem na frase: \"ia é legal e ia é o futuro\".\n\n---\n\n### Resumo do Aprendizado\n\n- Listas são dinâmicas; Tuplas são fixas (segurança).\n- Dicionários são fundamentais para lidar com dados de APIs e configurações.\n- Sets removem ruído (duplicatas) instantaneamente.\n- Comprehensions tornam seu código mais limpo, rápido e \"Pythonico\".",
+    "examples": [],
+    "summary": "- Listas são dinâmicas; Tuplas são fixas (segurança).\n- Dicionários são fundamentais para lidar com dados de APIs e configurações.\n- Sets removem ruído (duplicatas) instantaneamente.\n- Comprehensions tornam seu código mais limpo, rápido e \"Pythonico\".",
+    "estimated_time_minutes": 40
+  },
+  {
+    "id": "ia-python-excecoes",
+    "course_id": "especialista-ia",
+    "title": "Tratamento de Erros e Exceções",
+    "order": 15,
+    "description": "Não deixe seu código quebrar! Aprenda a prever falhas e a criar programas robustos usando try/except.",
+    "learning_objectives": [
+      "Diferenciar Erros de Sintaxe de Exceções.",
+      "Identificar exceções comuns: ValueError, TypeError, ZeroDivisionError.",
+      "Implementar blocos try, except e finally.",
+      "Criar mensagens de erro amigáveis para o usuário."
+    ],
+    "key_concepts": [
+      "Exceção",
+      "Try/Except",
+      "Finally",
+      "Raise"
+    ],
+    "content": "# Tratamento de Erros e Exceções\n\nNa Módulo 1, vimos que existem erros de sintaxe, lógica e runtime. Agora, vamos aprender a ferramenta técnica do Python para lidar com os erros de **Runtime** (Tempo de Execução).\n\n## 1. O que é uma Exceção?\n\nUma exceção é uma \"falha controlada\". O programa para porque encontrou algo que não sabe resolver, como tentar abrir um arquivo que não existe ou dividir um número por zero.\n\n### Exceções Comuns no Python:\n\n- `ValueError`: Valor incompatível (ex: tentar converter \"IA\" para número).\n- `TypeError`: Tipo incompatível (ex: somar um número com um texto).\n- `KeyError`: Chave não encontrada em um dicionário.\n- `IndexError`: Índice inexistente em uma lista.\n\n## 2. O Bloco `try...except`\n\nEm vez do programa travar e exibir um erro técnico feio para o usuário, nós \"tentamos\" (`try`) executar o código e \"capturamos\" (`except`) o erro se ele ocorrer.\n\n```python\ntry:\n    num = int(input(\"Digite um divisor: \"))\n    print(10 / num)\nexcept ZeroDivisionError:\n    print(\"Erro: Não existe divisão por zero!\")\nexcept ValueError:\n    print(\"Erro: Você deve digitar um número inteiro!\")\nexcept Exception as e:\n    print(f\"Ocorreu um erro inesperado: {e}\")\n```\n\n## 3. Os blocos `else` e `finally`\n\n- **`else`:** Executado apenas se **não** houver erro no `try`.\n- **`finally`:** Executado **sempre**, havendo erro ou não. Usado para \"limpar\" a bagunça (fechar conexões, deletar arquivos temporários).\n\n```python\ntry:\n    arquivo = open(\"dados.txt\", \"r\")\n    # faz algo\nexcept FileNotFoundError:\n    print(\"Arquivo não encontrado.\")\nfinally:\n    print(\"Encerrando operação de arquivo.\")\n    # arquivo.close()\n```\n\n## 4. Disparando Erros (`raise`)\n\nVocê também pode forçar um erro se uma condição de negócio não for atendida:\n\n```python\nidade = -5\nif idade < 0:\n    raise ValueError(\"A idade não pode ser negativa!\")\n```\n\n## Exercício Prático\n\n1. Crie um dicionário chamado `estoque = {\"ia\": 10, \"python\": 5}`.\n2. Peça ao usuário para digitar o nome de um produto.\n3. Use `try...except` para tratar o erro caso o produto não exista no dicionário (`KeyError`).\n4. Peça ao usuário sua idade e trate o erro caso ele digite letras em vez de números (`ValueError`).\n\n---\n\n### Resumo do Aprendizado\n\n- Exceções são eventos que interrompem o fluxo do código.\n- `try` envolve o código perigoso; `except` trata a falha.\n- `finally` é o bloco de \"limpeza\" obrigatório.\n- `raise` permite que você crie suas próprias regras de erro.",
+    "examples": [],
+    "summary": "- Exceções são eventos que interrompem o fluxo do código.\n- `try` envolve o código perigoso; `except` trata a falha.\n- `finally` é o bloco de \"limpeza\" obrigatório.\n- `raise` permite que você crie suas próprias regras de erro.",
+    "estimated_time_minutes": 30
+  },
+  {
+    "id": "ia-lab-chatbot",
+    "course_id": "especialista-ia",
+    "title": "LAB 3: Construindo seu Primeiro Chatbot",
+    "order": 16,
+    "description": "Integre tudo o que aprendeu em Python para criar um chatbot funcional que conversa com a API da OpenAI.",
+    "learning_objectives": [
+      "Integrar bibliotecas externas (openai).",
+      "Organizar a lógica do chatbot em funções personalizadas.",
+      "Implementar um loop de conversa interativo.",
+      "Tratar erros de conexão e API de forma robusta."
+    ],
+    "key_concepts": [
+      "API",
+      "ChatCompletion",
+      "JSON",
+      "Tratamento de Exceções"
+    ],
+    "content": "# LAB 3: Criando seu Primeiro Chatbot com Python\n\nAté agora, você usou a IA pelo navegador. Hoje, você vai construir sua própria interface de chat usando Python. Este é o primeiro passo para criar aplicações de IA profissionais.\n\n## Passo 1: Preparando o Ambiente\n\nNo Google Colab, precisamos instalar a biblioteca oficial da OpenAI.\n\n```python\n!pip install openai\n```\n\n## Passo 2: O Código Base\n\nVamos criar uma função que \"embrulha\" o envio da pergunta para a IA. Isso torna o código modular e fácil de manter.\n\n```python\nfrom openai import OpenAI\nimport os\n\n# CONFIGURAÇÃO (Substitua pela sua chave REAL ou use variáveis de ambiente)\nclient = OpenAI(api_key=\"SUA_CHAVE_AQUI\")\n\ndef obter_resposta_ia(mensagem_usuario):\n    try:\n        response = client.chat.completions.create(\n            model=\"gpt-3.5-turbo\",\n            messages=[\n                {\"role\": \"system\", \"content\": \"Você é um assistente prestativo e especialista em Python.\"},\n                {\"role\": \"user\", \"content\": mensagem_usuario}\n            ]\n        )\n        return response.choices[0].message.content\n    except Exception as e:\n        return f\"Erro ao conectar com a IA: {e}\"\n```\n\n## Passo 3: Criando o Loop Infinito de Chat\n\nAgora, vamos usar um loop `while` para manter a conversa ativa até que o usuário digite \"sair\".\n\n```python\nprint(\"--- Bem-vindo ao Chatbot Especialista ---\")\nprint(\"(Digite 'sair' para encerrar)\")\n\nwhile True:\n    pergunta = input(\"\\nVocê: \")\n\n    if pergunta.lower() == \"sair\":\n        print(\"Até logo!\")\n        break\n\n    print(\"IA pensando...\")\n    resposta = obter_resposta_ia(pergunta)\n    print(f\"IA: {resposta}\")\n```\n\n## Passo 4: O Desafio do Especialista (Upgrade)\n\nAgora é com você! Modifique o código acima para:\n\n1.  **Adicionar Memória:** Tente fazer o chatbot \"lembrar\" das perguntas anteriores (Dica: Use uma **Lista** para guardar o histórico de mensagens).\n2.  **Tratar Erro de Chave:** Adicione um tratamento específico para quando a chave da API estiver errada (`AuthenticationError`).\n3.  **Contar Tokens:** Tente exibir quantos tokens a resposta consumiu (Dica: Explore o objeto `response` que a API retorna).\n\n---\n\n## Entrega do Lab\n\nPara concluir este lab, envie um print do seu chatbot funcionando no Colab e responda:\n\n1.  Qual a principal dificuldade que você encontrou ao configurar a API?\n2.  Como você resolveu o desafio de adicionar \"memória\" ao chat?\n\n---\n\n### Cuidado com a Segurança!\n\n**Nunca** compartilhe sua chave de API publicamente (como no GitHub). No Colab, use o recurso \"Secrets\" (o ícone de chave na lateral esquerda) para guardar sua chave de forma protegida.",
+    "examples": [],
+    "summary": "**Nunca** compartilhe sua chave de API publicamente (como no GitHub). No Colab, use o recurso \"Secrets\" (o ícone de chave na lateral esquerda) para guardar sua chave de forma protegida.",
+    "estimated_time_minutes": 60
+  },
+  {
+    "id": "ia-busca-estados",
+    "course_id": "especialista-ia",
+    "title": "Espaço de Estados e Algoritmos de Busca",
+    "order": 17,
+    "description": "Entenda como as IAs tomam decisões complexas explorando labirintos de possibilidades.",
+    "learning_objectives": [
+      "Definir o conceito de Espaço de Estados.",
+      "Identificar o estado inicial, objetivo e operadores de transição.",
+      "Diferenciar busca cega (BFS/DFS) de busca heurística (A*).",
+      "Compreender como o GPS e o Deep Blue (Xadrez) utilizam estes conceitos."
+    ],
+    "key_concepts": [
+      "Estado Inicial",
+      "Estado Objetivo",
+      "BFS (Busca em Largura)",
+      "DFS (Busca em Profundidade)",
+      "Heurística"
+    ],
+    "content": "# Espaço de Estados e Algoritmos de Busca\n\nAntes das Redes Neurais dominarem o mundo, a IA era focada em \"Busca\". Quando você usa um GPS ou joga contra um computador no Xadrez, você está interagindo com algoritmos de busca.\n\n## 1. O que é o Espaço de Estados?\n\nImagine um labirinto ou um tabuleiro de xadrez. Cada posição possível é um **Estado**. O conjunto de todas as posições possíveis é o **Espaço de Estados**.\n\n**Componentes da Busca:**\n\n- **Estado Inicial:** Onde começamos (ex: sua localização atual no GPS).\n- **Operadores:** As ações possíveis (ex: \"virar à esquerda\", \"mover peão\").\n- **Teste de Objetivo:** Como sabemos que chegamos? (ex: o destino final).\n\n## 2. Busca Cega (Uninformed Search)\n\nA IA não tem ideia de quão perto está do objetivo, ela apenas testa todas as possibilidades.\n\n- **BFS (Busca em Largura):** Testa todos os vizinhos próximos antes de ir mais longe. Garante o caminho mais curto, mas gasta muita memória.\n- **DFS (Busca em Profundidade):** Segue um caminho até o fim antes de voltar e tentar outro. Gasta menos memória, mas pode se perder em caminhos infinitos.\n\n## 3. Busca Heurística: O \"Palpite\" Inteligente\n\nIA moderna usa **Heurísticas** (uma estimativa) para decidir qual caminho parece mais promissor.\n\n- **Algoritmo A\\* (A-Estrela):** É a base do Google Maps. Ele combina a distância já percorrida com uma \"estimativa\" da distância que falta (a heurística).\n\n## 4. O Exemplo do Xadrez\n\nNo xadrez, o número de estados é maior que o número de átomos no universo! A IA não consegue olhar todas as jogadas. Ela usa:\n\n1. **Poda Alfa-Beta:** Descarta caminhos que já se provaram ruins.\n2. **Função de Avaliação:** Atribui pontos para as peças (Peão=1, Rainha=9) para decidir se um estado é \"bom\" ou \"ruim\".\n\n## Exercício de Reflexão\n\n1. No jogo da velha (Tic-Tac-Toe), o espaço de estados é grande ou pequeno? Uma busca cega conseguiria resolvê-lo?\n2. Ao planejar uma rota de entrega, qual heurística você usaria para ajudar o algoritmo? (Ex: distância em linha reta?).\n\n---\n\n### Resumo do Aprendizado\n\n- O Espaço de Estados é o mapa de todas as decisões possíveis.\n- Busca Cega é exaustiva; Busca Heurística é focada e inteligente.\n- Algoritmos como A\\* e Poda Alfa-Beta permitem que a IA resolva problemas impossíveis para humanos em tempo recorde.",
+    "examples": [],
+    "summary": "- O Espaço de Estados é o mapa de todas as decisões possíveis.\n- Busca Cega é exaustiva; Busca Heurística é focada e inteligente.\n- Algoritmos como A\\* e Poda Alfa-Beta permitem que a IA resolva problemas impossíveis para humanos em tempo recorde.",
+    "estimated_time_minutes": 35
+  },
+  {
+    "id": "ia-logica-conhecimento",
+    "course_id": "especialista-ia",
+    "title": "Lógica Formal e Representação do Conhecimento",
+    "order": 18,
+    "description": "Descubra como traduzir o conhecimento humano para a linguagem das máquinas através da lógica simbólica.",
+    "learning_objectives": [
+      "Compreender os fundamentos da Lógica Proposicional e de Primeira Ordem.",
+      "Diferenciar Raciocínio Dedutivo de Raciocínio Indutivo.",
+      "Identificar o papel das Ontologias e Grafos de Conhecimento na IA.",
+      "Explorar como sistemas especialistas utilizam regras SE-ENTÃO."
+    ],
+    "key_concepts": [
+      "Lógica Simbólica",
+      "Dedução vs Indução",
+      "Sistemas Especialistas",
+      "Ontologias"
+    ],
+    "content": "# Lógica Formal e Representação do Conhecimento\n\nEnquanto a Busca (Módulo 4.1) foca em \"como chegar lá\", a Representação do Conhecimento foca em \"o que a IA sabe sobre o mundo\".\n\n## 1. IA Simbólica (GOFAI)\n\nAntes do Deep Learning, a IA era baseada em símbolos e regras lógicas. É o que chamamos de _Good Old-Fashioned AI_ (IA Clássica).\n\n- **A premissa:** Se pudermos descrever o mundo em regras lógicas, a máquina pode raciocinar sobre ele.\n\n## 2. Lógica e Raciocínio\n\nExistem duas formas principais da IA processar informações:\n\n### Raciocínio Dedutivo (Do Geral para o Particular)\n\nA partir de fatos conhecidos, chegamos a uma conclusão garantida.\n\n- **Fato 1:** Todo homem é mortal.\n- **Fato 2:** Sócrates é homem.\n- **Conclusão:** Sócrates é mortal.\n\n### Raciocínio Indutivo (Do Particular para o Geral)\n\nA partir de padrões observados, criamos uma regra provável. É a base do **Machine Learning**.\n\n- **Observação:** O sol nasceu hoje, ontem e anteontem.\n- **Conclusão provável:** O sol nasce todos os dias.\n\n## 3. Sistemas Especialistas\n\nSão programas que imitam a tomada de decisão de um especialista humano (ex: um médico ou engenheiro). Eles usam uma **Base de Conhecimento** e um **Motor de Interferência**.\n\n- **Regra:** SE (Paciente tem febre) E (Manchas vermelhas) ENTÃO (Possibilidade de Sarampo).\n\n## 4. Ontologias e Grafos de Conhecimento\n\nUma ontologia é um \"dicionário inteligente\" que define as relações entre as coisas.\n\n- **Exemplo:** \"Python\" é uma \"Linguagem\", que é um \"Software\", que é criado por \"Humanos\".\n\nOs **Grafos de Conhecimento** (como o do Google) conectam bilhões de fatos para que a IA entenda o contexto (\"Manga\" pode ser uma fruta ou uma peça de roupa).\n\n## Exercício de Reflexão\n\n1. Um robô aspirador que \"sabe\" que não deve cair da escada está usando lógica dedutiva ou um padrão aprendido?\n2. Como você criaria uma regra \"SE-ENTÃO\" para uma IA que decide se um e-mail é urgente?\n\n---\n\n### Resumo do Aprendizado\n\n- Lógica Proposicional é o alicerce do raciocínio computacional.\n- Dedução foca na certeza; Indução foca em padrões e probabilidades.\n- Sistemas Especialistas automatizam o conhecimento técnico humano.\n- Grafos de Conhecimento dão \"contexto\" e significado para os dados da IA.",
+    "examples": [],
+    "summary": "A partir de fatos conhecidos, chegamos a uma conclusão garantida.\n\n- **Fato 1:** Todo homem é mortal.\n- **Fato 2:** Sócrates é homem.\n- **Conclusão:** Sócrates é mortal.\n\n#",
+    "estimated_time_minutes": 30
+  },
+  {
+    "id": "ia-ml-fundamentos",
+    "course_id": "especialista-ia",
+    "title": "Fundamentos de Machine Learning",
+    "order": 19,
+    "description": "Entenda como as máquinas aprendem a partir de dados e a diferença entre os principais estilos de aprendizado.",
+    "learning_objectives": [
+      "Definir o que é Machine Learning segundo Arthur Samuel.",
+      "Diferenciar Aprendizado Supervisionado de Não Supervisionado.",
+      "Identificar problemas de Classificação vs. Regressão.",
+      "Compreender o conceito de Clustering (Agrupamento)."
+    ],
+    "key_concepts": [
+      "Dados de Treino vs Teste",
+      "Supervisionado",
+      "Não Supervisionado",
+      "Labels (Rótulos)"
+    ],
+    "content": "# Fundamentos de Machine Learning (ML)\n\nMachine Learning é o campo de estudo que dá às máquinas a habilidade de aprender sem serem explicitamente programadas. Em vez de regras \"SE-ENTÃO\", usamos **Dados**.\n\n## 1. O Paradigma do Aprendizado\n\n- **Programação Tradicional:** Dados + Regras -> Resultados.\n- **Machine Learning:** Dados + Resultados -> Regras.\n\n## 2. Aprendizado Supervisionado (Com \"Professor\")\n\nNeste modelo, fornecemos à IA dados que já têm a **resposta correta** (chamada de **Label** ou Rótulo).\n\n### Classificação (Categorias)\n\nA IA tenta prever a qual categoria algo pertence.\n\n- **Exemplo:** \"Este e-mail é Spam ou Não Spam?\", \"Esta imagem é um gato ou um cachorro?\".\n\n### Regressão (Números)\n\nA IA tenta prever um valor numérico contínuo.\n\n- **Exemplo:** \"Qual será o preço desta casa baseado no tamanho?\", \"Quantas vendas teremos amanhã?\".\n\n## 3. Aprendizado Não Supervisionado (Descoberta)\n\nAqui, a IA recebe dados **sem rótulos**. Ela deve encontrar padrões e estruturas por conta própria.\n\n### Clustering (Agrupamento)\n\nA IA agrupa itens semelhantes sem saber o que eles são.\n\n- **Exemplo:** Agrupar clientes de um e-commerce em \"Perfis de Compra\" (ex: Econômicos, Gastadores, Tecnológicos).\n\n### Redução de Dimensionalidade\n\nSimplificar dados complexos mantendo o que é importante.\n\n## 4. O Fluxo de Trabalho (Pipeline)\n\nPara treinar qualquer modelo, dividimos nossos dados:\n\n1. **Dados de Treino (80%):** Onde a IA estuda e aprende os padrões.\n2. **Dados de Teste (20%):** Onde verificamos se a IA realmente aprendeu ou se apenas decorou.\n\n> **⚠️ O Perigo do Overfitting:** É quando a IA \"decora\" os dados de treino tão bem que não consegue lidar com nada novo. É como um aluno que decora o gabarito mas não entende a matéria.\n\n## Exercício Prático de Fixação\n\n1. Classifique os problemas abaixo como Supervisionado ou Não Supervisionado:\n    - Prever o preço de uma ação na bolsa: \\***\\*\\_\\_\\*\\***\n    - Identificar rostos em uma foto (sem nomes): \\***\\*\\_\\_\\*\\***\n    - Filtrar comentários tóxicos em uma rede social: \\***\\*\\_\\_\\*\\***\n2. Qual a diferença entre Classificação e Regressão?\n\n---\n\n### Resumo do Aprendizado\n\n- ML troca regras manuais por padrões aprendidos em dados.\n- Supervisionado usa rótulos (Labels) para ensinar a IA.\n- Não Supervisionado encontra grupos (Clusters) escondidos nos dados.\n- Treinar e Testar são as duas pernas de qualquer projeto de ML.",
+    "examples": [],
+    "summary": "- ML troca regras manuais por padrões aprendidos em dados.\n- Supervisionado usa rótulos (Labels) para ensinar a IA.\n- Não Supervisionado encontra grupos (Clusters) escondidos nos dados.\n- Treinar e Testar são as duas pernas de qualquer projeto de ML.",
+    "estimated_time_minutes": 35
+  },
+  {
+    "id": "ia-deep-learning",
+    "course_id": "especialista-ia",
+    "title": "Redes Neurais e Deep Learning",
+    "order": 20,
+    "description": "Conheça o motor por trás dos LLMs: como os neurônios artificiais se conectam para resolver problemas complexos.",
+    "learning_objectives": [
+      "Explicar o funcionamento de um Neurônio Artificial (Perceptron).",
+      "Identificar as camadas de uma Rede Neural: Entrada, Oculta e Saída.",
+      "Compreender os conceitos de Pesos e Funções de Ativação.",
+      "Diferenciar Machine Learning de Deep Learning."
+    ],
+    "key_concepts": [
+      "Neurônio Artificial",
+      "Pesos (Weights)",
+      "Função de Ativação",
+      "Camadas (Layers)"
+    ],
+    "content": "# Redes Neurais e Deep Learning\n\nSe o Machine Learning tradicional usa algoritmos estatísticos, o **Deep Learning** (Aprendizado Profundo) usa estruturas inspiradas no cérebro humano: as **Redes Neurais Artificiais**.\n\n## 1. O Neurônio Artificial (Perceptron)\n\nO átomo de qualquer rede neural é o neurônio. Ele funciona assim:\n\n1. **Entradas (Inputs):** Recebe sinais (números).\n2. **Pesos (Weights):** Atribui importância para cada sinal.\n3. **Soma:** Soma tudo.\n4. **Função de Ativação:** Decide se deve \"disparar\" o sinal para o próximo neurônio.\n\n## 2. A Arquitetura das Redes\n\nUma rede neural é organizada em **Camadas (Layers)**:\n\n- **Camada de Entrada (Input Layer):** Recebe os dados brutos (ex: os pixels de uma imagem).\n- **Camadas Ocultas (Hidden Layers):** Onde a \"mágica\" acontece. Elas extraem padrões cada vez mais complexos.\n- **Camada de Saída (Output Layer):** Entrega a resposta final (ex: \"É um Gato\").\n\n> **💡 Por que \"Deep\"?** Chamamos de \"Deep\" Learning porque as redes modernas têm centenas de camadas ocultas (são \"profundas\").\n\n## 3. Pesos: O Conhecimento da IA\n\nQuando dizemos que treramos uma IA, estamos na verdade ajustando os **Pesos**. Se a IA erra, um algoritmo chamado **Backpropagation** volta na rede e ajusta os pesos para que ela acerte na próxima vez.\n\n## 4. Deep Learning vs Machine Learning\n\n| Característica | Machine Learning (Tradicional)           | Deep Learning                       |\n| :------------- | :--------------------------------------- | :---------------------------------- |\n| **Dados**      | Funciona bem com poucos dados            | Precisa de BIÕES de dados           |\n| **Hardware**   | Roda em qualquer computador              | Precisa de GPUs potentes            |\n| **Engenharia** | Humanos precisam extrair características | A IA extrai características sozinha |\n\n## Exercício de Reflexão\n\n1. Imagine uma rede neural que detecta se uma fruta está madura. Quais seriam os \"Pesos\" mais importantes (Cor, Peso, Cheiro)?\n2. Por que você acha que os LLMs (como ChatGPT) são considerados Deep Learning e não apenas Machine Learning tradicional?\n\n---\n\n### Resumo do Aprendizado\n\n- Redes Neurais imitam (de forma simplificada) neurônios biológicos.\n- Pesos definem a inteligência: quanto maior o peso, mais importante é aquele dado.\n- Camadas Ocultas são as \"fábricas de padrões\" da IA.\n- Deep Learning é Machine Learning com esteroides: mais camadas, mais dados, mais poder.",
+    "examples": [],
+    "summary": "- Redes Neurais imitam (de forma simplificada) neurônios biológicos.\n- Pesos definem a inteligência: quanto maior o peso, mais importante é aquele dado.\n- Camadas Ocultas são as \"fábricas de padrões\" da IA.\n- Deep Learning é Machine Learning com esteroides: mais camadas, mais dados, mais poder.",
+    "estimated_time_minutes": 40
+  },
+  {
+    "id": "ia-lab-ml-classificacao",
+    "course_id": "especialista-ia",
+    "title": "LAB 4: Treinando seu Primeiro Modelo de ML",
+    "order": 21,
+    "description": "Saia da teoria e coloque a mão na massa! Use o Scikit-Learn para treinar uma IA que classifica flores automaticamente.",
+    "learning_objectives": [
+      "Carregar um dataset clássico (Iris Dataset).",
+      "Dividir dados em conjuntos de Treino e Teste.",
+      "Treinar um modelo de Árvore de Decisão.",
+      "Avaliar a precisão da IA."
+    ],
+    "key_concepts": [
+      "Scikit-Learn",
+      "Decision Tree",
+      "Train-Test Split",
+      "Accuracy Score"
+    ],
+    "content": "# LAB 4: Treinando seu Primeiro Modelo de ML\n\nEscrever regras manuais para identificar uma flor é difícil. Hoje, vamos deixar que a máquina aprenda essas regras sozinha usando o **Scikit-Learn**, a biblioteca mais famosa de ML do mundo.\n\n## Passo 1: Preparando as Ferramentas\n\nNo Google Colab, vamos importar o que precisamos. O Scikit-Learn já vem instalado no Colab por padrão!\n\n```python\nfrom sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.metrics import accuracy_score\n```\n\n## Passo 2: Carregando os Dados (IRIS Dataset)\n\nO dataset Iris contém medidas de 150 flores de 3 espécies diferentes.\n\n```python\n# Carregando os dados\niris = load_iris()\nX = iris.data  # Características (comprimento/largura da pétala)\ny = iris.target # Rótulo (A espécie da flor)\n\nprint(f\"Características: {iris.feature_names}\")\nprint(f\"Espécies: {iris.target_names}\")\n```\n\n## Passo 3: Dividindo Treino e Teste\n\nNão podemos testar a IA com os mesmos dados que ela usou para estudar.\n\n```python\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\nprint(f\"Treinaremos com {len(X_train)} flores e testaremos com {len(X_test)}.\")\n```\n\n## Passo 4: Treinando a IA\n\nVamos usar um algoritmo chamado **Árvore de Decisão** (Decision Tree).\n\n```python\n# 1. Criar o modelo\nmodelo = DecisionTreeClassifier()\n\n# 2. Treinar (Ajustar os pesos/regras)\nmodelo.fit(X_train, y_train)\n\n# 3. Fazer previsões com os dados de teste\nprevisoes = modelo.predict(X_test)\n```\n\n## Passo 5: Avaliando o Resultado\n\n```python\nprecisao = accuracy_score(y_test, previsoes)\nprint(f\"A precisão da nossa IA foi de: {precisao * 100:.2f}%\")\n```\n\n---\n\n## O Desafio do Especialista\n\n1. **Novos Dados:** Invente as medidas de uma flor (ex: `[[5.1, 3.5, 1.4, 0.2]]`) e use `modelo.predict(nova_flor)` para ver qual espécie a IA acha que ela é.\n2. **Troque o Modelo:** Tente trocar o `DecisionTreeClassifier` por um `RandomForestClassifier` (importando de `sklearn.ensemble`). A precisão melhorou?\n\n---\n\n## Entrega do Lab\n\nEnvie o código completo do Passo 4 e 5 e responda:\n\n1. Qual foi a precisão final do seu modelo?\n2. Por que dividimos os dados em treino e teste em vez de usar tudo para treinar?\n\n---\n\n### Dica de Ouro\n\nA Árvore de Decisão é muito parecida com um fluxograma que a IA cria sozinha. No próximo módulo, veremos como esses modelos podem ser automatizados via N8N!",
+    "examples": [],
+    "summary": "A Árvore de Decisão é muito parecida com um fluxograma que a IA cria sozinha. No próximo módulo, veremos como esses modelos podem ser automatizados via N8N!",
+    "estimated_time_minutes": 50
+  },
+  {
+    "id": "ia-automacao-n8n",
+    "course_id": "especialista-ia",
+    "title": "Introdução ao N8N e Automação Low-code",
+    "order": 22,
+    "description": "Saia do código puro e aprenda a criar automações poderosas visualmente usando o N8N.",
+    "learning_objectives": [
+      "Identificar o que é uma ferramenta Low-code e suas vantagens.",
+      "Compreender a arquitetura de Workflows, Nós (Nodes) e Gatilhos (Triggers).",
+      "Explorar a interface do N8N.",
+      "Diferenciar automação síncrona de assíncrona."
+    ],
+    "key_concepts": [
+      "Low-code",
+      "Workflow",
+      "Node",
+      "Trigger"
+    ],
+    "content": "# Introdução ao N8N e Automação Low-code\n\nNem toda solução de IA precisa de centenas de linhas de código Python. Muitas vezes, a forma mais rápida e profissional de entregar valor é através da **Automação Low-code**.\n\n## 1. O que é Low-code?\n\nLow-code (\"pouco código\") é uma abordagem de desenvolvimento que permite criar aplicações e automações usando interfaces visuais (arrastar e soltar) em vez de escrever tudo manualmente.\n\n- **Vantagem:** Velocidade de entrega e facilidade de manutenção.\n- **Quando usar:** Integração entre apps, fluxos de dados repetitivos e prototipagem rápida.\n\n## 2. Conhecendo o N8N\n\nO **N8N** é uma ferramenta de automação de fluxo de trabalho poderosa e extensível. Diferente de concorrentes como Zapier, o N8N permite um controle técnico muito maior e pode ser instalado em seu próprio servidor.\n\n### Conceitos Fundamentais:\n\n- **Workflows:** O fluxo completo, do início ao fim.\n- **Nodes (Nós):** Cada \"caixinha\" que faz uma ação (ex: \"Enviar E-mail\", \"Consultar ChatGPT\").\n- **Triggers (Gatilhos):** O que inicia o fluxo (ex: \"Novo formulário recebido\", \"A cada 1 hora\").\n\n## 3. A Estrutura de um Workflow\n\nUm workflow básico segue esta lógica:\n\n1.  **Trigger:** Algo acontece (Evento).\n2.  **Ação 1:** O N8N busca dados (ex: Google Sheets).\n3.  **Ação 2:** A IA processa esses dados (ex: OpenAI Node).\n4.  **Ação 3:** O resultado é enviado para algum lugar (ex: Slack ou E-mail).\n\n## 4. Por que o N8N para Especialistas em IA?\n\nO N8N possui **nós nativos para IA** (LangChain integrado). Isso permite criar agentes complexos que usam memórias, ferramentas e diferentes modelos de linguagem sem precisar gerenciar toda a infraestrutura de código de baixo nível.\n\n## Exercício de Reflexão\n\n1. Pense em uma tarefa repetitiva que você faz no trabalho. Como ela seria desenhada em um \"workflow\"? Qual seria o Trigger?\n2. Qual a principal vantagem de usar N8N em vez de escrever um script Python para integrar o Gmail com o Google Sheets?\n\n---\n\n### Resumo do Aprendizado\n\n- Low-code acelera a criação de soluções sem perder o poder técnico.\n- N8N organiza automações através de Workflows, Nós e Gatilhos.\n- O ecossistema de Nodes do N8N permite conectar centenas de apps em minutos.\n- A integração nativa com IA torna o N8N uma ferramenta essencial para orquestração de agentes.",
+    "examples": [],
+    "summary": "- Low-code acelera a criação de soluções sem perder o poder técnico.\n- N8N organiza automações através de Workflows, Nós e Gatilhos.\n- O ecossistema de Nodes do N8N permite conectar centenas de apps em minutos.\n- A integração nativa com IA torna o N8N uma ferramenta essencial para orquestração de agentes.",
+    "estimated_time_minutes": 30
+  },
+  {
+    "id": "ia-n8n-integracao",
+    "course_id": "especialista-ia",
+    "title": "Integração de LLMs no N8N",
+    "order": 23,
+    "description": "Aprenda a conectar o cérebro da IA aos seus dados do dia a dia: Planilhas e E-mails.",
+    "learning_objectives": [
+      "Configurar credenciais da OpenAI no N8N.",
+      "Utilizar o Nó da OpenAI para processar textos dinâmicos.",
+      "Conectar gatilhos do Google Sheets e Gmail.",
+      "Manipular dados entre diferentes serviços no workflow."
+    ],
+    "key_concepts": [
+      "API Credentials",
+      "OpenAI Node",
+      "Google Sheets Trigger",
+      "Data Mapping"
+    ],
+    "content": "# Integração de LLMs no N8N: Conectando o Cérebro\n\nA verdadeira mágica acontece quando a IA sai do \"chat\" e começa a ler seus e-mails e atualizar suas planilhas automaticamente.\n\n## 1. Configurando Credenciais\n\nAntes de começar, o N8N precisa de permissão para falar com a OpenAI e com o Google.\n\n- No N8N, vá em **Credentials** > **Add Credential**.\n- Cole sua `API Key` da OpenAI.\n- Para o Google, você precisará configurar uma aplicação no Google Cloud (OAuth), o que garante máxima segurança.\n\n## 2. O Nó da OpenAI (Chat Model)\n\nO nó da OpenAI no N8N é muito versátil. Você pode:\n\n- **Model:** Escolher entre `gpt-3.5-turbo`, `gpt-4o`, etc.\n- **Prompt:** Usar variáveis de nós anteriores. Ex: `Resuma este e-mail: {{ $json.body }}`.\n- **Output:** O N8N recebe a resposta e a coloca em um formato pronto para ser usado no próximo passo.\n\n## 3. Workflow Exemplar: Analista de Planilha\n\nImagine que você recebe centenas de feedbacks de clientes em uma planilha.\n\n1. **Trigger:** Google Sheets (On Row Added).\n2. **Ação 1:** OpenAI Node (Prompt: \"Classifique o sentimento deste feedback como Positivo ou Negativo\").\n3. **Ação 2:** Google Sheets (Update Row). A IA escreve a classificação na coluna C da mesma planilha.\n\n## 4. Workflow Exemplar: Triagem de E-mail\n\n1. **Trigger:** Gmail (On Message Received).\n2. **Ação 1:** OpenAI Node (Prompt: \"Este e-mail é um pedido de orçamento? Responda Sim ou Não\").\n3. **Ação 2:** Nó de Condição (IF). Se \"Sim\", envie um alerta para o Slack. Se \"Não\", ignore.\n\n## 5. Mapeamento de Dados (Expressões)\n\nNo N8N, usamos **Expressões** para passar dados de uma caixinha para outra. É como clicar e arrastar o dado que você quer usar.\n\n- `{{ $json.from }}`: Pega o remetente do e-mail.\n- `{{ $node[\"AI\"].json.content }}`: Pega a resposta gerada pela IA.\n\n## Exercício de Reflexão\n\n1. Se você quisesse criar um bot que responde e-mails automaticamente, quais seriam os riscos de segurança? Como o N8N ajuda a mitigar isso?\n2. Em qual dos workflows acima você usaria uma temperatura maior (criativa) ou menor (fiel aos fatos)?\n\n---\n\n### Resumo do Aprendizado\n\n- Credenciais seguras são a base de qualquer integração.\n- O Nó da OpenAI transforma o N8N em uma ferramenta \"inteligente\".\n- Gatilhos de apps de produtividade (Sheets, Gmail) permitem automatizar processos de negócio reais.\n- Expressões permitem que os dados fluam livremente entre os serviços conectados.",
+    "examples": [],
+    "summary": "- Credenciais seguras são a base de qualquer integração.\n- O Nó da OpenAI transforma o N8N em uma ferramenta \"inteligente\".\n- Gatilhos de apps de produtividade (Sheets, Gmail) permitem automatizar processos de negócio reais.\n- Expressões permitem que os dados fluam livremente entre os serviços conectados.",
+    "estimated_time_minutes": 40
+  },
+  {
+    "id": "ia-openai-api",
+    "course_id": "especialista-ia",
+    "title": "GPT e Python: Criando Ferramentas com a API",
+    "order": 24,
+    "description": "Domine a API da OpenAI para criar aplicações inteligentes com controle total sobre parâmetros, custos e comportamento.",
+    "learning_objectives": [
+      "Configurar e autenticar com a API da OpenAI",
+      "Manipular parâmetros como temperature, max_tokens e top_p",
+      "Implementar Assistants e Threads para conversas contextuais",
+      "Calcular e otimizar custos de uso da API",
+      "Processar informações em lote (batch processing)"
+    ],
+    "key_concepts": [
+      "API Keys e Autenticação",
+      "Parâmetros de Geração",
+      "Assistants API",
+      "Threads e Mensagens",
+      "Batch Processing",
+      "Gestão de Custos"
+    ],
+    "content": "# GPT e Python: Criando Ferramentas com a API\n\nUsar o ChatGPT pela interface web é apenas o começo. O verdadeiro poder está em integrar a inteligência da OpenAI diretamente em suas aplicações Python.\n\n## 1. Configuração Inicial\n\n### Instalação da Biblioteca\n\n```python\npip install openai\n```\n\n### Autenticação com API Key\n\n```python\nfrom openai import OpenAI\nimport os\n\n# Método 1: Variável de ambiente (recomendado)\nclient = OpenAI(api_key=os.getenv(\"OPENAI_API_KEY\"))\n\n# Método 2: Hardcoded (NÃO recomendado para produção)\nclient = OpenAI(api_key=\"sk-...\")\n```\n\n**⚠️ Segurança:** Nunca commite API keys no Git. Use `.env` files ou gerenciadores de secrets.\n\n## 2. Primeira Interação com a API\n\n```python\nresponse = client.chat.completions.create(\n    model=\"gpt-4\",\n    messages=[\n        {\"role\": \"system\", \"content\": \"Você é um assistente técnico especializado em Python.\"},\n        {\"role\": \"user\", \"content\": \"Como criar uma lista de números pares de 0 a 20?\"}\n    ]\n)\n\nprint(response.choices[0].message.content)\n```\n\n### Estrutura da Resposta\n\nA API retorna um objeto JSON com informações sobre a resposta, incluindo o conteúdo gerado, tokens usados e metadados.\n\n## 3. Parâmetros Essenciais\n\n### Temperature (0.0 - 2.0)\n\nControla a aleatoriedade das respostas. Temperature baixa (0.0) gera respostas determinísticas, ideal para código e fatos. Temperature alta (1.5-2.0) gera respostas criativas.\n\n### Max Tokens\n\nLimita o tamanho da resposta para controlar custos e garantir respostas concisas.\n\n### Top P (Nucleus Sampling)\n\nAlternativa à temperature para controlar diversidade das respostas.\n\n### Frequency e Presence Penalty\n\nReduzem repetições e incentivam novos tópicos na geração de texto.\n\n## 4. Assistants API: Conversas Contextuais\n\nA Assistants API permite criar assistentes com memória persistente, ferramentas e instruções customizadas.\n\n### Componentes Principais:\n- **Assistant**: Configuração do comportamento e ferramentas\n- **Thread**: Conversa persistente\n- **Messages**: Mensagens trocadas na conversa\n- **Runs**: Execuções do assistant\n\n## 5. Diferença entre Modelos\n\n| Modelo | Contexto | Custo | Uso Ideal |\n|--------|----------|-------|-----------|\n| gpt-4-turbo | 128k tokens | $$ | Análise de documentos longos |\n| gpt-4 | 8k tokens | $$ | Raciocínio complexo |\n| gpt-3.5-turbo | 16k tokens | $ | Chatbots, tarefas simples |\n| gpt-4o | 128k tokens | $ | Multimodal (texto + imagem) |\n\n## 6. Calculando Custos\n\nÉ essencial monitorar o uso de tokens para controlar custos. A API retorna informações de uso em cada resposta.\n\n```python\ndef calcular_custo(prompt_tokens, completion_tokens, modelo=\"gpt-4\"):\n    precos = {\n        \"gpt-4\": {\"input\": 0.03, \"output\": 0.06},\n        \"gpt-3.5-turbo\": {\"input\": 0.0015, \"output\": 0.002}\n    }\n    custo_input = (prompt_tokens / 1000) * precos[modelo][\"input\"]\n    custo_output = (completion_tokens / 1000) * precos[modelo][\"output\"]\n    return custo_input + custo_output\n```\n\n## 7. Batch Processing\n\nPara processar grandes volumes, use batch processing com desconto de 50% nos custos.\n\n## 8. Prompt Engineering na Prática\n\nUse templates reutilizáveis para padronizar interações e facilitar manutenção.\n\n## 9. Tratamento de Erros\n\nImplemente tratamento robusto para erros de API, rate limits e falhas de rede.\n\n## 10. Boas Práticas\n\n1. Cache de respostas comuns\n2. Retry logic com backoff exponencial\n3. Monitoramento de tokens e custos\n4. Validação de inputs\n5. Fallbacks para falhas de API\n\n---\n\n### Resumo do Aprendizado\n\n- A API da OpenAI oferece controle total sobre parâmetros de geração\n- Assistants API permite criar conversas contextuais persistentes\n- Diferentes modelos têm trade-offs entre custo, velocidade e capacidade\n- Batch processing reduz custos em 50% para tarefas não urgentes\n- Prompt templates e tratamento de erros são essenciais para produção",
+    "examples": [],
+    "summary": "- A API da OpenAI oferece controle total sobre parâmetros de geração\\n- Assistants API permite criar conversas contextuais persistentes\\n- Diferentes modelos têm trade-offs entre custo, velocidade e capacidade\\n- Batch processing reduz custos em 50% para tarefas não urgentes\\n- Prompt templates e tratamento de erros são essenciais para produção",
+    "estimated_time_minutes": 90
+  },
+  {
+    "id": "ia-fine-tuning",
+    "course_id": "especialista-ia",
+    "title": "Fine-Tuning: Quando e Por Que Usar?",
+    "order": 25,
+    "description": "Entenda a diferença entre treinar um modelo do zero e ajustar um modelo pré-treinado para o seu negócio.",
+    "learning_objectives": [
+      "Definir o conceito de Fine-tuning (Ajuste Fino).",
+      "Comparar Prompt Engineering vs. Fine-tuning.",
+      "Identificar casos de uso ideais para Fine-tuning.",
+      "Compreender o custo e a complexidade de manter modelos customizados."
+    ],
+    "key_concepts": [
+      "Pre-trained Models",
+      "Fine-tuning",
+      "RAG vs Fine-tuning",
+      "Dataset de Treino"
+    ],
+    "content": "# Fine-Tuning: Customizando o Cérebro da IA\n\nMuitas empresas acham que precisam \"criar sua própria IA\". Na verdade, 99% delas precisam apenas de **Fine-tuning** (Ajuste Fino) ou, mais recentemente, de **RAG** (que veremos no Módulo 6).\n\n## 1. O que é Fine-tuning?\n\nFine-tuning é o processo de pegar um modelo que já sabe falar (como o GPT-4o ou Llama 3) e dar a ele um treinamento extra com um dataset específico.\n\n- **Mentalidade:** É como pegar um médico recém-formado (Modelo Base) e dar a ele uma residência específica em cardiologia (Fine-tuning).\n\n## 2. Prompt Engineering vs. Fine-tuning\n\n| Característica   | Prompt Engineering / RAG          | Fine-tuning                 |\n| :--------------- | :-------------------------------- | :-------------------------- |\n| **Custo**        | Baixo (apenas tokens)             | Alto (treinamento + infra)  |\n| **Conhecimento** | Informação externa e dinâmica     | Estilo, Tom e Padrões fixos |\n| **Velocidade**   | Instantâneo                       | Demorado (dias/semanas)     |\n| **Novos Dados**  | Ótimo para dados que mudam sempre | Ruim (requer novo treino)   |\n\n## 3. Quando o Fine-tuning é a melhor opção?\n\nVocê deve considerar o Fine-tuning quando o Prompt Engineering não for suficiente:\n\n- **Tom de Voz e Estilo:** Sua marca tem um jeito muito específico de falar que é difícil descrever em poucas palavras.\n- **Formatação de Saída Rígida:** Você precisa que o modelo responda SEMPRE em um JSON complexo e muito específico.\n- **Domínio Técnico Extremo:** Você trabalha com termos médicos ou jurídicos novos que a IA base não conhece bem.\n- **Redução de Latência:** Um modelo menor com fine-tuning pode ser mais rápido que um modelo gigante com um prompt imenso.\n\n## 4. O Dataset de Fine-tuning\n\nPara fazer um fine-tuning de qualidade, você precisa de centenas ou milhares de exemplos no formato:\n\n```json\n{ \"prompt\": \"Pergunta do usuário\", \"completion\": \"Resposta ideal da sua empresa\" }\n```\n\n## 5. O Perigo da Estagnação\n\nO maior risco do Fine-tuning é que o conhecimento fica \"congelado\" na data do treino. Se os dados da sua empresa mudarem amanhã, você terá que treinar a IA de novo. Por isso, para **Conhecimento Atualizado**, usamos **RAG** (Retrieval Augmented Generation).\n\n## Exercício de Reflexão\n\n1. Uma empresa de advocacia quer uma IA que responda sobre as leis que foram aprovadas ontem. Ela deve usar Fine-tuning ou RAG? Por quê?\n2. Uma empresa de games quer que seu NPC (personagem do jogo) fale como um pirata do século XVIII, mantendo o estilo o tempo todo. Fine-tuning é uma boa opção?\n\n---\n\n### Resumo do Aprendizado\n\n- Fine-tuning ajusta o \"jeito\" e a \"especialidade\" do modelo.\n- Não use Fine-tuning para ensinar fatos novos que mudam o tempo todo (use RAG).\n- Fine-tuning exige um dataset de alta qualidade e curadoria humana.\n- É uma ferramenta poderosa para branding, latência e formatos de dados rígidos.",
+    "examples": [],
+    "summary": "- Fine-tuning ajusta o \"jeito\" e a \"especialidade\" do modelo.\n- Não use Fine-tuning para ensinar fatos novos que mudam o tempo todo (use RAG).\n- Fine-tuning exige um dataset de alta qualidade e curadoria humana.\n- É uma ferramenta poderosa para branding, latência e formatos de dados rígidos.",
+    "estimated_time_minutes": 35
+  },
+  {
+    "id": "ia-gestao-api",
+    "course_id": "especialista-ia",
+    "title": "Gestão de Custos e Segurança de APIs",
+    "order": 26,
+    "description": "Aprenda a proteger suas chaves e a não ter surpresas na fatura no final do mês.",
+    "learning_objectives": [
+      "Compreender o modelo de cobrança por tokens (Pay-as-you-go).",
+      "Utilizar variáveis de ambiente (.env) para proteger segredos.",
+      "Configurar limites de gastos e alertas nas plataformas de IA.",
+      "Identificar boas práticas de segurança em repositórios Git."
+    ],
+    "key_concepts": [
+      "Tokens Billing",
+      "Environment Variables",
+      "API Key Rotation",
+      "Usage Limits"
+    ],
+    "content": "# Gestão de Custos e Segurança de APIs\n\nUm Especialista em IA não é apenas quem cria modelos, mas quem sabe gerenciar a operação. Ignorar a segurança ou os custos pode custar caro para você ou para sua empresa.\n\n## 1. Como a IA é cobrada?\n\nDiferente de um Netflix (assinatura mensal fixa), a maioria das APIs de IA (OpenAI, Anthropic, Gemini) cobra por **Uso**.\n\n- **Tokens de Entrada (Prompt):** O que você envia custa X.\n- **Tokens de Saída (Completion):** O que a IA responde custa Y (geralmente mais caro que a entrada).\n- **Unidade:** Geralmente cobrado por 1 milhão de tokens.\n\n### Dicas de Economia:\n\n1. **Modelos Menores:** Use o GPT-4o para tarefas complexas e o GPT-4o-mini para tarefas simples (é 10x mais barato!).\n2. **Prompts Curtos:** Evite enviar informações desnecessárias.\n3. **Cashing de Contexto:** Algumas ferramentas permitem \"reutilizar\" o contexto anterior sem pagar de novo.\n\n## 2. Segurança de Chaves de API\n\nSua chave de API é como sua senha do banco. Se alguém a roubar, poderá gastar milhares de dólares em seu nome.\n\n### O erro mais comum:\n\nColocar a chave direto no código e subir para o GitHub. Robôs escaneiam o GitHub 24h por dia em busca de chaves!\n\n### A Solução: Variáveis de Ambiente (`.env`)\n\nNunca escreva a chave no script. Crie um arquivo chamado `.env` e use uma biblioteca como `python-dotenv`.\n\n```python\n# Arquivo .env\nOPENAI_API_KEY=sk-xxxx...\n\n# Código Python\nimport os\nfrom dotenv import load_dotenv\n\nload_dotenv()\napi_key = os.getenv(\"OPENAI_API_KEY\")\n```\n\n## 3. Configurando Limites de Gastos\n\nVá nas configurações da sua conta original (ex: OpenAI Dashboard):\n\n- **Soft Limit:** Receba um e-mail quando gastar, por exemplo, $10.00.\n- **Hard Limit:** A API para de funcionar automaticamente quando atingir o limite (ex: $50.00). **Sempre configure isso!**\n\n## 4. Rotação de Chaves\n\nSe você suspeitar que uma chave vazou:\n\n1. **Delete** a chave antiga imediatamente.\n2. **Gere** uma nova chave.\n3. **Atualize** seus sistemas.\n\n## Exercício Prático\n\n1. Acesse o painel de uso da sua conta de IA preferida e identifique quanto você gastou nos últimos 7 dias.\n2. Crie um arquivo `.env` de exemplo (sem uma chave real) e um script Python que leia esse segredo.\n\n---\n\n### Resumo do Aprendizado\n\n- API de IA é \"Pay-as-you-go\": você paga o que usa em tokens.\n- O GPT-mini é seu melhor amigo para economizar em escala.\n- Variáveis de ambiente são obrigatórias para segurança.\n- Limites de gastos (Hard Limits) evitam dívidas inesperadas.",
+    "examples": [],
+    "summary": "- API de IA é \"Pay-as-you-go\": você paga o que usa em tokens.\n- O GPT-mini é seu melhor amigo para economizar em escala.\n- Variáveis de ambiente são obrigatórias para segurança.\n- Limites de gastos (Hard Limits) evitam dívidas inesperadas.",
+    "estimated_time_minutes": 30
+  },
+  {
+    "id": "ia-lab-n8n-automacao",
+    "course_id": "especialista-ia",
+    "title": "LAB 5: Automação de Análise de Sentimentos",
+    "order": 27,
+    "description": "Crie seu primeiro workflow de produção! Use o N8N para monitorar e-mails e classificar o humor dos clientes automaticamente.",
+    "learning_objectives": [
+      "Construir um workflow do zero no N8N.",
+      "Integrar o Gmail como Gatilho (Trigger).",
+      "Utilizar o nó da OpenAI para análise de texto.",
+      "Condicionar o fluxo baseando-se no resultado da IA."
+    ],
+    "key_concepts": [
+      "n8n Automation",
+      "Sentiment Analysis",
+      "Conditional Logic (IF Node)",
+      "Workflow Production"
+    ],
+    "content": "# LAB 5: Automação de Análise de Sentimentos no N8N\n\nNeste laboratório, você vai deixar de ser um programador de scripts isolados para se tornar um arquiteto de automações. Vamos criar um sistema que \"lê\" seus e-mails e decide quais precisam de atenção urgente com base no humor do remetente.\n\n## O Desafio\n\nImagine que você é o dono de uma agência. Você recebe dezenas de e-mails por dia. Queremos que a IA classifique cada novo e-mail como **\"FELIZ\"**, **\"NEUTRO\"** ou **\"RECLAMAÇÃO\"**. Se for uma reclamação, o sistema deve te enviar um alerta imediato.\n\n## Passo 1: O Gatilho (Gmail)\n\n1. No N8N, crie um novo workflow.\n2. Adicione o nó **Gmail**.\n3. Escolha o evento: **On Message Received**.\n4. Conecte sua conta do Google (OAuth ou Service Account).\n\n## Passo 2: O Cérebro (OpenAI)\n\n1. Conecte um nó da **OpenAI** após o Gmail.\n2. Selecione a ação **Chat**.\n3. No prompt, use o conteúdo do e-mail:\n    > \"Aja como um analista de suporte. Classifique o sentimento deste e-mail em uma única palavra (FELIZ, NEUTRO ou RECLAMAÇÃO). Texto do e-mail: {{ $json.body }}\"\n\n## Passo 3: O Filtro (Nó IF)\n\n1. Adicione um nó **IF** (Condição).\n2. Configure a regra: SE a resposta da IA é igual a \"RECLAMAÇÃO\".\n\n## Passo 4: A Reação (Notificação)\n\n1. No caminho **TRUE** (Verdadeiro/Reclamação), adicione um nó de **E-mail** ou **Slack**.\n2. Configure a mensagem: \"ALERTA URGENTE: Temos uma nova reclamação do cliente {{ $json.from }}!\".\n\n## Testando sua Automação\n\n1. Coloque o workflow em modo **Execute Workflow**.\n2. Envie um e-mail para você mesmo com um texto bem irritado (ex: \"O serviço de vocês é péssimo e estou muito bravo!\").\n3. Verifique se o N8N detectou o e-mail, se a IA classificou como RECLAMAÇÃO e se você recebeu o alerta.\n\n---\n\n## Entrega do Lab\n\nEnvie uma captura de tela do seu canvas (o desenho do workflow) no N8N e responda:\n\n1.  Como a IA classificou um e-mail com ironia (ex: \"Nossa, parabéns pela demora, nota 10\")?\n2.  Como você poderia melhorar o prompt para evitar falsos positivos? (Dica: Use Few-shot!).\n\n---\n\n### Dica para o Futuro\n\nVocê pode salvar esse resultado em um Google Sheets para ter um relatório semanal do humor dos seus clientes!",
+    "examples": [],
+    "summary": "Você pode salvar esse resultado em um Google Sheets para ter um relatório semanal do humor dos seus clientes!",
+    "estimated_time_minutes": 60
+  },
+  {
+    "id": "ia-langchain-intro",
+    "course_id": "especialista-ia",
+    "title": "Introdução ao LangChain: Chains e Loaders",
+    "order": 28,
+    "description": "Aprenda a orquestrar LLMs de forma profissional usando o framework mais popular do mercado: LangChain.",
+    "learning_objectives": [
+      "Identificar os componentes principais do LangChain.",
+      "Criar sequências de execução (Chains) simples.",
+      "Carregar dados externos usando Document Loaders.",
+      "Utilizar Prompt Templates para padronizar interações."
+    ],
+    "key_concepts": [
+      "LangChain Expression Language (LCEL)",
+      "Document Loaders",
+      "Chains",
+      "Prompt Templates"
+    ],
+    "content": "# Introdução ao LangChain: O Sistema Operacional da IA\n\nSe você quer construir algo mais complexo que um simples chat, você precisa de um framework de orquestração. O **LangChain** é o padrão da indústria para conectar o cérebro das IAs (LLMs) aos seus dados e ferramentas.\n\n## 1. Por que usar LangChain?\n\nEm vez de escrever código \"na mão\" para cada chamada de API, o LangChain oferece componentes modulares:\n\n- **Modularidade:** Troque de modelo (OpenAI para Gemini ou Llama) mudando apenas uma linha.\n- **Memória:** Gerencie o histórico da conversa automaticamente.\n- **Conectividade:** Centenas de conectores para PDFs, sites, bancos de dados, etc.\n\n## 2. Componentes Essenciais\n\n### Prompt Templates\n\nEm vez de strings fixas, usamos templates que aceitam variáveis dinâmicas.\n\n```python\nfrom langchain_core.prompts import ChatPromptTemplate\n\ntemplate = ChatPromptTemplate.from_template(\"Resuma este assunto de forma técnica: {assunto}\")\nprompt = template.format(assunto=\"Computação Quântica\")\n```\n\n### LLMs e Modelos de Chat\n\nO LangChain unifica a interface de diferentes provedores.\n\n```python\nfrom langchain_openai import ChatOpenAI\n\nmodelo = ChatOpenAI(model=\"gpt-4o-mini\")\n```\n\n### LCEL (LangChain Expression Language)\n\nÉ a linguagem de \"pipes\" (`|`) que usamos para encadear tarefas (Chains).\n\n```python\nchain = template | modelo\nresposta = chain.invoke({\"assunto\": \"Redes Neurais\"})\n```\n\n## 3. Document Loaders (Carregadores)\n\nO LangChain permite \"ler\" o mundo real. Existem loaders para quase tudo:\n\n- `PyPDFLoader`: Para ler arquivos PDF.\n- `WebBaseLoader`: Para ler o conteúdo de uma URL/site.\n- `JSONLoader`: Para processar dados estruturados.\n\n```python\nfrom langchain_community.document_loaders import WebBaseLoader\n\nloader = WebBaseLoader(\"https://exemplo.com/artigo\")\ndocumentos = loader.load()\n```\n\n## 4. O fluxo básico da Engenharia de IA\n\n1. **Load:** Carregar os dados (PDF, Web, etc).\n2. **Transform:** Quebrar o texto em pedaços menores (Chunking).\n3. **Embed:** Transformar o texto em números (Vectores).\n4. **Store:** Salvar em um Banco Vetorial (veremos na próxima aula).\n\n## Exercício Prático no Google Colab\n\n1. Instale o langchain: `!pip install langchain langchain-openai`.\n2. Crie um `PromptTemplate` que receba o nome de uma cidade e retorne uma curiosidade histórica sobre ela.\n3. Use o `WebBaseLoader` para carregar o conteúdo da página principal do Python.org.\n\n---\n\n### Resumo do Aprendizado\n\n- LangChain facilita a criação de aplicações de IA complexas e modulares.\n- Prompt Templates tornam as interações dinâmicas e reutilizáveis.\n- LCEL permite criar sequências (Chains) de forma elegante com o operador `|`.\n- Document Loaders são a ponte para trazer dados externos para dentro da IA.",
+    "examples": [],
+    "summary": "- LangChain facilita a criação de aplicações de IA complexas e modulares.\n- Prompt Templates tornam as interações dinâmicas e reutilizáveis.\n- LCEL permite criar sequências (Chains) de forma elegante com o operador `|`.\n- Document Loaders são a ponte para trazer dados externos para dentro da IA.",
+    "estimated_time_minutes": 40
+  },
+  {
+    "id": "ia-rag-vector",
+    "course_id": "especialista-ia",
+    "title": "RAG e Bancos de Dados Vetoriais",
+    "order": 29,
+    "description": "Dê \"memória externa\" para sua IA e reduza alucinações usando a técnica de RAG.",
+    "learning_objectives": [
+      "Explicar o conceito de RAG (Retrieval Augmented Generation).",
+      "Compreender o que são Embeddings e como funcionam.",
+      "Identificar bancos vetoriais populares (ChromaDB, Pinecone).",
+      "Construir um fluxo simples de busca semântica."
+    ],
+    "key_concepts": [
+      "RAG",
+      "Embeddings",
+      "Vector Database",
+      "Busca Semântica"
+    ],
+    "content": "# RAG: O Poder da Informação Atualizada\n\nLLMs são inteligentes, mas têm um problema: o conhecimento deles é limitado à data em que foram treinados. O **RAG (Retrieval Augmented Generation)** resolve isso permitindo que a IA consulte seus documentos privados (PDFs, Notícias, Wikis) antes de responder.\n\n## 1. O que é RAG?\n\nRAG é a arquitetura de \"Busca antes da Geração\".\n\n1. **User Query:** O usuário faz uma pergunta.\n2. **Retrieval (Busca):** O sistema busca trechos relevantes em uma base de dados externa.\n3. **Augment (Aumentar):** O sistema coloca esses trechos dentro do prompt da IA.\n4. **Generation (Gerar):** A IA gera a resposta baseada nos fatos encontrados.\n\n## 2. O Segredo: Embeddings\n\nComo o computador sabe o que é \"relevante\"? Ele usa **Embeddings**.\n\n- Um Embedding transforma uma frase em uma lista de números (Vetores).\n- Frases com significados parecidos ficam \"perto\" uma da outra matematicamente.\n- **Exemplo:** \"O gato subiu no telhado\" fica perto de \"Um felino escalou a casa\", mas longe de \"O pneu do carro furou\".\n\n## 3. Bancos de Dados Vetoriais\n\nBancos de dados tradicionais (SQL) buscam por palavras exatas. Bancos Vetoriais buscam por **significado**.\n\n- **ChromaDB:** Leve, excelente para rodar localmente ou no Colab.\n- **Pinecone:** Escalável e gerenciado na nuvem.\n- **FAISS:** Criado pelo Meta (Facebook), focado em altíssima velocidade.\n\n## 4. O Workflow RAG no LangChain\n\n```python\nfrom langchain_openai import OpenAIEmbeddings\nfrom langchain_community.vectorstores import Chroma\nfrom langchain_core.runnables import RunnablePassthrough\n\n# 1. Carregar/Dividir documentos (Chuncking)\n# 2. Criar Embeddings e salvar no Chroma\nvectorstore = Chroma.from_documents(documents=chunks, embedding=OpenAIEmbeddings())\n\n# 3. Criar o Retriever (Buscador)\nretriever = vectorstore.as_retriever()\n\n# 4. Criar a Chain RAG\n# (Contexto + Pergunta) -> Prompt -> Modelo -> Resposta\nchain = (\n    {\"context\": retriever, \"question\": RunnablePassthrough()}\n    | prompt\n    | model\n)\n```\n\n## Exercício de Reflexão\n\n1. Por que o RAG é mais seguro para uma empresa do que fazer Fine-tuning com documentos confidenciais?\n2. Se você buscar por \"Receita de bolo\" e o seu banco vetorial retornar \"Como fazer pão\", o que isso diz sobre o seu modelo de Embeddings?\n\n---\n\n### Resumo do Aprendizado\n\n- RAG conecta a IA a fontes de dados externas e confiáveis.\n- Embeddings traduzem semântica humana para matemática de vetores.\n- Bancos Vetoriais permitem buscas rápidas por significado, não por palavras-chave.\n- RAG é a melhor estratégia para reduzir alucinações em sistemas de produção.",
+    "examples": [],
+    "summary": "- RAG conecta a IA a fontes de dados externas e confiáveis.\n- Embeddings traduzem semântica humana para matemática de vetores.\n- Bancos Vetoriais permitem buscas rápidas por significado, não por palavras-chave.\n- RAG é a melhor estratégia para reduzir alucinações em sistemas de produção.",
+    "estimated_time_minutes": 45
+  },
+  {
+    "id": "ia-langgraph-agentes",
+    "course_id": "especialista-ia",
+    "title": "Orquestração de Agentes com LangGraph",
+    "order": 30,
+    "description": "Vá além das chains lineares! Crie agentes que podem decidir, agir e aprender com seus próprios erros.",
+    "learning_objectives": [
+      "Diferenciar Chains (lineares) de Agentes (cíclicos).",
+      "Identificar os componentes do LangGraph: Nodes, Edges e State.",
+      "Compreender o conceito de State management (Gestão de Estado).",
+      "Desenhar um fluxo de agente com tomada de decisão automática."
+    ],
+    "key_concepts": [
+      "Agentes de IA",
+      "LangGraph",
+      "Cycles & Loops",
+      "State"
+    ],
+    "content": "# Orquestração de Agentes com LangGraph\n\nAté agora, nossas Chains seguiam um caminho único: Entrada -> IA -> Saída. Mas o mundo real é confuso. Um **Agente** é uma IA que tem \"agência\": ela decide qual ferramenta usar, se precisa pesquisar mais ou se já terminou a tarefa.\n\n## 1. O que é um Agente?\n\nUm Agente usa um LLM como motor de raciocínio para:\n\n- **Observar:** Entender a tarefa e o contexto.\n- **Decidir:** Escolher uma Ferramenta (Tool).\n- **Agir:** Executar a ferramenta (ex: pesquisar na Web).\n- **Refletir:** Avaliar o resultado e decidir o próximo passo.\n\n## 2. Introdução ao LangGraph\n\nEnquanto o LangChain é ótimo para sequências simples, o **LangGraph** é feito para criar fluxos **cíclicos** e complexos. Ele trata o seu workflow como um **Grafo**.\n\n### Componentes do Grafo:\n\n- **Nodes (Nós):** Funções Python que fazem uma tarefa (ex: \"Buscar no Google\", \"Gerar Resposta\").\n- **Edges (Arestas):** As linhas que conectam os nós e dizem \"quem é o próximo\".\n- **State (Estado):** O objeto que guarda toda a informação compartilhada entre os nós (a memória do agente).\n\n## 3. O Ciclo do Agente (ReAct)\n\nO padrão mais comum no LangGraph é o **ReAct** (Reason + Act):\n\n1. O Agente recebe a pergunta do usuário (**State Inicial**).\n2. O Nó da IA decide se precisa de uma ferramenta.\n3. Se Sim: O fluxo vai para o **Nó de Ferramenta**, executa e volta para a IA com a nova informação.\n4. Se Não: O fluxo vai para o **Nó Final** e entrega a resposta.\n\n## 4. Gerenciando o Estado (State)\n\nDiferente de uma função simples, o LangGraph mantém o histórico. No final de cada nó, ele pode atualizar o estado com novos dados:\n\n```python\nfrom typing import TypedDict, List\n\nclass AgentState(TypedDict):\n    input: str\n    chat_history: List[str]\n    steps: List[str] # O que o agente já fez\n```\n\n## 5. Por que LangGraph e não apenas Python puro?\n\n- **Persistência:** Você pode \"pausar\" a execução de um agente e retomar dias depois.\n- **Human-in-the-loop:** Você pode configurar o agente para pedir sua aprovação antes de executar uma ação crítica.\n- **Visibilidade:** É muito fácil visualizar o fluxo e entender onde o agente se perdeu.\n\n## Exercício de Reflexão\n\n1. Em um assistente de suporte especializado, por que permitir que a IA \"decida\" quando usar o buscador seria melhor do que forçar uma busca em todas as perguntas?\n2. Em qual situação um agente poderia entrar em um \"loop infinito\"? Como podemos evitar isso no LangGraph?\n\n---\n\n### Resumo do Aprendizado\n\n- Agentes têm autonomia para escolher ferramentas e caminhos.\n- LangGraph habilita fluxos cíclicos, permitindo reflexão e correção de erros.\n- Nodes, Edges e State são as peças fundamentais de um orquestrador moderno.\n- O controle de estado permite criar IAs resilientes e passíveis de supervisão humana.",
+    "examples": [],
+    "summary": "- Agentes têm autonomia para escolher ferramentas e caminhos.\n- LangGraph habilita fluxos cíclicos, permitindo reflexão e correção de erros.\n- Nodes, Edges e State são as peças fundamentais de um orquestrador moderno.\n- O controle de estado permite criar IAs resilientes e passíveis de supervisão humana.",
+    "estimated_time_minutes": 50
+  },
+  {
+    "id": "ia-huggingface-local",
+    "course_id": "especialista-ia",
+    "title": "Hugging Face e Modelos Locais",
+    "order": 31,
+    "description": "Liberte-se das APIs pagas! Aprenda como rodar modelos poderosos no seu próprio hardware ou em servidores privados.",
+    "learning_objectives": [
+      "Navegar pelo ecossistema do Hugging Face.",
+      "Identificar os principais tipos de modelos (Text-to-text, Vision, etc).",
+      "Compreender o conceito de Quantização (modelos comprimidos).",
+      "Explorar ferramentas para rodar IA local (Ollama e LM Studio)."
+    ],
+    "key_concepts": [
+      "Hugging Face",
+      "Open Source Models",
+      "Quantização (GGUF)",
+      "Ollama / Local Inference"
+    ],
+    "content": "# Hugging Face: O GitHub da Inteligência Artificial\n\nAté agora, usamos APIs prontas (como a da OpenAI). Mas e se você precisar de privacidade total ou quiser economizar? O **Hugging Face** é a plataforma onde a comunidade open-source compartilha milhares de modelos gratuitos e abertos.\n\n## 1. O que é o Hugging Face?\n\nÉ uma plataforma indispensável para qualquer Especialista em IA. Ela contém:\n\n- **Models:** Modelos de linguagem (Llama, Falcon, Mistral), visão computacional e áudio.\n- **Datasets:** Milhares de bases de dados para treinar ou testar sua IA.\n- **Spaces:** Demos interativas (onde você pode testar modelos novos em segundos).\n\n## 2. Modelos Open Source vs. Closed Source\n\n| Característica  | Closed Source (OpenAI/Google)              | Open Source (Meta/Mistral)                 |\n| :-------------- | :----------------------------------------- | :----------------------------------------- |\n| **Privacidade** | Seus dados viajam para os servidores deles | Seus dados ficam na sua máquina            |\n| **Custo**       | Pago por token (Pay-as-you-go)             | De graça (você só paga a eletricidade)     |\n| **Controle**    | Você não controla o que mudam no modelo    | Versão é fixa e totalmente customizável    |\n| **Qualidade**   | Geralmente os melhores do mundo            | Estão encostando na qualidade dos fechados |\n\n## 3. Rodando Local: O Desafio do Hardware\n\nModelos de IA são gigantes. Para rodá-los no seu PC, você precisaria de muita memória RAM e placas de vídeo (GPUs) caras. A solução é a **Quantização**.\n\n- **Quantização:** É como \"comprimir\" a IA. Transformamos modelos pesados em arquivos menores (geralmente formato GGUF), perdendo muito pouca inteligência mas ganhando muita velocidade.\n\n## 4. Ferramentas Essenciais para IA Local\n\n### Ollama (Terminal/Backend)\n\nA forma mais fácil de rodar modelos no Linux, Mac ou Windows via terminal.\n\n- Comando: `ollama run llama3`\n- Ele cria uma API local que você pode conectar ao LangChain ou N8N!\n\n### LM Studio (Visual)\n\nInterface gráfica para quem quer baixar e testar modelos clicando em botões. Permite ver o uso da GPU e CPU em tempo real.\n\n## 5. Como usar IA Local no LangChain?\n\n```python\nfrom langchain_community.llms import Ollama\n\nllm = Ollama(model=\"llama3\")\nresposta = llm.invoke(\"Por que o céu é azul?\")\n```\n\n## Exercício de Reflexão\n\n1. Em um projeto para um banco que não pode enviar dados para a internet, qual seria o stack tecnológico ideal (Modelo, Orquestrador e Banco Vetorial)?\n2. Qual a principal limitação de rodar um modelo local em um notebook comum sem placa de vídeo dedicada?\n\n---\n\n### Resumo do Aprendizado\n\n- Hugging Face é o centro do universo da IA open-source.\n- Modelos locais garantem soberania de dados e custo zero de execução.\n- Quantização permite que modelos gigantes rodem em computadores domésticos.\n- Ferramentas como Ollama transformam seu PC em um servidor de IA privado.",
+    "examples": [],
+    "summary": "- Hugging Face é o centro do universo da IA open-source.\n- Modelos locais garantem soberania de dados e custo zero de execução.\n- Quantização permite que modelos gigantes rodem em computadores domésticos.\n- Ferramentas como Ollama transformam seu PC em um servidor de IA privado.",
+    "estimated_time_minutes": 40
+  },
+  {
+    "id": "ia-lab-rag-avancado",
+    "course_id": "especialista-ia",
+    "title": "LAB 6: Construindo um Assistente de Pesquisa Híbrido",
+    "order": 32,
+    "description": "Combine o poder do RAG com a busca em tempo real da Web usando LangChain.",
+    "learning_objectives": [
+      "Configurar um ambiente LangChain completo.",
+      "Integrar uma ferramenta de busca externa (Tavily).",
+      "Construir um banco vetorial temporário (ChromaDB).",
+      "Criar um agente de pesquisa que cita suas fontes."
+    ],
+    "key_concepts": [
+      "LangChain Agents",
+      "RAG Pipeline",
+      "Web Search Integration",
+      "Source Attribution"
+    ],
+    "content": "# LAB 6: Construindo um Assistente de Pesquisa Híbrido\n\nO desafio final do Módulo 6 é criar um assistente que não apenas responde perguntas, mas pesquisa na internet se não souber a resposta e ainda cita de onde tirou cada informação.\n\n## Arquitetura do Lab\n\nNosso assistente seguirá esta lógica:\n\n1. Ele recebe uma pergunta.\n2. Primeiro, ele busca no nosso \"Manual da Empresa\" (PDF/ChromaDB).\n3. Se não encontrar lá, ele usa uma ferramenta de busca (Tavily) para olhar na Web aberta.\n4. Ele compila a resposta citando as URLs.\n\n## Passo 1: Dependências e Chaves\n\nNo Colab, instale:\n\n```bash\n!pip install langchain-openai chromadb tavily-python\n```\n\n## Passo 2: O Banco Vetorial (Conhecimento Interno)\n\nVamos simular um documento interno sobre \"Políticas de IA da Empresa\".\n\n```python\nfrom langchain_community.vectorstores import Chroma\nfrom langchain_openai import OpenAIEmbeddings\nfrom langchain_core.documents import Document\n\ndocs = [\n    Document(page_content=\"A nossa empresa só permite o uso de modelos via API da OpenAI.\", metadata={\"source\": \"Manual Interno\"}),\n    Document(page_content=\"O limite de gastos diários por funcionário é de 5 dólares.\", metadata={\"source\": \"Financeiro\"})\n]\n\nvectorstore = Chroma.from_documents(docs, OpenAIEmbeddings())\nretriever = vectorstore.as_retriever()\n```\n\n## Passo 3: O Buscador Web (Tavily)\n\nConfiguramos o Tavily como uma `Tool` do LangChain.\n\n```python\nfrom langchain_community.tools.tavily_search import TavilySearchResults\n\nsearch = TavilySearchResults(max_results=3)\n```\n\n## Passo 4: O Agente Orquestrador\n\nVamos usar uma Chain pré-configurada para agir como um assistente de pesquisa.\n\n```python\nfrom langchain.agents import initialize_agent, AgentType\nfrom langchain_openai import ChatOpenAI\n\nllm = ChatOpenAI(model=\"gpt-4o\", temperature=0)\n\ntools = [search] # Adicione o retriever aqui se quiser transformá-lo em Tool\n\nagente = initialize_agent(\n    tools,\n    llm,\n    agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION,\n    verbose=True\n)\n```\n\n## Passo 5: Executando Desafios\n\nTente perguntar algo que está no manual:\n\n> \"Qual o meu limite de gastos com IA hoje?\"\n\nTente perguntar algo que NÃO está no manual:\n\n> \"Qual o preço atual da ação da NVIDIA?\"\n\n---\n\n## Entrega do Lab\n\nEnvie o link do seu notebook e responda:\n\n1. O agente conseguiu identificar corretamente quando buscar no manual e quando ir para a Web?\n2. Como a IA se comportou quando você perguntou sobre um assunto polêmico? Ela citou fontes confiáveis?\n3. O que aconteceria se o Tavily (buscador) estivesse offline? Como poderíamos tornar esse agente mais resiliente?\n\n---\n\n### Dica de Engenheiro\n\nPara produção, em vez de `ZERO_SHOT_REACT`, você usaria o **LangGraph** para ter controle total sobre cada passo do agente!",
+    "examples": [],
+    "summary": "Para produção, em vez de `ZERO_SHOT_REACT`, você usaria o **LangGraph** para ter controle total sobre cada passo do agente!",
+    "estimated_time_minutes": 70
+  },
+  {
+    "id": "ia-fullstack-lovable",
+    "course_id": "especialista-ia",
+    "title": "Desenvolvimento Full Stack de IA com Lovable",
+    "order": 33,
+    "description": "Saia do Terminal e crie interfaces profissionais para suas IAs usando React e Supabase.",
+    "learning_objectives": [
+      "Identificar como o Lovable acelera a criação de Web Apps.",
+      "Compreender o papel do Supabase como Backend (Database e Auth).",
+      "Integrar chamadas de IA em uma interface React.",
+      "Publicar uma aplicação funcional na web."
+    ],
+    "key_concepts": [
+      "Lovable",
+      "Supabase",
+      "React / Tailwind",
+      "Full Stack IA"
+    ],
+    "content": "# Desenvolvimento Full Stack de IA com Lovable\n\nSe você quer transformar sua ideia em um produto real que as pessoas possam usar, você precisa de uma interface web. O **Lovable** (junto com o **Supabase**) é a forma mais rápida hoje para um Especialista em IA construir Web Apps profissionais.\n\n## 1. O que é o Lovable?\n\nO Lovable é um assistente de desenvolvimento que gera código **React** profissional a partir de prompts. Diferente de geradores de site simples, ele cria aplicações reais com lógica, rotas e conexões de banco de dados.\n\n- **Vantagem:** Você foca na funcionalidade da IA, e o Lovable cuida do layout e da estrutura básica.\n\n## 2. Supabase: O Backend Open Source\n\nToda aplicação precisa de um lugar para guardar dados e gerenciar usuários. O Supabase é o parceiro ideal:\n\n- **Database (PostgreSQL):** Para salvar o histórico de conversas ou perfis.\n- **Auth:** Para que seus usuários possam fazer Login.\n- **Edge Functions:** Onde você coloca seu código Python ou Typescript que chama as APIs de IA com segurança (escondendo as chaves!).\n\n## 3. Arquitetura de um App de IA Moderno\n\n1. **Frontend (React/Lovable):** Onde o usuário digita a pergunta.\n2. **API/Functions (Supabase):** Recebe a pergunta e chama o chat da OpenAI ou Gemini.\n3. **Database (Supabase):** Salva a resposta da IA para que o usuário não a perca.\n\n## 4. O Fluxo de Trabalho no Lovable\n\n1. **Ideação:** \"Crie um app de resumo de notícias que usa a API do Gemini\".\n2. **Customização:** Ajustar cores, botões e campos de entrada via chat.\n3. **Conexão:** Configurar o Supabase para gerenciar os dados dos resumos.\n4. **Deploy:** Um clique e seu site está no ar (URL pública).\n\n## 5. Por que usar React e Tailwind?\n\nO Lovable usa os padrões da indústria. Aprender a ler esse código permite que você:\n\n- Faça ajustes finos que a IA não conseguiu.\n- Adicione bibliotecas de gráficos (como Recharts) para visualizar dados de IA.\n- Garanta que o app seja rápido e funcione no celular.\n\n## Exercício de Reflexão\n\n1. Se você criar um app de IA que analisa fotos de exames médicos, por que o Supabase (Auth) é fundamental para a privacidade dos dados?\n2. Qual a principal diferença entre um site estático e um Web App dinâmico feito no Lovable?\n\n---\n\n### Resumo do Aprendizado\n\n- Lovable permite que desenvolvedores de IA criem interfaces web profissionais em minutos.\n- Supabase resolve a complexidade de autenticação e banco de dados.\n- O desenvolvimento full-stack permite transformar um script Python em um produto comercializável.\n- Interfaces em React garantem uma experiência de usuário (UX) moderna e fluida.",
+    "examples": [],
+    "summary": "1. **Ideação:** \"Crie um app de resumo de notícias que usa a API do Gemini\".\n2. **Customização:** Ajustar cores, botões e campos de entrada via chat.\n3. **Conexão:** Configurar o Supabase para gerenciar os dados dos resumos.\n4. **Deploy:** Um clique e seu site está no ar (URL pública).",
+    "estimated_time_minutes": 45
+  },
+  {
+    "id": "ia-etica-governanca",
+    "course_id": "especialista-ia",
+    "title": "Ética e Governança em IA",
+    "order": 34,
+    "description": "Entenda os limites legais e éticos: como criar IAs responsáveis, seguras e em conformidade com a lei.",
+    "learning_objectives": [
+      "Compreender o impacto da LGPD e GDPR em projetos de IA.",
+      "Identificar as diretrizes do EU AI Act (Lei da IA da Europa).",
+      "Reconhecer e mitigar vieses (biases) em modelos de linguagem.",
+      "Aplicar princípios de transparência e explicabilidade."
+    ],
+    "key_concepts": [
+      "LGPD / GDPR",
+      "AI Act",
+      "Algorithmic Bias",
+      "Explicabilidade"
+    ],
+    "content": "# Ética e Governança em IA: O Freio Necessário\n\nDesenvolver IA não é apenas sobre o que \"podemos\" fazer, mas sobre o que \"devemos\" fazer. Como Especialista em IA, você é responsável por garantir que suas soluções não prejudiquem pessoas ou violem leis.\n\n## 1. LGPD e GDPR: Dados são Pessoas\n\nLeis como a **LGPD** (Brasil) e **GDPR** (Europa) exigem que qualquer dado pessoal usado pela IA seja protegido.\n\n- **Anonimização:** Se você treinar uma IA com dados de clientes, nomes e documentos devem ser removidos.\n- **Consentimento:** O usuário deve saber que seus dados estão sendo processados por uma IA.\n- **Direito ao Esquecimento:** Se o usuário pedir, seus dados devem ser deletados da base de treinamento ou memória da IA.\n\n## 2. EU AI Act: O Novo Padrão Global\n\nA Europa aprovou a primeira grande lei de IA do mundo, que classifica as IAs por **Risco**:\n\n- **Risco Inaceitável:** Proibidas (ex: sistemas de \"crédito social\").\n- **Alto Risco:** Exigem auditorias rigorosas (ex: IA para contratação de funcionários ou diagnósticos médicos).\n- **Risco Limitado/Baixo:** Exigem apenas transparência (ex: Chatbots devem avisar que são máquinas).\n\n## 3. Vieses (Biases) em Modelos\n\nAs IAs aprendem com a internet. Se a internet tem preconceitos, a IA também terá.\n\n- **Viés de Gênero/Raça:** Modelos podem sugerir profissões baseadas em estereótipos.\n- **Mitigação:** Como desenvolvedor, você deve testar seu modelo com diferentes perfis e usar técnicas como _Alignment_ (alinhamento) e _Red Teaming_ (tentar fazer a IA falhar de propósito) para corrigir esses erros.\n\n## 4. Transparência e Explicabilidade (XAI)\n\nAs pessoas têm o direito de saber **por que** a IA tomou uma decisão.\n\n- Se uma IA nega um crédito bancário, o banco deve ser capaz de explicar quais critérios (renda, histórico, etc) levaram a isso. IAs \"caixa-preta\" que ninguém entende como funcionam estão perdendo espaço no mercado corporativo.\n\n## 5. Alucinação vs. Fake News\n\nO uso de IA para criar desinformação é um dos maiores desafios éticos atuais. É dever do especialista implementar filtros de segurança e verificação de fatos (como o RAG) para reduzir as chances da IA inventar mentiras.\n\n## Exercício de Reflexão\n\n1. Você está criando um sistema de IA para selecionar currículos. Como você garantiria que o algoritmo não está descartando pessoas baseado em sua localização geográfica ou idade?\n2. Um relatório gerado por IA sobre uma pessoa pública contém uma informação falsa. Quem é o responsável legal: o criador do modelo (OpenAI), o desenvolvedor do app que usou a API, ou o usuário que publicou o relatório?\n\n---\n\n### Resumo do Aprendizado\n\n- Criar IA exige responsabilidade social e conformidade legal.\n- LGPD garante que a privacidade do usuário seja respeitada no fluxo de dados.\n- O AI Act define regras claras de risco e transparência para o mercado.\n- Identificar e corrigir vieses é uma tarefa técnica constante do desenvolvedor.\n- Transparência é a chave para a confiança entre humanos e máquinas.",
+    "examples": [],
+    "summary": "- Criar IA exige responsabilidade social e conformidade legal.\n- LGPD garante que a privacidade do usuário seja respeitada no fluxo de dados.\n- O AI Act define regras claras de risco e transparência para o mercado.\n- Identificar e corrigir vieses é uma tarefa técnica constante do desenvolvedor.\n- Transparência é a chave para a confiança entre humanos e máquinas.",
+    "estimated_time_minutes": 35
+  },
+  {
+    "id": "ia-negociacao-estratégia",
+    "course_id": "especialista-ia",
+    "title": "Negociação Assistida por IA e BATNA",
+    "order": 35,
+    "description": "Aprenda a usar a IA como seu \"treinador de bastidores\" para vencer negociações e fechar melhores contratos.",
+    "learning_objectives": [
+      "Compreender os conceitos de BATNA e ZOPA na negociação.",
+      "Utilizar LLMs para simular cenários de negociação e objeções.",
+      "Preparar argumentos baseados em dados e pesquisas de mercado.",
+      "Identificar oportunidades de ganho mútuo (ganha-ganha) com auxílio da IA."
+    ],
+    "key_concepts": [
+      "BATNA",
+      "ZOPA (Zone of Possible Agreement)",
+      "Simulação de Negociação",
+      "Estratégia de Produto"
+    ],
+    "content": "# Negociação Assistida por IA: Sua Vantagem Estratégica\n\nUm Especialista em IA não apenas constrói modelos; ele precisa saber vender suas ideias e negociar recursos, prazos e salários. A IA pode ser a ferramenta mais poderosa para sua preparação.\n\n## 1. Conceitos Fundamentais de Negociação\n\nAntes de abrir o ChatGPT, você precisa conhecer a teoria:\n\n- **BATNA (Best Alternative to a Negotiated Agreement):** É o seu \"plano B\". Se a negociação falhar, o que você vai fazer? Quanto melhor o seu BATNA, mais poder você tem na mesa.\n- **ZOPA (Zone of Possible Agreement):** O intervalo entre o mínimo que o vendedor aceita e o máximo que o comprador está disposto a pagar. Se não houver ZOPA, não há acordo.\n\n## 2. Usando a IA como Sparring Partner\n\nVocê pode usar modelos como ChatGPT ou Gemini para simular uma negociação real antes que ela aconteça.\n\n- **Prompt Protip:** \"Aja como um Diretor de Tecnologia (CTO) cético que quer reduzir o orçamento do meu projeto de IA em 30%. Apresente 3 objeções difíceis e deixe-me tentar responder para treinar minha argumentação.\"\n\n## 3. Pesquisa de Mercado Automatizada\n\nUse a IA para pesquisar:\n\n- **Salários:** \"Qual a média salarial para um Engenheiro de IA com foco em LangChain no Brasil em 2024?\"\n- **Benchmarks:** \"Quanto tempo leva, em média, para implementar um pipeline de RAG para uma empresa de 500 funcionários?\"\n- Essas informações dão autoridade aos seus argumentos.\n\n## 4. Auditoria de Contratos e Propostas\n\nEnvie o rascunho da sua proposta comercial (removendo dados sensíveis) e peça para a IA:\n\n- \"Identifique cláusulas que possam ser interpretadas de forma ambígua\".\n- \"Sugira formas mais profissionais de descrever o valor entregue pelo meu software\".\n\n## 5. Tomada de Decisão com IA\n\nEm negociações complexas, você pode usar a IA para pesar os prós e contras usando matrizes de decisão (ex: Esforço vs. Impacto). Isso evita que você tome decisões baseadas apenas na emoção do momento.\n\n## Exercício de Reflexão\n\n1. Se você tem uma oferta de emprego na mão de outra empresa, como isso afeta o seu BATNA na negociação de aumento de salário no seu emprego atual?\n2. Como você usaria a IA para descobrir qual o \"ponto de dor\" (pain point) de um cliente antes de uma reunião de vendas?\n\n---\n\n### Resumo do Aprendizado\n\n- BATNA é a sua força; ZOPA é o seu campo de jogo.\n- IAs Generativas são excelentes para simular objeções e treinar respostas.\n- Dados de mercado extraídos por IA trazem autoridade para a negociação.\n- A IA ajuda a neutralizar as emoções e focar na estratégia e nos resultados.",
+    "examples": [],
+    "summary": "- BATNA é a sua força; ZOPA é o seu campo de jogo.\n- IAs Generativas são excelentes para simular objeções e treinar respostas.\n- Dados de mercado extraídos por IA trazem autoridade para a negociação.\n- A IA ajuda a neutralizar as emoções e focar na estratégia e nos resultados.",
+    "estimated_time_minutes": 30
+  },
+  {
+    "id": "ia-carreira-portfolio",
+    "course_id": "especialista-ia",
+    "title": "Carreira e Portfólio em IA",
+    "order": 36,
+    "description": "Como se destacar em um mercado competitivo e apresentar seus projetos de forma que atraia os melhores recrutadores.",
+    "learning_objectives": [
+      "Identificar os elementos de um portfólio de IA de alto impacto.",
+      "Compreender as tendências de contratação em IA (Engenheiro de Prompt vs. Engenheiro de Machine Learning).",
+      "Aprender a documentar projetos técnicos para não-técnicos.",
+      "Utilizar o LinkedIn e GitHub estrategicamente."
+    ],
+    "key_concepts": [
+      "Showcase vs. Code",
+      "Technical Writing",
+      "Personal Branding",
+      "Networking na Era da IA"
+    ],
+    "content": "# Carreira e Portfólio em IA: Mostrando seu Valor\n\nNo mercado de IA, não basta \"saber fazer\"; você precisa \"provar que fez\". Como esta é uma área nova e barulhenta, um portfólio bem estruturado é o seu maior diferencial competitivo.\n\n## 1. O que compõe um Portfólio de Elite?\n\nMuitos desenvolvedores mostram apenas o código final. Um **Especialista** mostra o processo:\n\n- **O Problema:** Qual dor de negócio você resolveu?\n- **A Solução:** Qual arquitetura você escolheu e por quê? (RAG vs. Fine-tuning).\n- **Os Resultados:** Quanto tempo foi economizado? Qual foi a precisão do modelo?\n- **A Demonstração:** Um link para o Web App funcionando (usando Lovable/Streamlit) ou um vídeo da automação em execução.\n\n## 2. GitHub vs. LinkedIn\n\n- **GitHub:** É o seu motor. Nele, os recrutadores técnicos verão a organização do seu código, o uso de `.env` (segurança) e a clareza do seu `README.md`.\n- **LinkedIn:** É a sua vitrine. Nele, você deve postar vídeos curtos mostrando seus projetos em ação, marcar especialistas e comentar sobre notícias do setor para demonstrar autoridade.\n\n## 3. As Novas Funções do Mercado\n\nO mercado está se dividindo em perfis distintos:\n\n- **AI Specialist / Automation Engineer:** Foco em orquestração (N8N, LangChain), entregando valor rápido para empresas que querem usar IA para economizar tempo.\n- **AI Product Manager:** Foco em como a IA se encaixa no modelo de negócio e na experiência do usuário.\n- **Machine Learning Engineer:** Foco em algoritmos de baixo nível, treinamento de modelos e otimização de infraestrutura.\n\n## 4. Documentação para Não-Técnicos\n\nSeu portfólio será lido por Gerentes e RHs, não apenas por programadores. Aprenda a traduzir conceitos complexos:\n\n- **Ruim:** \"Implementei um pipeline de RAG com ChromaDB e embeddings da OpenAI\".\n- **Bom:** \"Construí um assistente inteligente que permite aos funcionários conversarem com os manuais internos da empresa, reduzindo em 40% as dúvidas no suporte\".\n\n## 5. Networking na Era da IA\n\nParticipe de comunidades no Discord, Slack e Hackathons. O setor de IA muda a cada semana; as melhores oportunidades não aparecem no painel de vagas oficial, mas sim em conversas entre especialistas.\n\n## Exercício Prático\n\n1. Escreva um parágrafo de 3 linhas resumindo o projeto mais importante que você fez neste curso, usando a linguagem de \"valor de negócio\".\n2. Verifique seu GitHub e garanta que você tem um repositório chamado `portfolio-ia` com links para seus labs.\n\n---\n\n### Resumo do Aprendizado\n\n- Portfólio é sobre contar histórias de problemas resolvidos, não apenas código.\n- Demonstrações visuais (Web Apps) valem mais do que mil linhas de código para recrutadores.\n- O mercado valoriza profissionais que entendem o negócio tanto quanto a tecnologia.\n- Networking e presença constante nas comunidades são essenciais para se manter atualizado.",
+    "examples": [],
+    "summary": "- Portfólio é sobre contar histórias de problemas resolvidos, não apenas código.\n- Demonstrações visuais (Web Apps) valem mais do que mil linhas de código para recrutadores.\n- O mercado valoriza profissionais que entendem o negócio tanto quanto a tecnologia.\n- Networking e presença constante nas comunidades são essenciais para se manter atualizado.",
+    "estimated_time_minutes": 30
+  },
+  {
+    "id": "ia-lab-lovable-deploy",
+    "course_id": "especialista-ia",
+    "title": "LAB 7: Publicando seu Primeiro Web App de IA",
+    "order": 37,
+    "description": "O grande final! Use o Lovable para criar e publicar uma aplicação web que resolve um problema real com IA.",
+    "learning_objectives": [
+      "Desenvolver uma aplicação web full-stack do zero.",
+      "Configurar a integração entre Lovable e Supabase.",
+      "Implementar uma funcionalidade de IA generativa no frontend.",
+      "Realizar o deploy e compartilhar o link público."
+    ],
+    "key_concepts": [
+      "Full-stack Deployment",
+      "Supabase Edge Functions",
+      "React UI",
+      "Product Launch"
+    ],
+    "content": "# LAB 7: Publicando seu Primeiro Web App de IA\n\nChegou o momento de mostrar o seu trabalho para o mundo. Neste laboratório, vamos criar um **\"Gerador de Projetos de IA\"** — um web app onde o usuário descreve uma ideia e a IA gera uma lista de passos técnicos para implementá-la.\n\n## Passo 1: Iniciando o Projeto no Lovable\n\n1. Acesse [Lovable.dev](https://lovable.dev).\n2. Use o prompt inicial:\n    > \"Crie um aplicativo web moderno usando React e Tailwind. O app deve ter um campo de texto grande para o usuário descrever uma ideia de projeto de IA, um botão de 'Gerar Roadmap' e uma área para exibir a resposta da IA formatada em Markdown.\"\n\n## Passo 2: Conectando o Supabase (Opcional, mas Recomendado)\n\n1. Clique em **Connect Supabase**.\n2. Isso criará uma estrutura de banco de dados para salvar cada ideia gerada pelos usuários.\n3. No Lovable, peça para:\n    > \"Adicione uma aba de 'Histórico' que mostre as ideias geradas anteriormente, buscando os dados do Supabase.\"\n\n## Passo 3: Integrando a IA\n\n1. O Lovable permite simular a IA ou conectar uma chave real.\n2. Para o lab, peça para o Lovable criar uma **Edge Function** no Supabase:\n    > \"Crie uma função que chame a API da OpenAI (GPT-4o) para gerar o roadmap técnico. Certifique-se de que a resposta seja detalhada e encoraje o uso de LangChain e N8N.\"\n\n## Passo 4: O Refinamento Visual\n\nPeça ajustes para deixar o app com cara de produto profissional:\n\n- \"Mude o tema para Dark Mode com detalhes em roxo neon.\"\n- \"Adicione um componente de carregamento (Skeleton) enquanto a IA processa.\"\n- \"Garanta que a resposta da IA tenha um botão de 'Copiar para o Clipboard'.\"\n\n## Passo 5: O Grande Clique (Deploy)\n\n1. Clique no botão **Share** ou **Deploy**.\n2. O Lovable gerará uma URL pública (ex: `https://seu-projeto-ia.lovable.app`).\n3. Teste o app do celular para garantir a responsividade.\n\n---\n\n## O Desafio Final\n\nEste projeto será a peça central do seu portfólio.\n\n- **Dica:** Adicione uma seção de \"Créditos\" no rodapé com o seu nome e link para o seu LinkedIn.\n\n---\n\n## Entrega do Lab\n\nEnvie a URL pública do seu Web App e responda:\n\n1. Qual foi a maior dificuldade ao conectar a interface com a lógica da IA?\n2. Como você explicaria o funcionamento técnico desse app para um cliente leigo em 2 frases?\n\n---\n\n### Parabéns, Especialista!\n\nVocê concluiu todos os módulos técnicos e práticos. Agora, o limite é a sua criatividade para orquestrar o futuro com Inteligência Artificial!",
+    "examples": [],
+    "summary": "Você concluiu todos os módulos técnicos e práticos. Agora, o limite é a sua criatividade para orquestrar o futuro com Inteligência Artificial!",
+    "estimated_time_minutes": 90
+  }
+]
