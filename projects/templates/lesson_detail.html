@@ -2,22 +2,22 @@
 
 {% block title %}{{ lesson.title }} - {{ course.name }}{% endblock %}
 
-{% block description %}{{ lesson.description }}{% endblock %}
+{% block description %}{{ lesson.description | striptags }}{% endblock %}
 
 {% block og_title %}{{ lesson.title }} - {{ course.name }}{% endblock %}
 
-{% block og_description %}{{ lesson.description }}{% endblock %}
+{% block og_description %}{{ lesson.description | striptags }}{% endblock %}
 
 {% block schema_name %}{{ lesson.title }}{% endblock %}
 
-{% block schema_description %}{{ lesson.description }}{% endblock %}
+{% block schema_description %}{{ lesson.description | striptags }}{% endblock %}
 
 {% block content %}
 <div class="lesson-container mt-4">
 <article itemscope itemtype="http://schema.org/Article">
     <header>
         <h1 itemprop="headline">{{ lesson.title }}</h1>
-        <p class="lead" itemprop="description"><em>{{ lesson.description }}</em></p>
+        <p class="lead" itemprop="description"><em>{{ lesson.description | safe }}</em></p> {# Conteúdo HTML confiável (repositório) — não usar safe em dados não confiáveis #}
         {% if lesson.estimated_time_minutes %}
         <p class="text-muted">
             <time itemprop="timeRequired" datetime="PT{{ lesson.estimated_time_minutes }}M">
@@ -35,7 +35,7 @@
         <h2>Objetivos de Aprendizagem</h2>
         <ul>
             {% for objective in lesson.learning_objectives %}
-                <li>{{ objective }}</li>
+                <li>{{ objective | safe }}</li>
             {% endfor %}
         </ul>
     </section>
@@ -46,7 +46,7 @@
         <h2>Conceitos Chave</h2>
         <ul>
             {% for concept in lesson.key_concepts %}
-                <li>{{ concept }}</li>
+                <li>{{ concept | safe }}</li>
             {% endfor %}
         </ul>
     </section>

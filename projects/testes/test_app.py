@@ -166,3 +166,43 @@ def test_check_exercise_api(client, app_test_data):
     assert data["success"] is False
     assert "details" in data
     assert "Curso 'non-existent-course' não encontrado" in data["details"]
+
+
+def test_lesson_detail_renders_inline_html_tags_as_markup(client, app_test_data):
+    """Regressão issue #2: tags <code> em objetivos/conceitos devem renderizar como HTML."""
+    lessons_file = app_test_data / "basic" / "lessons.json"
+    with open(lessons_file, encoding="utf-8") as fh:
+        lessons = json.load(fh)
+
+    lessons.append(
+        {
+            "id": "ola-mundo-python",
+            "title": "Olá, Mundo! Seu Primeiro Script Python",
+            "description": "Escreva e execute seu primeiro script Python com <code>print()</code>.",
+            "order": 99,
+            "content": "<p>Conteúdo de teste.</p>",
+            "course_id": "python-basico",
+            "level": "basic",
+            "learning_objectives": [
+                "Entender o uso básico da função <code>print()</code>.",
+            ],
+            "key_concepts": [
+                "Função <code>print()</code>",
+                "Arquivo <code>.py</code>",
+            ],
+        }
+    )
+
+    with open(lessons_file, "w", encoding="utf-8") as fh:
+        json.dump(lessons, fh, indent=4, ensure_ascii=False)
+
+    response = client.get("/courses/python-basico/lessons/ola-mundo-python")
+    assert response.status_code == 200
+    html = response.data.decode("utf-8")
+
+    # Objetivos/conceitos: deve haver <code> real, não literal escapado
+    assert "<code>print()</code>" in html
+    assert "<code>.py</code>" in html
+    assert "&lt;code&gt;print()&lt;/code&gt;" not in html
+    # Descrição visível também renderiza HTML confiável (sem tag literal)
+    assert "com <code>print()</code>." in html
