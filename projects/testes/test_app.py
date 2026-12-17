@@ -66,7 +66,7 @@ def test_lesson_detail_route(client, app_test_data):
     assert response.status_code == 200
     assert b"Introdu\xc3\xa7\xc3\xa3o ao Python" in response.data  # "Introdução ao Python"
     assert b"Conte\xc3\xba" in response.data  # "Conteúdo" - Assuming lesson content appears
-    assert b"Exerc\xc3\xadcios:" in response.data  # "Exercícios:"
+    assert b"Exerc\xc3\xadcios Pr\xc3\xa1ticos" in response.data  # "Exercícios Práticos" (seção de exercícios)
     # Check for an exercise title associated with this lesson in the test data
     assert b"Ol\xc3\xa1, Mundo!" in response.data  # "Olá, Mundo!" - Assuming an exercise title exists
 
