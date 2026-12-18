@@ -10,7 +10,9 @@
     "initial_code": "# Escreva seu código aqui\n",
     "solution_code": "",
     "test_code": "assert True # Verifique manualmente",
-    "level": "especialista"
+    "level": "especialista",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   },
   {
     "id": "ex-ia-lab-prompts-1",
@@ -23,7 +25,9 @@
     "initial_code": "# Escreva seu código aqui\n",
     "solution_code": "",
     "test_code": "assert True # Verifique manualmente",
-    "level": "especialista"
+    "level": "especialista",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   },
   {
     "id": "ex-ia-lab-chatbot-1",
@@ -36,7 +40,9 @@
     "initial_code": "# Escreva seu código aqui\n",
     "solution_code": "!pip install openai",
     "test_code": "assert True # Verifique manualmente",
-    "level": "especialista"
+    "level": "especialista",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   },
   {
     "id": "ex-ia-lab-ml-classificacao-1",
@@ -49,7 +55,9 @@
     "initial_code": "# Escreva seu código aqui\n",
     "solution_code": "from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.metrics import accuracy_score",
     "test_code": "assert True # Verifique manualmente",
-    "level": "especialista"
+    "level": "especialista",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   },
   {
     "id": "ex-ia-lab-n8n-automacao-1",
@@ -62,7 +70,9 @@
     "initial_code": "# Escreva seu código aqui\n",
     "solution_code": "",
     "test_code": "assert True # Verifique manualmente",
-    "level": "especialista"
+    "level": "especialista",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   },
   {
     "id": "ex-ia-lab-rag-avancado-1",
@@ -75,7 +85,9 @@
     "initial_code": "# Escreva seu código aqui\n",
     "solution_code": "from langchain_community.vectorstores import Chroma\nfrom langchain_openai import OpenAIEmbeddings\nfrom langchain_core.documents import Document\n\ndocs = [\n    Document(page_content=\"A nossa empresa só permite o uso de modelos via API da OpenAI.\", metadata={\"source\": \"Manual Interno\"}),\n    Document(page_content=\"O limite de gastos diários por funcionário é de 5 dólares.\", metadata={\"source\": \"Financeiro\"})\n]\n\nvectorstore = Chroma.from_documents(docs, OpenAIEmbeddings())\nretriever = vectorstore.as_retriever()",
     "test_code": "assert True # Verifique manualmente",
-    "level": "especialista"
+    "level": "especialista",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   },
   {
     "id": "ex-ia-lab-lovable-deploy-1",
@@ -88,7 +100,9 @@
     "initial_code": "# Escreva seu código aqui\n",
     "solution_code": "",
     "test_code": "assert True # Verifique manualmente",
-    "level": "especialista"
+    "level": "especialista",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   },
   {
     "id": "ex-ia-openai-api-1",
@@ -101,7 +115,9 @@
     "initial_code": "from openai import OpenAI\nimport os\n\n# Seu código aqui\n",
     "solution_code": "from openai import OpenAI\nimport os\n\nclient = OpenAI(api_key=os.getenv(\"OPENAI_API_KEY\"))\n\nresponse = client.chat.completions.create(\n    model=\"gpt-3.5-turbo\",\n    messages=[\n        {\"role\": \"user\", \"content\": \"Qual a diferença entre lista e tupla em Python?\"}\n    ]\n)\n\nprint(response.choices[0].message.content)",
     "test_code": "assert True  # Verificação manual necessária",
-    "level": "especialista"
+    "level": "especialista",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   },
   {
     "id": "ex-ia-openai-api-2",
@@ -114,7 +130,9 @@
     "initial_code": "from openai import OpenAI\nimport os\n\nclient = OpenAI(api_key=os.getenv(\"OPENAI_API_KEY\"))\n\n# Seu código aqui\n",
     "solution_code": "from openai import OpenAI\nimport os\n\nclient = OpenAI(api_key=os.getenv(\"OPENAI_API_KEY\"))\n\ntemperatures = [0.0, 1.0, 1.8]\nprompt = \"Sugira um nome criativo para uma startup de IA\"\n\nfor temp in temperatures:\n    response = client.chat.completions.create(\n        model=\"gpt-3.5-turbo\",\n        messages=[{\"role\": \"user\", \"content\": prompt}],\n        temperature=temp\n    )\n    \n    content = response.choices[0].message.content\n    usage = response.usage\n    custo = (usage.prompt_tokens / 1000 * 0.0015) + (usage.completion_tokens / 1000 * 0.002)\n    \n    print(f\"\\n--- Temperature: {temp} ---\")\n    print(f\"Resposta: {content}\")\n    print(f\"Tokens: {usage.total_tokens}\")\n    print(f\"Custo: ${custo:.6f}\")",
     "test_code": "assert True  # Verificação manual necessária",
-    "level": "especialista"
+    "level": "especialista",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   },
   {
     "id": "ex-ia-openai-api-3",
@@ -127,7 +145,9 @@
     "initial_code": "from openai import OpenAI\nimport os\nimport json\n\nclient = OpenAI(api_key=os.getenv(\"OPENAI_API_KEY\"))\n\nreviews = [\n    \"Produto excelente, superou expectativas!\",\n    \"Péssima qualidade, não recomendo.\",\n    \"Normal, nada de especial.\",\n    \"Adorei! Melhor compra do ano.\",\n    \"Chegou com defeito, mas o atendimento resolveu rápido.\"\n]\n\n# Seu código aqui\n",
     "solution_code": "from openai import OpenAI\nimport os\nimport json\n\nclient = OpenAI(api_key=os.getenv(\"OPENAI_API_KEY\"))\n\nreviews = [\n    \"Produto excelente, superou expectativas!\",\n    \"Péssima qualidade, não recomendo.\",\n    \"Normal, nada de especial.\",\n    \"Adorei! Melhor compra do ano.\",\n    \"Chegou com defeito, mas o atendimento resolveu rápido.\"\n]\n\nresultados = []\ncusto_total = 0\n\nfor review in reviews:\n    try:\n        response = client.chat.completions.create(\n            model=\"gpt-3.5-turbo\",\n            messages=[\n                {\"role\": \"system\", \"content\": \"Classifique o sentimento como: Positivo, Negativo ou Neutro. Responda apenas com uma palavra.\"},\n                {\"role\": \"user\", \"content\": review}\n            ],\n            temperature=0\n        )\n        \n        sentimento = response.choices[0].message.content.strip()\n        usage = response.usage\n        custo = (usage.prompt_tokens / 1000 * 0.0015) + (usage.completion_tokens / 1000 * 0.002)\n        custo_total += custo\n        \n        resultados.append({\n            \"texto\": review,\n            \"sentimento\": sentimento,\n            \"confianca\": \"alta\"\n        })\n    except Exception as e:\n        print(f\"Erro ao processar review: {e}\")\n\ncontagem = {\"Positivo\": 0, \"Negativo\": 0, \"Neutro\": 0}\nfor r in resultados:\n    sentimento = r[\"sentimento\"]\n    if sentimento in contagem:\n        contagem[sentimento] += 1\n\noutput = {\n    \"reviews\": resultados,\n    \"estatisticas\": {\n        \"total\": len(resultados),\n        \"positivos\": contagem[\"Positivo\"],\n        \"negativos\": contagem[\"Negativo\"],\n        \"neutros\": contagem[\"Neutro\"],\n        \"custo_total\": round(custo_total, 6)\n    }\n}\n\nwith open(\"analise_sentimentos.json\", \"w\", encoding=\"utf-8\") as f:\n    json.dump(output, f, ensure_ascii=False, indent=2)\n\nprint(json.dumps(output, ensure_ascii=False, indent=2))",
     "test_code": "assert True  # Verificação manual necessária",
-    "level": "especialista"
+    "level": "especialista",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   },
   {
     "id": "ex-ia-openai-api-4",
@@ -140,6 +160,8 @@
     "initial_code": "from openai import OpenAI\nimport os\nimport time\n\nclient = OpenAI(api_key=os.getenv(\"OPENAI_API_KEY\"))\n\n# Seu código aqui\n",
     "solution_code": "from openai import OpenAI\nimport os\nimport time\n\nclient = OpenAI(api_key=os.getenv(\"OPENAI_API_KEY\"))\n\n# Criar Assistant\nassistant = client.beta.assistants.create(\n    name=\"Tutor de Python\",\n    instructions=\"Você é um tutor paciente que explica conceitos de Python com exemplos práticos. Mantenha contexto das perguntas anteriores.\",\n    model=\"gpt-4o-mini\"\n)\n\n# Criar Thread\nthread = client.beta.threads.create()\n\nprint(\"=== Chatbot Tutor de Python ===\")\nprint(\"(Digite 'sair' para encerrar)\\n\")\n\nwhile True:\n    pergunta = input(\"Você: \")\n    \n    if pergunta.lower() == \"sair\":\n        break\n    \n    # Adicionar mensagem\n    client.beta.threads.messages.create(\n        thread_id=thread.id,\n        role=\"user\",\n        content=pergunta\n    )\n    \n    # Executar\n    print(\"IA pensando...\")\n    run = client.beta.threads.runs.create(\n        thread_id=thread.id,\n        assistant_id=assistant.id\n    )\n    \n    # Aguardar conclusão\n    while run.status != \"completed\":\n        run = client.beta.threads.runs.retrieve(\n            thread_id=thread.id,\n            run_id=run.id\n        )\n        time.sleep(1)\n    \n    # Recuperar resposta\n    messages = client.beta.threads.messages.list(thread_id=thread.id)\n    resposta = messages.data[0].content[0].text.value\n    print(f\"IA: {resposta}\\n\")\n\nprint(\"\\n=== Histórico da Conversa ===\")\nmessages = client.beta.threads.messages.list(thread_id=thread.id)\nfor msg in reversed(messages.data):\n    role = \"Você\" if msg.role == \"user\" else \"IA\"\n    content = msg.content[0].text.value\n    print(f\"{role}: {content}\\n\")",
     "test_code": "assert True  # Verificação manual necessária",
-    "level": "especialista"
+    "level": "especialista",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   }
 ]

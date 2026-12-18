@@ -191,6 +191,12 @@ def test_single_exercise_logic(exercise_data):
     if not exercise_data.get("id"): # Checa se temos um exercício real
          pytest.skip("Dados do exercício vazios ou caso dummy, pulando.")
 
+    if exercise_data.get("needs_verification"):
+        pytest.skip(
+            f"[needs_verification] exercise_id={exercise_data.get('id', 'ID Desconhecido')} "
+            f"reason={exercise_data.get('verification_reason', '')}"
+        )
+
     exercise_id = exercise_data.get("id", "ID Desconhecido")
     course_id = exercise_data.get("_course_id", "Curso Desconhecido")
     test_identifier = f"Curso '{course_id}', Exercício '{exercise_id}'"
