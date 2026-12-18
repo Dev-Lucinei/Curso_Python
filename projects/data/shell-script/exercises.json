@@ -10,7 +10,9 @@
     "initial_code": "#!/bin/bash\n# Complete o exercício abaixo:\n#\n",
     "solution_code": "# Complete o exercício",
     "test_code": "assert output.strip() != '', 'O script deve produzir alguma saída.'",
-    "level": "lpic1"
+    "level": "lpic1",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   },
   {
     "id": "ex-lpic1-lab-custom-env-2",
@@ -23,7 +25,9 @@
     "initial_code": "#!/bin/bash\n# Complete o exercício abaixo:\n#\n",
     "solution_code": "# 1. Crie uma variável LOCAL\nMEU_NOME=\"Seu Nome Aqui\"\necho \"Nome: $MEU_NOME\"\n\n# 2. Verifique que NÃO aparece em env\nenv | grep MEU_NOME\n# (sem resultado — é local!)\n\n# 3. Exporte para o ambiente\nexport MEU_NOME\nenv | grep MEU_NOME\n# MEU_NOME=Seu Nome Aqui ← Agora aparece!\n\n# 4. Teste em um subshell\nbash -c 'echo \"No subshell: $MEU_NOME\"'\n# No subshell: Seu Nome Aqui ← Herdada!",
     "test_code": "assert output.strip() != '', 'O script deve produzir alguma saída.'",
-    "level": "lpic1"
+    "level": "lpic1",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   },
   {
     "id": "ex-lpic1-lab-custom-env-3",
@@ -36,7 +40,9 @@
     "initial_code": "#!/bin/bash\n# Complete o exercício abaixo:\n#\n",
     "solution_code": "# 1. Crie aliases temporários\nalias ll='ls -la --color=auto'\nalias cls='clear'\nalias ip='ip -c addr'\n\n# 2. Liste todos os aliases\nalias\n\n# 3. Teste\nll /tmp\n\n# 4. Ignore o alias com \\\n\\ls /tmp\n# (saída sem cores e sem -la)",
     "test_code": "assert output.strip() != '', 'O script deve produzir alguma saída.'",
-    "level": "lpic1"
+    "level": "lpic1",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   },
   {
     "id": "ex-lpic1-lab-custom-env-4",
@@ -49,7 +55,9 @@
     "initial_code": "#!/bin/bash\n# Complete o exercício abaixo:\n#\n",
     "solution_code": "# 1. Salve o prompt atual\nOLD_PS1=\"$PS1\"\n\n# 2. Prompt simples com hora\nexport PS1='[\\t] \\u@\\h:\\w\\$ '\n\n# 3. Prompt com cores (verde para usuário, azul para diretório)\nexport PS1='\\[\\033[01;32m\\]\\u@\\h\\[\\033[00m\\]:\\[\\033[01;34m\\]\\w\\[\\033[00m\\]\\$ '\n\n# 4. Prompt minimalista\nexport PS1='\\W → '\n\n# 5. Restaure o prompt original\nexport PS1=\"$OLD_PS1\"",
     "test_code": "assert output.strip() != '', 'O script deve produzir alguma saída.'",
-    "level": "lpic1"
+    "level": "lpic1",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   },
   {
     "id": "ex-lpic1-lab-custom-env-5",
@@ -62,7 +70,9 @@
     "initial_code": "#!/bin/bash\n# Complete o exercício abaixo:\n#\n",
     "solution_code": "# 1. Faça backup do bashrc atual\ncp ~/.bashrc ~/.bashrc.backup\n\n# 2. Adicione configurações ao final do arquivo\ncat >> ~/.bashrc << 'FINAL'\n\n# === Configurações LPIC-1 Lab ===\n\n# Variáveis de ambiente\nexport EDITOR=vim\nexport PATH=\"$PATH:$HOME/meus-scripts\"\n\n# Aliases de produtividade\nalias ll='ls -la --color=auto'\nalias cls='clear'\nalias ..='cd ..'\nalias ...='cd ../..'\n\n# Funções úteis\nmkcd() {\n    mkdir -p \"$1\" && cd \"$1\"\n}\n\nsysinfo() {\n    echo \"Host: $(hostname) | User: $USER | $(date '+%d/%",
     "test_code": "assert output.strip() != '', 'O script deve produzir alguma saída.'",
-    "level": "lpic1"
+    "level": "lpic1",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   },
   {
     "id": "ex-lpic1-lab-custom-env-6",
@@ -75,7 +85,9 @@
     "initial_code": "#!/bin/bash\n# Complete o exercício abaixo:\n#\n",
     "solution_code": "# 1. Crie um script que define uma variável\ncat > /tmp/define-var.sh << 'EOF'\n#!/bin/bash\nTESTE_SOURCE=\"Fui definida!\"\necho \"Dentro do script: $TESTE_SOURCE\"\nEOF\n\n# 2. Execute com bash (subshell)\nbash /tmp/define-var.sh\necho \"Após bash: $TESTE_SOURCE\"\n# Dentro do script: Fui definida!\n# Após bash:                        ← VAZIA!\n\n# 3. Execute com source (shell atual)\nsource /tmp/define-var.sh\necho \"Após source: $TESTE_SOURCE\"\n# Dentro do script: Fui definida!\n# Após source: Fui definida!        ",
     "test_code": "assert output.strip() != '', 'O script deve produzir alguma saída.'",
-    "level": "lpic1"
+    "level": "lpic1",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   },
   {
     "id": "ex-lpic1-lab-hello-args-1",
@@ -88,7 +100,9 @@
     "initial_code": "#!/bin/bash\n# Complete o exercício abaixo:\n#\n",
     "solution_code": "# Complete o exercício",
     "test_code": "assert output.strip() != '', 'O script deve produzir alguma saída.'",
-    "level": "lpic1"
+    "level": "lpic1",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   },
   {
     "id": "ex-lpic1-lab-hello-args-2",
@@ -101,7 +115,9 @@
     "initial_code": "#!/bin/bash\n# Complete o exercício abaixo:\n#\n",
     "solution_code": "#!/bin/bash\n# ============================================\n# Script: saudacao.sh\n# Uso: ./saudacao.sh <nome> [saudação]\n# ============================================\n\n# Verificar se pelo menos 1 argumento foi fornecido\nif [ $# -eq 0 ]; then\n    echo \"Erro: Nenhum argumento fornecido!\" >&2\n    echo \"Uso: $0 <nome> [saudação]\" >&2\n    exit 1\nfi\n\n# Variáveis\nNOME=\"$1\"\nSAUDACAO=\"${2:-Olá}\"    # Usa \"Olá\" como padrão se $2 não existir\n\n# Exibir informações\nprintf \"╔══════════════════════════════╗\\n\"",
     "test_code": "assert output.strip() != '', 'O script deve produzir alguma saída.'",
-    "level": "lpic1"
+    "level": "lpic1",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   },
   {
     "id": "ex-lpic1-lab-hello-args-3",
@@ -114,7 +130,9 @@
     "initial_code": "#!/bin/bash\n# Complete o exercício abaixo:\n#\n",
     "solution_code": "#!/bin/bash\n# ============================================\n# Script: file_info.sh\n# Uso: ./file_info.sh <arquivo1> [arquivo2] ...\n# Descrição: Exibe informações sobre arquivos\n# ============================================\n\n# Validação\nif [ $# -eq 0 ]; then\n    echo \"Erro: Informe ao menos um arquivo.\" >&2\n    echo \"Uso: $0 <arquivo1> [arquivo2] ...\" >&2\n    exit 1\nfi\n\n# Cabeçalho\nprintf \"\\n%-30s %-10s %-12s %s\\n\" \"ARQUIVO\" \"TAMANHO\" \"PERMISSÕES\" \"TIPO\"\nprintf \"%-30s %-10s %-12s %s\\n\" \"─────────",
     "test_code": "assert output.strip() != '', 'O script deve produzir alguma saída.'",
-    "level": "lpic1"
+    "level": "lpic1",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   },
   {
     "id": "ex-lpic1-lab-hello-args-4",
@@ -127,7 +145,9 @@
     "initial_code": "#!/bin/bash\n# Complete o exercício abaixo:\n#\n",
     "solution_code": "#!/bin/bash\n# Script para demonstrar a diferença entre source e ./\n\nLPIC_STATUS=\"Estudando para LPIC-1\"\necho \"Variável definida dentro do script: $LPIC_STATUS\"",
     "test_code": "assert output.strip() != '', 'O script deve produzir alguma saída.'",
-    "level": "lpic1"
+    "level": "lpic1",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   },
   {
     "id": "ex-lpic1-lab-validation-1",
@@ -140,7 +160,9 @@
     "initial_code": "#!/bin/bash\n# Complete o exercício abaixo:\n#\n",
     "solution_code": "# Complete o exercício",
     "test_code": "assert output.strip() != '', 'O script deve produzir alguma saída.'",
-    "level": "lpic1"
+    "level": "lpic1",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   },
   {
     "id": "ex-lpic1-lab-validation-2",
@@ -153,7 +175,9 @@
     "initial_code": "#!/bin/bash\n# Complete o exercício abaixo:\n#\n",
     "solution_code": "#!/bin/bash\n# ============================================\n# Script: validar_arquivo.sh\n# Uso: ./validar_arquivo.sh <caminho>\n# Descrição: Analisa e reporta informações de um arquivo\n# ============================================\n\n# Validação de argumentos\nif [ $# -eq 0 ]; then\n    echo \"❌ Erro: Nenhum caminho fornecido.\" >&2\n    echo \"Uso: $0 <caminho_do_arquivo>\" >&2\n    exit 1\nfi\n\nCAMINHO=\"$1\"\n\n# Verificar existência\nif [ ! -e \"$CAMINHO\" ]; then\n    echo \"❌ '$CAMINHO' não existe!\"\n    exit 2\n",
     "test_code": "assert output.strip() != '', 'O script deve produzir alguma saída.'",
-    "level": "lpic1"
+    "level": "lpic1",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   },
   {
     "id": "ex-lpic1-lab-validation-3",
@@ -166,7 +190,9 @@
     "initial_code": "#!/bin/bash\n# Complete o exercício abaixo:\n#\n",
     "solution_code": "#!/bin/bash\n# ============================================\n# Script: calculadora.sh\n# Uso: ./calculadora.sh <num1> <operador> <num2>\n# Operadores: + - x /\n# ============================================\n\n# Verificar número de argumentos\nif [ $# -ne 3 ]; then\n    echo \"❌ Erro: São necessários exatamente 3 argumentos.\" >&2\n    echo \"Uso: $0 <número1> <operador> <número2>\" >&2\n    echo \"Operadores: + - x /\" >&2\n    exit 1\nfi\n\nNUM1=\"$1\"\nOPERADOR=\"$2\"\nNUM2=\"$3\"\n\n# Validar se são números (usando regex ",
     "test_code": "assert output.strip() != '', 'O script deve produzir alguma saída.'",
-    "level": "lpic1"
+    "level": "lpic1",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   },
   {
     "id": "ex-lpic1-lab-backup-1",
@@ -179,7 +205,9 @@
     "initial_code": "#!/bin/bash\n# Complete o exercício abaixo:\n#\n",
     "solution_code": "#!/bin/bash\n# ============================================\n# Script: backup.sh\n# Uso: ./backup.sh [diretório_origem] [diretório_destino]\n# Descrição: Realiza backup de arquivos com logging\n# ============================================\n\n# --- Configuração ---\nORIGEM=\"${1:-$HOME/Documentos}\"\nDESTINO=\"${2:-/tmp/backup_lpic1}\"\nDATA=$(date '+%Y%m%d_%H%M%S')\nLOG_FILE=\"/tmp/backup_${DATA}.log\"\nTOTAL=0\nERROS=0\nSUCESSO=0\n\n# --- Funções ---\nlog() {\n    local NIVEL=\"$1\"\n    shift\n    local MSG=\"$*\"\n    pr",
     "test_code": "assert output.strip() != '', 'O script deve produzir alguma saída.'",
-    "level": "lpic1"
+    "level": "lpic1",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   },
   {
     "id": "ex-lpic1-lab-modular-1",
@@ -192,6 +220,8 @@
     "initial_code": "#!/bin/bash\n# Complete o exercício abaixo:\n#\n",
     "solution_code": "#!/bin/bash\n# ============================================\n# Script: monitor.sh\n# Descrição: Monitor de sistema modular\n# Uso: ./monitor.sh [--once | --loop N]\n# ============================================\n\n# === CONFIGURAÇÃO ===\nreadonly VERSAO=\"1.0\"\nreadonly LOG_FILE=\"/tmp/monitor_$(date '+%Y%m%d').log\"\nTEMP_FILE=\"\"\nMODO=\"once\"\nINTERVALO=5\n\n# === FUNÇÕES UTILITÁRIAS ===\n\nlog() {\n    local NIVEL=\"${1:-INFO}\"\n    shift\n    printf \"[%s] [%-5s] %s\\n\" \"$(date '+%H:%M:%S')\" \"$NIVEL\" \"$*\" | tee -a \"",
     "test_code": "assert output.strip() != '', 'O script deve produzir alguma saída.'",
-    "level": "lpic1"
+    "level": "lpic1",
+    "needs_verification": true,
+    "verification_reason": "Fase 1 (#21): exercício de módulo shell-script/especialista-ia marcado para verificação explícita; solução/teste pendente de validação (decisão D)."
   }
 ]

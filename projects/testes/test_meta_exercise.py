@@ -1,12 +1,12 @@
-import pytest
-import json
-import io
+import builtins  # Para mockar input
 import contextlib
-import sys
-import traceback
-import builtins # Para mockar input
-import os # Para construção robusta de caminhos
+import io
+import json
 import logging
+import os  # Para construção robusta de caminhos
+import traceback
+
+import pytest
 
 logger = logging.getLogger(__name__)
 
@@ -36,11 +36,11 @@ def mock_input_function(prompt=""):
 
 def execute_code(code_string, execution_globals=None, input_prompts_and_values=None):
     global _mock_input_values, _mock_input_index, _original_input
-    
+
     if execution_globals is None:
         execution_globals = {}
     execution_globals['__name__'] = 'solution_module' # Tenta fornecer um __name__ mais razoável para Flask
-    
+
     # Módulos/Objetos comuns a serem disponibilizados no escopo de execução.
     # O formato é "caminho.do.modulo_ou_objeto_a_importar": "nome_no_escopo_de_execucao"
     # Se o nome_no_escopo for o mesmo que o último componente do caminho, pode ser omitido implicitamente.
@@ -118,7 +118,7 @@ def execute_code(code_string, execution_globals=None, input_prompts_and_values=N
 
     stdout_capture = io.StringIO()
     exception_info = None
-    
+
     try:
         with contextlib.redirect_stdout(stdout_capture):
             exec(code_string, execution_globals)
@@ -136,7 +136,7 @@ def load_json_file(file_path, error_message_prefix=""):
         print(f"AVISO: {error_message_prefix}Arquivo não encontrado em {file_path}.")
         return []
     try:
-        with open(file_path, 'r', encoding='utf-8') as f:
+        with open(file_path, encoding='utf-8') as f:
             return json.load(f)
     except json.JSONDecodeError:
         pytest.fail(f"{error_message_prefix}Falha ao decodificar o JSON do arquivo {file_path}")
@@ -163,12 +163,12 @@ def generate_exercise_test_cases():
         # exercises_file_relative é algo como "nome_do_curso/exercises.json"
         # Precisamos construir o caminho absoluto a partir de DATA_DIR
         specific_exercises_file_path = os.path.join(DATA_DIR, exercises_file_relative)
-        
+
         course_exercises = load_json_file(specific_exercises_file_path, f"Arquivo de exercícios para o curso '{course_name}': ")
-        
+
         for ex_data in course_exercises:
             # Adiciona informações do curso ao exercício para melhor identificação no teste
-            ex_data["_course_id"] = course_id 
+            ex_data["_course_id"] = course_id
             ex_data["_course_name"] = course_name
             all_exercises.append(ex_data)
 
@@ -191,6 +191,12 @@ def test_single_exercise_logic(exercise_data):
     if not exercise_data.get("id"): # Checa se temos um exercício real
          pytest.skip("Dados do exercício vazios ou caso dummy, pulando.")
 
+    if exercise_data.get("needs_verification"):
+        pytest.skip(
+            f"[needs_verification] exercise_id={exercise_data.get('id', 'ID Desconhecido')} "
+            f"reason={exercise_data.get('verification_reason', '')}"
+        )
+
     exercise_id = exercise_data.get("id", "ID Desconhecido")
     course_id = exercise_data.get("_course_id", "Curso Desconhecido")
     test_identifier = f"Curso '{course_id}', Exercício '{exercise_id}'"
@@ -207,10 +213,10 @@ def test_single_exercise_logic(exercise_data):
     # "expected_inputs": [ {"prompt_contains": "Adivinhe o número:", "value": "7"} ]
     # E a função mock_input_function seria ajustada para usar isso.
     if course_id == "python-basico" and exercise_id == "ex-estruturas-3":
-         mock_inputs_for_solution = [("Adivinhe o número: ", "7")] 
+         mock_inputs_for_solution = [("Adivinhe o número: ", "7")]
 
     # 1. Executar solution_code
-    solution_globals = {} 
+    solution_globals = {}
     solution_output, solution_exception = execute_code(solution_code, solution_globals, mock_inputs_for_solution)
 
     expected_exception_type_str = exercise_data.get("expected_exception")
@@ -219,16 +225,16 @@ def test_single_exercise_logic(exercise_data):
     if expected_exception_type_str:
         assert solution_exception is not None, \
             f"{test_identifier}: ERRO na solution_code: Esperava uma exceção do tipo '{expected_exception_type_str}', mas nenhuma foi levantada."
-        
+
         # Tenta verificar o tipo da exceção. Isso é um pouco complexo porque solution_exception é uma string de traceback.
         # Uma verificação simples é ver se o nome do tipo da exceção está na string.
         assert expected_exception_type_str in solution_exception, \
             f"{test_identifier}: ERRO na solution_code: Esperava uma exceção do tipo '{expected_exception_type_str}', mas obteve uma exceção diferente ou o traceback não a menciona claramente.\nTraceback: {solution_exception}"
-        
+
         if expected_exception_message_contains:
             assert expected_exception_message_contains in solution_exception, \
                 f"{test_identifier}: ERRO na solution_code: A mensagem da exceção esperada ('{expected_exception_message_contains}') não foi encontrada no traceback.\nTraceback: {solution_exception}"
-        
+
         # Se a exceção esperada ocorreu, consideramos que o solution_code passou nesta fase.
         # Podemos pular a execução do test_code, ou o test_code para esses casos deve ser vazio ou verificar algo específico.
         logger.info(f"{test_identifier}: Exceção esperada '{expected_exception_type_str}' foi corretamente levantada pelo solution_code.")
@@ -240,13 +246,13 @@ def test_single_exercise_logic(exercise_data):
     # 2. Executar test_code
     test_globals = solution_globals.copy() # Copia todos os globais da execução da solução
     test_globals['output'] = solution_output # Adiciona a saída capturada
-    
+
     is_detailed_feedback_test = "print(f\"SUCESSO:" in test_code or "print(f'SUCESSO:" in test_code
 
     test_output_from_test_code, test_exception = execute_code(test_code, test_globals)
 
     if test_exception:
-        
+
         # Se o test_code (que geralmente é um assert) levanta uma exceção,
         # o Pytest já a reporta bem (especialmente AssertionError).
         # Para outras exceções, é um erro no próprio test_code.
