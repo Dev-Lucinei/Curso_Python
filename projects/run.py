@@ -22,8 +22,8 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 # Agora podemos importar o 'app' de 'projects.app'
-from projects.app import app  # Importa a instância do app e seu logger
-from projects.app import logger as app_logger
+from projects.app import app  # noqa: E402  # Importa a instância do app e seu logger
+from projects.app import logger as app_logger  # noqa: E402
 
 if __name__ == '__main__':
     # Você pode configurar o nível de log aqui se desejar,
