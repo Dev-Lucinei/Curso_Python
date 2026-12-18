@@ -9,6 +9,13 @@ dependencies = [
     "markdown>=3.7",
 ]
 
+[dependency-groups]
+dev = [
+    "pytest",
+    "hypothesis",
+    "ruff",
+]
+
 [tool.ruff]
 # Comprimento máximo de linha
 line-length = 120
