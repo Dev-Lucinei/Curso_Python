@@ -1,12 +1,12 @@
-import pytest
 import json
-from pathlib import Path
+
 from flask import Flask
 from flask.testing import FlaskClient
 
+from projects import exercise_manager, lesson_manager
+
 # Imports from your project structure, assuming conftest.py correctly sets up sys.path
-from projects.app import course_mgr as app_course_manager_instance # The global instance from app.py, aliased
-from projects import lesson_manager, exercise_manager
+from projects.app import course_mgr as app_course_manager_instance  # The global instance from app.py, aliased
 
 # Test data defined in conftest.py, re-declared here for assertion
 # In a larger setup, this might be imported from a shared module
@@ -108,21 +108,21 @@ def test_app_test_data_fixture_creates_files(app_test_data):
 def test_app_test_data_fixture_courses_content(app_test_data):
     """Tests the content of the temporary courses.json."""
     courses_file = app_test_data / 'courses.json'
-    with open(courses_file, 'r', encoding='utf-8') as f:
+    with open(courses_file, encoding='utf-8') as f:
         data = json.load(f)
     assert data == EXPECTED_TEST_COURSES_DATA, "Content of temporary courses.json does not match expected."
 
 def test_app_test_data_fixture_basic_lessons_content(app_test_data):
     """Tests the content of the temporary basic/lessons.json."""
     lessons_file = app_test_data / 'basic' / 'lessons.json'
-    with open(lessons_file, 'r', encoding='utf-8') as f:
+    with open(lessons_file, encoding='utf-8') as f:
         data = json.load(f)
     assert data == EXPECTED_TEST_BASIC_LESSONS_DATA, "Content of temporary basic/lessons.json does not match expected."
 
 def test_app_test_data_fixture_basic_exercises_content(app_test_data):
     """Tests the content of the temporary basic/exercises.json."""
     exercises_file = app_test_data / 'basic' / 'exercises.json'
-    with open(exercises_file, 'r', encoding='utf-8') as f:
+    with open(exercises_file, encoding='utf-8') as f:
         data = json.load(f)
     assert data == EXPECTED_TEST_BASIC_EXERCISES_DATA, "Content of temporary basic/exercises.json does not match expected."
 

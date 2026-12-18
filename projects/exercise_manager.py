@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Módulo para gerenciamento de dados de exercícios.
 
@@ -59,12 +58,12 @@ class ExerciseManager:
 
         # Constrói o caminho completo para o arquivo de exercícios
         full_file_path = DATA_DIR / exercises_file_path_relative
-        
+
         logger.debug(f"Tentando carregar exercícios de: {full_file_path}")
-        
+
         if full_file_path.exists() and full_file_path.is_file():
             try:
-                with open(full_file_path, 'r', encoding='utf-8') as f:
+                with open(full_file_path, encoding='utf-8') as f:
                     exercises_data = json.load(f)
                     if not isinstance(exercises_data, list):
                         logger.error(f"Formato inválido em {full_file_path}. Esperava uma lista, obteve {type(exercises_data)}. Retornando lista vazia.")
@@ -73,13 +72,13 @@ class ExerciseManager:
                     return exercises_data
             except json.JSONDecodeError as e:
                 logger.error(f"Erro de decodificação JSON ao carregar exercícios de {full_file_path}: {e}", exc_info=True)
-            except IOError as e: # Captura erros de I/O mais genéricos
+            except OSError as e: # Captura erros de I/O mais genéricos
                 logger.error(f"Erro de I/O ao carregar exercícios de {full_file_path}: {e}", exc_info=True)
             except Exception as e: # Captura qualquer outra exceção inesperada
                 logger.error(f"Erro inesperado ao carregar exercícios de {full_file_path}: {e}", exc_info=True)
         else:
             logger.warning(f"Arquivo de exercícios não encontrado ou não é um arquivo: {full_file_path}")
-            
+
         return [] # Retorna lista vazia se o arquivo não existe ou em caso de erro
 
 # Função para ser importada pelos testes e outras partes da aplicação
@@ -121,8 +120,8 @@ def get_exercise_by_id(exercise_id: str, course_id: str) -> dict | None:
         if isinstance(exercise, dict) and str(exercise.get("id")) == str(exercise_id):
             logger.debug(f"Exercício ID '{exercise_id}' encontrado no curso '{course_id}'.")
             return exercise
-            
+
     logger.warning(f"Exercício com ID '{exercise_id}' não encontrado no arquivo '{exercises_file_relative_path}' para o curso '{course_id}'.")
     return None
 
-    
+

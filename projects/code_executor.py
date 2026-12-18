@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Módulo para execução controlada de código Python.
 
@@ -10,10 +9,9 @@ bem como informações sobre exceções que possam ocorrer durante a execução.
 precisa ser executado de forma segura, como em plataformas de aprendizado
 interativo de programação ou sistemas de avaliação automática de código.
 """
-import sys
 import io
 import logging
-from contextlib import redirect_stdout, redirect_stderr
+from contextlib import redirect_stderr, redirect_stdout
 
 logger = logging.getLogger(__name__)
 
@@ -85,10 +83,10 @@ def execute_test(test_code, namespace=None):
     """
     stdout_buffer = io.StringIO()
     stderr_buffer = io.StringIO()
-    
+
     if namespace is None:
         namespace = {}
-    
+
     # Adicionar builtins necessários
     namespace.update({
         '__builtins__': __builtins__,
@@ -96,7 +94,7 @@ def execute_test(test_code, namespace=None):
         '__doc__': None,
         '__package__': None
     })
-    
+
     try:
         with redirect_stdout(stdout_buffer), redirect_stderr(stderr_buffer):
             exec(test_code, namespace)
