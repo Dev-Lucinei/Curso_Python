@@ -11,8 +11,13 @@ type Exercicio = { id: string; titulo: string; descricao: string; instrucoes: st
 type Licao = { id: string; titulo: string; descricao: string; objetivos: string[]; conceitos: string[]; conteudo: string; exemplos: { title: string; code: string; explanation: string }[] | string; resumo: string; minutos: number; exercicios: Exercicio[] };
 type Micro = { formato: string; pergunta: string; codigo?: string; opcoes: string[]; certa: string | string[]; explicacao: string };
 type Subtopico = { id: string; licao: string; titulo: string; ideia: string; conteudo: string; conceito: string; videos: Video[]; micro: Micro };
-type Capitulo = { numero: number; trilha: string; titulo: string; licoes: Licao[]; videos: Video[]; subtopicos: Subtopico[] };
+type Capitulo = { numero: number; numero_curso?: number; total_curso?: number; trilha: string; titulo: string; licoes: Licao[]; videos: Video[]; subtopicos: Subtopico[] };
 const CAPS = (dados as { capitulos: Capitulo[] }).capitulos;
+// Numeração exibida: individual por curso; os cursos de Python mantêm a
+// sequência contínua entre si. "numero" segue global/estável (chave do progresso).
+const numExibido = (c: Capitulo) => c.numero_curso ?? c.numero;
+const CURSOS = [...new Set(CAPS.map((c) => c.trilha))];
+const SIGLA: Record<string, string> = { "Python Básico": "Py1", "Python Intermediário": "Py2", "Python Avançado": "Py3", "Machine Learning": "ML", "Especialista em IA": "IA", "Git Avançado": "Git", "Shell Script LPIC-1": "Sh" };
 const ESTACOES = ["Aquecimento", "Subtópicos", "Mapa", "Cenário", "Laboratório", "Quiz de saída", "Checklist"];
 const ROTULO_MICRO: Record<string, string> = { toque: "⚡ Toque rápido", vf: "⚖️ Verdadeiro ou falso", lacuna: "🧩 Complete a lacuna", previsao: "🔮 Preveja antes de rodar", ordenar: "🔢 Toque na ordem" };
 const strip = (s: string) => s.replace(/<[^>]+>/g, "");
@@ -169,6 +174,7 @@ export function App() {
     try { const s = window.localStorage.getItem("curso-python-nav-aberta"); return s === null ? window.innerWidth > 768 : s === "1"; } catch { return true; }
   });
   const [estacao, setEstacao] = useState(1);
+  const [cursoAberto, setCursoAberto] = useState<string | null>(null);
   useEffect(() => { api.getProgress({}).then((r) => { if (r.stateJson) try { setEstado({ subFeitos: {}, posicao: {}, ...JSON.parse(r.stateJson) }); } catch { /* ignora */ } }); }, []);
   const salvar = (e: Estado) => { setEstado(e); api.saveProgress({ stateJson: JSON.stringify(e) }).catch(() => {}); };
   const cap = CAPS.find((c) => c.numero === estado.capitulo) || CAPS[0];
@@ -182,9 +188,11 @@ export function App() {
   const totalVideos = CAPS.reduce((a, c) => a + c.videos.length, 0);
   const totalSubs = CAPS.reduce((a, c) => a + c.subtopicos.length, 0);
   const exercicios = cap.licoes.flatMap((l) => l.exercicios);
-  const irCap = (n: number) => { salvar({ ...estado, capitulo: n }); setEstacao(1); if (window.innerWidth <= 768) setNavOpen(false); window.scrollTo(0, 0); };
+  const irCap = (n: number) => { salvar({ ...estado, capitulo: n }); setEstacao(1); const alvo = CAPS.find((c) => c.numero === n); if (alvo) setCursoAberto(alvo.trilha); if (window.innerWidth <= 768) setNavOpen(false); window.scrollTo(0, 0); };
   const concluir = () => salvar({ ...estado, feitos: { ...estado.feitos, [chave(estacao)]: true } });
-  let trilhaAtual = "";
+  // Acordeão: um curso aberto por vez; por padrão, o do capítulo atual.
+  const aberto = cursoAberto ?? cap.trilha;
+  const pctCurso = (trilha: string) => { const cs = CAPS.filter((c) => c.trilha === trilha); return Math.round(cs.reduce((a, c) => a + pctCap(c), 0) / cs.length); };
 
   return <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
     <div className="mx-auto flex max-w-[1500px]">
@@ -192,19 +200,26 @@ export function App() {
         <button aria-expanded={navOpen} aria-label={navOpen ? "Recolher coluna de capítulos" : "Expandir coluna de capítulos"}
           onClick={() => { const v = !navOpen; setNavOpen(v); try { window.localStorage.setItem("curso-python-nav-aberta", v ? "1" : "0"); } catch { /* ignora */ } }}
           className="mb-2 w-full rounded-lg border border-[var(--border)] px-2 py-1.5 text-sm font-semibold">{navOpen ? "« Capítulos" : "☰"}</button>
-        {CAPS.map((c) => { const nova = c.trilha !== trilhaAtual; trilhaAtual = c.trilha; return <div key={c.numero}>
-          {navOpen && nova && <p className="mt-3 px-2 text-xs font-bold uppercase tracking-wide text-[var(--dim)]">{c.trilha}</p>}
-          <button onClick={() => irCap(c.numero)} title={c.titulo}
-            className={`mt-1 w-full rounded-lg px-2 py-2 text-left text-sm ${c.numero === cap.numero ? "bg-[var(--accent)] text-[var(--on-accent)]" : "hover:bg-[var(--surface2)]"}`}>
-            {navOpen ? <><span className="font-semibold">{c.numero}. {c.titulo}</span>
+        {CURSOS.map((curso) => { const capsCurso = CAPS.filter((c) => c.trilha === curso); const expandido = aberto === curso; return <div key={curso}>
+          {navOpen
+            ? <button aria-expanded={expandido} onClick={() => setCursoAberto(expandido ? "" : curso)}
+                className="mt-3 flex w-full items-center justify-between rounded-lg px-2 py-2 text-left hover:bg-[var(--surface2)]">
+                <span className="text-xs font-bold uppercase tracking-wide">{expandido ? "▾" : "▸"} {curso}</span>
+                <span className="text-xs text-[var(--dim)]">{pctCurso(curso)}%</span></button>
+            : <button aria-expanded={expandido} title={curso} onClick={() => { setCursoAberto(curso); setNavOpen(true); try { window.localStorage.setItem("curso-python-nav-aberta", "1"); } catch { /* ignora */ } }}
+                className={`mt-2 w-full rounded-lg px-1 py-2 text-center text-xs font-bold ${expandido ? "bg-[var(--accent)] text-[var(--on-accent)]" : "hover:bg-[var(--surface2)]"}`}>{SIGLA[curso] || curso.slice(0, 3)}</button>}
+          {navOpen && expandido && capsCurso.map((c) => (
+            <button key={c.numero} onClick={() => irCap(c.numero)} title={c.titulo}
+              className={`mt-1 w-full rounded-lg px-2 py-2 text-left text-sm ${c.numero === cap.numero ? "bg-[var(--accent)] text-[var(--on-accent)]" : "hover:bg-[var(--surface2)]"}`}>
+              <span className="font-semibold">{numExibido(c)}. {c.titulo}</span>
               <span className="mt-1 block h-1.5 rounded bg-[var(--surface2)]"><span className="block h-1.5 rounded bg-[var(--green)]" style={{ width: `${pctCap(c)}%` }} /></span>
-              <span className="text-xs opacity-80">{pctCap(c)}% · {c.subtopicos.length} subtópicos · {c.videos.length} vídeos</span></>
-              : <span className="block text-center font-bold">{pctCap(c) === 100 ? "✓" : c.numero}</span>}
-          </button></div>; })}
+              <span className="text-xs opacity-80">{pctCap(c)}% · {c.subtopicos.length} subtópicos · {c.videos.length} vídeos</span>
+            </button>))}
+        </div>; })}
       </aside>
       <main className="min-w-0 flex-1 px-4 py-6 md:px-10">
         <button onClick={() => setNavOpen(true)} className="mb-3 rounded-lg border border-[var(--border)] px-3 py-1.5 text-sm font-semibold md:hidden">☰ CAPÍTULOS</button>
-        <p className="text-xs font-bold uppercase tracking-wide text-[var(--dim)]">{cap.trilha} · Capítulo {cap.numero} de {CAPS.length} · {totalAulas} aulas · {totalSubs} subtópicos · {totalVideos} vídeos no curso</p>
+        <p className="text-xs font-bold uppercase tracking-wide text-[var(--dim)]">{cap.trilha} · Capítulo {numExibido(cap)} de {cap.total_curso ?? CAPS.length} · {totalAulas} aulas · {totalSubs} subtópicos · {totalVideos} vídeos no curso</p>
         <h1 className="mt-1 font-display text-3xl font-extrabold">{cap.titulo}</h1>
         <div className="mt-4 flex flex-wrap gap-1.5">{ESTACOES.map((e, s) => (
           <button key={e} onClick={() => setEstacao(s)}
