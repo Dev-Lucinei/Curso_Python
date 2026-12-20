@@ -1,0 +1,191 @@
+[
+  {
+    "capitulo": 7,
+    "titulo": "Modularização com Python | Domine a importação de módulos",
+    "canal": "pythonando",
+    "duracao_seg": 1173,
+    "url": "https://www.youtube.com/watch?v=_bZe0sh0tCs",
+    "id": "_bZe0sh0tCs",
+    "idioma_status": "Português original (language=pt; faixa de áudio: pt)"
+  },
+  {
+    "capitulo": 7,
+    "titulo": "Como Trabalhar com Arquivos CSV no Python",
+    "canal": "Hashtag Programação",
+    "duracao_seg": 1331,
+    "url": "https://www.youtube.com/watch?v=AnJPtKLtc7o",
+    "id": "AnJPtKLtc7o",
+    "idioma_status": "PT-BR original (language=pt-BR; faixa de áudio: pt-BR)"
+  },
+  {
+    "capitulo": 7,
+    "titulo": "JSON em Python (JavaScript Object Notation) - O que é JSON e para que Serve?",
+    "canal": "Hashtag Programação",
+    "duracao_seg": 827,
+    "url": "https://www.youtube.com/watch?v=-e7Jh2Cy3Os",
+    "id": "-e7Jh2Cy3Os",
+    "idioma_status": "PT-BR original (language=pt-BR; faixa de áudio: pt-BR)"
+  },
+  {
+    "capitulo": 8,
+    "titulo": "Expressões regulares em Python - Parte 1",
+    "canal": "Otávio Miranda",
+    "duracao_seg": 943,
+    "url": "https://www.youtube.com/watch?v=wBI0yv2FG6U",
+    "id": "wBI0yv2FG6U",
+    "idioma_status": "Português original (language=pt; faixa de áudio: pt)"
+  },
+  {
+    "capitulo": 8,
+    "titulo": "Biblioteca Requests no Python [Métodos GET, POST, PATCH e DELETE]",
+    "canal": "Hashtag Programação",
+    "duracao_seg": 1747,
+    "url": "https://www.youtube.com/watch?v=IdviYZIQLlA",
+    "id": "IdviYZIQLlA",
+    "idioma_status": "Português original (language=pt; faixa de áudio: pt)"
+  },
+  {
+    "capitulo": 8,
+    "titulo": "Como fazer requisições de API com Python (na prática!)",
+    "canal": "Rocketseat",
+    "duracao_seg": 561,
+    "url": "https://www.youtube.com/watch?v=Q_dwV528MLU",
+    "id": "Q_dwV528MLU",
+    "idioma_status": "PT-BR original (language=pt-BR; faixa de áudio: en-US, pt-BR)"
+  },
+  {
+    "capitulo": 9,
+    "titulo": "PyTest - testes profissionais para seus códigos Python",
+    "canal": "Hashtag Programação",
+    "duracao_seg": 3586,
+    "url": "https://www.youtube.com/watch?v=FW-mYXr2M8w",
+    "id": "FW-mYXr2M8w",
+    "idioma_status": "PT-BR original (language=pt-BR; faixa de áudio: pt-BR)"
+  },
+  {
+    "capitulo": 9,
+    "titulo": "Try e Except no Python - Tratamento de Erros no Python",
+    "canal": "Hashtag Programação",
+    "duracao_seg": 1118,
+    "url": "https://www.youtube.com/watch?v=h01u7A3lWZY",
+    "id": "h01u7A3lWZY",
+    "idioma_status": "Português original (language=pt; faixa de áudio: pt)"
+  },
+  {
+    "capitulo": 9,
+    "titulo": "Curso Python #23 - Tratamento de Erros e Exceções",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 2261,
+    "url": "https://www.youtube.com/watch?v=xz2B3bfNjEk",
+    "id": "xz2B3bfNjEk",
+    "idioma_status": "Português original (language=pt; faixa de áudio: pt)"
+  },
+  {
+    "capitulo": 10,
+    "titulo": "Design Patterns em Python - Factory",
+    "canal": "Programador Lhama",
+    "duracao_seg": 1231,
+    "url": "https://www.youtube.com/watch?v=bPa6qDnZ-Ck",
+    "id": "bPa6qDnZ-Ck",
+    "idioma_status": "Português original (language=pt; faixa de áudio: pt)"
+  },
+  {
+    "capitulo": 10,
+    "titulo": "DECORADORES em PYTHON | Aula semanal #27",
+    "canal": "pythonando",
+    "duracao_seg": 869,
+    "url": "https://www.youtube.com/watch?v=vEDdPnbrf_0",
+    "id": "vEDdPnbrf_0",
+    "idioma_status": "Português original (language=pt; faixa de áudio: pt)"
+  },
+  {
+    "capitulo": 10,
+    "titulo": "Trilha Web | Metaprogramação em Python: metaclass e decorators - Felipe Volpone",
+    "canal": "pythonbrasil",
+    "duracao_seg": 1899,
+    "url": "https://www.youtube.com/watch?v=wdCNqoHz2uU",
+    "id": "wdCNqoHz2uU",
+    "idioma_status": "Português original (language=pt; faixa de áudio: pt)"
+  },
+  {
+    "capitulo": 11,
+    "titulo": "DSA Completo: Domine Estruturas de Dados em 60min",
+    "canal": "Augusto Galego",
+    "duracao_seg": 3474,
+    "url": "https://www.youtube.com/watch?v=TcNt1aW1OMM",
+    "id": "TcNt1aW1OMM",
+    "idioma_status": "Português original (language=pt; faixa de áudio: pt)"
+  },
+  {
+    "capitulo": 11,
+    "titulo": "Estrutura de dados e algoritmos com Python:  Pilhas e Filas",
+    "canal": "Arte Atuarial",
+    "duracao_seg": 778,
+    "url": "https://www.youtube.com/watch?v=Ey_hbtTY2no",
+    "id": "Ey_hbtTY2no",
+    "idioma_status": "Português original (language=pt; faixa de áudio: pt)"
+  },
+  {
+    "capitulo": 11,
+    "titulo": "Yield em Python - Como Funciona, Generators e Problemas de Memória",
+    "canal": "Hashtag Programação",
+    "duracao_seg": 1110,
+    "url": "https://www.youtube.com/watch?v=2wUuWcfK--8",
+    "id": "2wUuWcfK--8",
+    "idioma_status": "Português original (language=pt; faixa de áudio: pt)"
+  },
+  {
+    "capitulo": 12,
+    "titulo": "Aprenda Flask em 10min (Criar Sites em Python)",
+    "canal": "Hashtag Programação",
+    "duracao_seg": 613,
+    "url": "https://www.youtube.com/watch?v=WnaRrfqq5uw",
+    "id": "WnaRrfqq5uw",
+    "idioma_status": "Português original (language=pt; faixa de áudio: pt)"
+  },
+  {
+    "capitulo": 12,
+    "titulo": "Estrutura Básica de um Projeto em Django",
+    "canal": "Hashtag Programação",
+    "duracao_seg": 1048,
+    "url": "https://www.youtube.com/watch?v=4u0aI-90KnU",
+    "id": "4u0aI-90KnU",
+    "idioma_status": "PT-BR original (language=pt-BR; faixa de áudio: pt-BR)"
+  },
+  {
+    "capitulo": 12,
+    "titulo": "DJANGO pra quem acha que é difícil kkkkkkkk",
+    "canal": "Lan Code",
+    "duracao_seg": 2800,
+    "url": "https://www.youtube.com/watch?v=XAzVlnPDVd0",
+    "id": "XAzVlnPDVd0",
+    "idioma_status": "Português original (language=pt; faixa de áudio: pt)"
+  },
+  {
+    "capitulo": 13,
+    "titulo": "Aula sobre Computação Científica com Python - Numpy, Scipy e Matplotlib",
+    "canal": "Marcel Caraciolo",
+    "duracao_seg": 1566,
+    "url": "https://www.youtube.com/watch?v=NtQRC_z2cPs",
+    "id": "NtQRC_z2cPs",
+    "idioma_status": "Português original (language=pt; faixa de áudio: pt)"
+  },
+  {
+    "capitulo": 13,
+    "titulo": "AsyncIO e Await - Programação Assíncrona em Python",
+    "canal": "Hashtag Programação",
+    "duracao_seg": 1366,
+    "url": "https://www.youtube.com/watch?v=Pov1kt21nr8",
+    "id": "Pov1kt21nr8",
+    "idioma_status": "PT-BR original (language=pt-BR; faixa de áudio: pt-BR)"
+  },
+  {
+    "capitulo": 13,
+    "titulo": "Tkinter - Tutorial Completo de telas com Python",
+    "canal": "Hashtag Programação",
+    "duracao_seg": 7550,
+    "url": "https://www.youtube.com/watch?v=yHdZvQhSRiA",
+    "id": "yHdZvQhSRiA",
+    "idioma_status": "Português original (language=pt; faixa de áudio: pt)"
+  }
+]
