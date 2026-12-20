@@ -39,7 +39,7 @@ Uma plataforma de aprendizado interativo para Python, construída com Flask.
 
 ## Pré-requisitos
 
-- Python 3.8 ou superior
+- Python 3.11 ou superior
 - uv (gerenciador de pacotes Python - recomendado) ou pip
 - Node.js e npm (para Prettier)
 

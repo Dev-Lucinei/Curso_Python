@@ -145,7 +145,7 @@ Gerado da análise das 139 aulas/219 exercícios originais + curadoria de vídeo
 
 ## Lacunas estruturais do projeto original
 
-- **Testes**: suíte existente 279 passed, 18 failed, 33 skipped (venv limpa, só requirements.txt) — falhas concentradas em exercícios avançados que exigem numpy/pandas/sklearn/sqlalchemy/multiprocessing não declarados em requirements. **Alta**: declarar dependências de teste ou marcar skip com motivo.
+- **Testes (P0 resolvido em 2026-12-19)**: suíte completa em venv limpa do zero (`pip install -r requirements.txt` + `pytest -q`, exit 0): **297 passed, 0 failed, 34 skipped**. As 18 falhas eram: 10 por dependências não declaradas (numpy/pandas/scikit-learn/SQLAlchemy — declaradas em requirements.txt e pyproject dev, uv.lock regenerado, requires-python >=3.11; requirements.txt estava em UTF-16 e foi convertido para UTF-8), 5 bugs reais em solution_code (projeto-final intermediário/avançado com string quebrada, metaclasse rejeitando name mangling, decorator com chamada posicional vs teste, merge sort sem o termo esperado), 2 de multiprocessing (guard `__main__` + prints dos filhos fora da captura — soluções reescritas com Queue), e 1 teste de performance frágil (CV com média sub-ms; agora orçamento absoluto + warmup). Ao instalar as dependências, 2 test_code de pandas ainda falharam por fragilidade ao pandas 3 (`dtype: str` em vez de `object`) e foram corrigidos aceitando ambos. Nenhum skip novo, nenhuma asserção afrouxada sem justificativa registrada no código.
 - **ML (cap. 14–17)**: 16/18 aulas com conteúdo <1500 chars e 18/18 sem exemplos — trilha mais rasa; expandir com notebooks/exemplos executáveis. **Alta**.
 - **Especialista IA**: conteúdo longo, mas 29/37 sem exercício e 37/37 sem exemplos — prática é o gargalo. **Crítica** (mitigado pelos labs gerados).
 - **Shell/Git**: teoria boa, prática concentrada nos labs existentes; 15 aulas sem exercício. **Alta**.
@@ -155,7 +155,7 @@ Gerado da análise das 139 aulas/219 exercícios originais + curadoria de vídeo
 ## Backlog priorizado de implementação/expansão
 
 1. **P0** Exercícios autorais com teste executável para Especialista IA (29) e Shell (12), substituindo labs gerados.
-2. **P0** Corrigir suíte: dependências de teste declaradas; meta 0 falhas.
+2. ~~**P0** Corrigir suíte~~ — resolvido: 297 passed, 0 failed (ver Lacunas estruturais).
 3. **P1** Expandir ML: conteúdo + exemplo executável por aula (18).
 4. **P1** Vídeos faltantes: Pandas, Flask avançado, Git LFS PT-BR, trap/sinais, Git internals PT-BR.
 5. **P2** Executor real no laboratório (Pyodide) usando test_code original.

@@ -20,7 +20,7 @@ fi
 
 # Verificar Python
 if ! command -v python3 &> /dev/null; then
-    echo "❌ Python 3 não encontrado. Por favor, instale Python 3.8 ou superior."
+    echo "❌ Python 3 não encontrado. Por favor, instale Python 3.11 ou superior."
     exit 1
 fi
 
