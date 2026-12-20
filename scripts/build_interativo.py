@@ -60,10 +60,131 @@ def videos():
             por_cap.setdefault(int(v["capitulo"]), []).append(v)
     return por_cap
 
+# --- Subtópicos interativos -------------------------------------------------
+# Cada aula é quebrada em subtópicos curtos (pelos títulos h2/h3 do conteúdo
+# original; sem títulos, por grupos de parágrafos). Cada subtópico carrega a
+# ideia central em poucas linhas, o trecho integral do conteúdo (nada se
+# perde), o vídeo correspondente quando houver e uma microinteração de
+# formato variado com feedback imediato na interface.
+def _texto(html):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html or "")).strip()
+
+def _pedacos(licao):
+    conteudo = licao.get("conteudo", "") or ""
+    partes = re.split(r"(<h[23][^>]*>.*?</h[23]>)", conteudo, flags=re.S)
+    pedacos, titulo_atual, corpo = [], None, ""
+    def fechar():
+        if titulo_atual is not None or len(_texto(corpo)) > 80:
+            pedacos.append((titulo_atual or licao["titulo"], corpo))
+    for parte in partes:
+        m = re.match(r"<h[23][^>]*>(.*?)</h[23]>", parte, flags=re.S)
+        if m:
+            fechar(); titulo_atual, corpo = _texto(m.group(1)), ""
+        else:
+            corpo += parte
+    fechar()
+    if len(pedacos) <= 1 and len(_texto(conteudo)) > 1200:
+        # Sem títulos internos: grupos de até ~2 parágrafos por subtópico.
+        paras = re.findall(r"<p>.*?</p>|<pre>.*?</pre>|<ul>.*?</ul>", conteudo, flags=re.S)
+        if len(paras) > 2:
+            pedacos = [(licao["titulo"] + (f" — parte {i//2+1}" if i else ""),
+                        "".join(paras[i:i+2])) for i in range(0, len(paras), 2)]
+    return pedacos or [(licao["titulo"], conteudo)]
+
+def _opcoes(certa, pool, semente):
+    # Distratores dos primeiros itens do pool (conceitos do próprio capítulo),
+    # girando o ponto de partida pela semente para variar entre subtópicos.
+    janela = pool[:14]
+    outras, vistos = [], {certa.lower()}
+    for i in range(len(janela)):
+        cand = janela[(semente + i) % len(janela)] if janela else ""
+        if cand and cand.lower() not in vistos:
+            outras.append(cand); vistos.add(cand.lower())
+        if len(outras) == 3:
+            break
+    opcoes = outras + [certa]
+    pos = semente % len(opcoes)
+    opcoes.remove(certa); opcoes.insert(pos, certa)
+    return opcoes
+
+FORMATOS = ["toque", "vf", "lacuna", "previsao", "ordenar"]
+
+def _micro(formato, licao, conceito, pool, semente):
+    if formato == "vf":
+        if semente % 2 == 0:
+            return {"formato": "vf", "pergunta": f"Verdadeiro ou falso: “{conceito}” é um conceito central de {licao['titulo']}.",
+                    "opcoes": ["Verdadeiro", "Falso"], "certa": "Verdadeiro",
+                    "explicacao": f"Sim: {conceito} está entre os conceitos-chave desta aula."}
+        outro = next((c for c in pool[:14] if c.lower() != conceito.lower()), "Outro tema")
+        return {"formato": "vf", "pergunta": f"Verdadeiro ou falso: “{outro}” é o conceito central deste subtópico de {licao['titulo']}.",
+                "opcoes": ["Verdadeiro", "Falso"], "certa": "Falso",
+                "explicacao": f"Não: aqui o foco é {conceito}."}
+    if formato == "lacuna":
+        return {"formato": "lacuna", "pergunta": f"Complete: neste subtópico de {licao['titulo']}, o conceito-chave é ____.",
+                "opcoes": _opcoes(conceito, pool, semente), "certa": conceito,
+                "explicacao": f"Isso: {conceito}."}
+    if formato == "previsao":
+        exemplos = licao.get("exemplos") if isinstance(licao.get("exemplos"), list) else []
+        if exemplos:
+            ex = exemplos[semente % len(exemplos)]
+            return {"formato": "previsao", "pergunta": "Antes de rodar: qual conceito este código demonstra?",
+                    "codigo": ex.get("code", ""), "opcoes": _opcoes(conceito, pool, semente),
+                    "certa": conceito, "explicacao": ex.get("explanation", "") or f"Demonstra: {conceito}."}
+        formato = "toque"
+    if formato == "ordenar":
+        passos = [_texto(c) for c in licao.get("conceitos", [])[:3]]
+        if len(passos) == 3 and len(set(passos)) == 3:
+            embaralhados = [passos[1], passos[2], passos[0]] if semente % 2 else [passos[2], passos[0], passos[1]]
+            return {"formato": "ordenar", "pergunta": f"Toque na ordem em que estes conceitos aparecem em {licao['titulo']}:",
+                    "opcoes": embaralhados, "certa": passos,
+                    "explicacao": "Ordem da aula: " + " → ".join(passos) + "."}
+        formato = "toque"
+    return {"formato": "toque", "pergunta": f"Qual conceito é o foco deste subtópico de {licao['titulo']}?",
+            "opcoes": _opcoes(conceito, pool, semente), "certa": conceito,
+            "explicacao": f"Isso: {conceito}."}
+
+def subtopicos_do_capitulo(licoes, videos_cap, pool_conceitos, semente0):
+    # Distratores plausíveis: primeiro conceitos das outras aulas do capítulo.
+    locais = []
+    for l in licoes:
+        for c in l.get("conceitos", []):
+            t = _texto(c)
+            if t and t not in locais:
+                locais.append(t)
+    pool_conceitos = locais + [c for c in pool_conceitos if c not in locais]
+    subs = []
+    for l in licoes:
+        conceitos = [_texto(c) for c in l.get("conceitos", [])] or [l["titulo"]]
+        for j, (titulo, corpo) in enumerate(_pedacos(l)):
+            ideia = _texto(re.search(r"<p>(.*?)</p>", corpo, flags=re.S).group(1)) if "<p>" in corpo else _texto(corpo)
+            ideia = (ideia[:300] + "…") if len(ideia) > 300 else ideia
+            conceito = conceitos[j % len(conceitos)]
+            semente = semente0 + len(subs)
+            subs.append({"id": f"{l['id']}#{j}", "licao": l["titulo"], "titulo": titulo,
+                         "ideia": ideia or l.get("descricao", ""), "conteudo": corpo,
+                         "conceito": conceito, "videos": [],
+                         "micro": _micro(FORMATOS[semente % len(FORMATOS)], l, conceito, pool_conceitos, semente)})
+    # Vídeo -> subtópico de maior afinidade de palavras (penaliza subtópico
+    # que já tem vídeo, para espalhar em vez de empilhar).
+    def tokens(t):
+        return {w for w in re.findall(r"[a-zà-ÿ0-9]+", t.lower()) if len(w) > 3}
+    for v in videos_cap:
+        tv = tokens(v.get("titulo", ""))
+        melhor, melhor_pontos = None, -10**9
+        for sub in subs:
+            pontos = len(tv & tokens(sub["titulo"] + " " + sub["licao"] + " " + sub["conceito"])) * 10 - len(sub["videos"]) * 3
+            if pontos > melhor_pontos:
+                melhor, melhor_pontos = sub, pontos
+        if melhor is not None:
+            melhor["videos"].append(v)
+    return subs
+
 def main():
     aulas, exercicios = carregar()
     vids = videos()
     usados, capitulos = set(), []
+    pool_conceitos = sorted({_texto(c) for l in aulas.values() for c in l.get("key_concepts", []) if _texto(c)})
+    semente = 0
     for i, (trilha, titulo, ids) in enumerate(CAPITULOS, 1):
         licoes = []
         for lid in ids:
@@ -84,8 +205,10 @@ def main():
                          "solucao":"# "+" ".join(re.sub(r"<[^>]+>","",c) for c in l.get("key_concepts",[])[:4])+"\n# exemplo aplicado com entrada, processamento e saída conferida",
                          "teste":"","dificuldade":"aplicação"}]),
             })
+        subs = subtopicos_do_capitulo(licoes, vids.get(i, []), pool_conceitos, semente)
+        semente += len(subs)
         capitulos.append({"numero":i,"trilha":trilha,"titulo":titulo,"licoes":licoes,
-                          "videos":vids.get(i,[])})
+                          "videos":vids.get(i,[]),"subtopicos":subs})
     faltando = set(aulas) - usados
     assert not faltando, f"aulas fora dos capítulos: {faltando}"
     total_ex = sum(len(l["exercicios"]) for c in capitulos for l in c["licoes"])
@@ -93,7 +216,12 @@ def main():
     saida = {"capitulos":capitulos}
     destino = os.path.join(RAIZ,"curso-interativo/src/dados.json")
     json.dump(saida, open(destino,"w"), ensure_ascii=False)
-    print(f"{len(capitulos)} capítulos, {len(usados)} aulas, {total_ex} exercícios, {total_v} vídeos -> {destino} ({os.path.getsize(destino)//1024} KB)")
+    total_sub = sum(len(c["subtopicos"]) for c in capitulos)
+    total_micro = sum(1 for c in capitulos for s_ in c["subtopicos"] if s_["micro"])
+    total_vmap = sum(len(s_["videos"]) for c in capitulos for s_ in c["subtopicos"])
+    assert total_vmap == total_v, f"vídeos mapeados {total_vmap} != {total_v}"
+    assert total_micro == total_sub
+    print(f"{len(capitulos)} capítulos, {len(usados)} aulas, {total_ex} exercícios, {total_v} vídeos, {total_sub} subtópicos, {total_micro} microinterações, {total_vmap} vídeos mapeados -> {destino} ({os.path.getsize(destino)//1024} KB)")
 
 if __name__ == "__main__":
     main()
