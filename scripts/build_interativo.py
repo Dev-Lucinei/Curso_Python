@@ -185,7 +185,18 @@ def main():
     usados, capitulos = set(), []
     pool_conceitos = sorted({_texto(c) for l in aulas.values() for c in l.get("key_concepts", []) if _texto(c)})
     semente = 0
+    # Numeração exibida é individual por curso, exceto os cursos de Python
+    # (Básico/Intermediário/Avançado), relacionados: sequência contínua 1-13.
+    # "numero" continua global e estável: é a chave do progresso salvo.
+    def grupo(trilha):
+        return "Python" if trilha.startswith("Python ") else trilha
+    totais = {}
+    for trilha, _, _ in CAPITULOS:
+        totais[grupo(trilha)] = totais.get(grupo(trilha), 0) + 1
+    contadores = {}
     for i, (trilha, titulo, ids) in enumerate(CAPITULOS, 1):
+        contadores[grupo(trilha)] = contadores.get(grupo(trilha), 0) + 1
+        numero_curso = contadores[grupo(trilha)]
         licoes = []
         for lid in ids:
             l = aulas[lid]; usados.add(lid)
@@ -207,7 +218,8 @@ def main():
             })
         subs = subtopicos_do_capitulo(licoes, vids.get(i, []), pool_conceitos, semente)
         semente += len(subs)
-        capitulos.append({"numero":i,"trilha":trilha,"titulo":titulo,"licoes":licoes,
+        capitulos.append({"numero":i,"numero_curso":numero_curso,"total_curso":totais[grupo(trilha)],
+                          "trilha":trilha,"titulo":titulo,"licoes":licoes,
                           "videos":vids.get(i,[]),"subtopicos":subs})
     faltando = set(aulas) - usados
     assert not faltando, f"aulas fora dos capítulos: {faltando}"
