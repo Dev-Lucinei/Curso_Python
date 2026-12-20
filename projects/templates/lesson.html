@@ -20,7 +20,7 @@
         <div class="card-body">
             {% if lesson.content %}
                 <div class="lesson-content">
-                    {{ lesson.content | safe }} {# Cuidado com 'safe' se o conteúdo não for confiável #}
+                    {{ lesson.content | markdown | safe }} {# markdown sanitiza (allowlist) antes do safe #}
                 </div>
             {% else %}
                 <p>Conteúdo da lição não disponível.</p>
