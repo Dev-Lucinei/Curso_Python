@@ -12,6 +12,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "pytest",
+    "pytest-cov",
     "hypothesis",
     "ruff",
     # Exercícios avançados e seus meta-testes (projects/testes/test_meta_exercise.py)
