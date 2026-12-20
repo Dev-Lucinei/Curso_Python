@@ -1,0 +1,344 @@
+[
+  {
+    "capitulo": 14,
+    "titulo": "Machine Learning Explicado",
+    "canal": "Ciência Todo Dia",
+    "duracao_seg": 809,
+    "url": "https://www.youtube.com/watch?v=0PrOA2JK6GQ",
+    "id": "0PrOA2JK6GQ",
+    "idioma_status": "pt original verificado via yt-dlp (language=pt, faixa de áudio pt, legenda automática pt)"
+  },
+  {
+    "capitulo": 14,
+    "titulo": "A Regressão Linear  - Algoritmos de Aprendizado de Máquinas",
+    "canal": "Hashtag Programação",
+    "duracao_seg": 1889,
+    "url": "https://www.youtube.com/watch?v=A0FtfcK6Rdc",
+    "id": "A0FtfcK6Rdc",
+    "idioma_status": "pt original verificado via yt-dlp (language=pt, faixa de áudio pt, legenda automática pt)"
+  },
+  {
+    "capitulo": 14,
+    "titulo": "A Regressão Logística - Algoritmos de Aprendizado de Máquinas",
+    "canal": "Hashtag Programação",
+    "duracao_seg": 1927,
+    "url": "https://www.youtube.com/watch?v=WKvrpEa-Hl0",
+    "id": "WKvrpEa-Hl0",
+    "idioma_status": "pt-BR original verificado via yt-dlp (language=pt-BR, faixa de áudio pt-BR, legenda automática pt)"
+  },
+  {
+    "capitulo": 15,
+    "titulo": "Entenda o Algoritmo de Machine Learning Random Forest.",
+    "canal": "Stack",
+    "duracao_seg": 1045,
+    "url": "https://www.youtube.com/watch?v=jBGxiu8K11o",
+    "id": "jBGxiu8K11o",
+    "idioma_status": "pt-BR original verificado via yt-dlp (language=pt-BR, faixa de áudio pt-BR, legenda automática pt)"
+  },
+  {
+    "capitulo": 15,
+    "titulo": "CLASSIFICAÇÃO com Máquinas de Vetores de Suporte (SVM) | Machine Learning #05",
+    "canal": "Programação Dinâmica",
+    "duracao_seg": 682,
+    "url": "https://www.youtube.com/watch?v=ba7tMJZbGyA",
+    "id": "ba7tMJZbGyA",
+    "idioma_status": "pt-BR original verificado via yt-dlp (language=pt-BR, faixa de áudio pt-BR, legenda automática pt)"
+  },
+  {
+    "capitulo": 15,
+    "titulo": "Métricas de avaliação de um CLASSIFICADOR | Matriz de Confusão | Machine Learning #06",
+    "canal": "Programação Dinâmica",
+    "duracao_seg": 777,
+    "url": "https://www.youtube.com/watch?v=ePZswmBSLvc",
+    "id": "ePZswmBSLvc",
+    "idioma_status": "pt original verificado via yt-dlp (language=pt, faixa de áudio pt, legenda automática pt)"
+  },
+  {
+    "capitulo": 16,
+    "titulo": "Como funciona o algoritmo K-Means?",
+    "canal": "Meigarom | Comunidade DS",
+    "duracao_seg": 625,
+    "url": "https://www.youtube.com/watch?v=OWyWevKhM0c",
+    "id": "OWyWevKhM0c",
+    "idioma_status": "pt original verificado via yt-dlp (language=pt, faixa de áudio pt, legenda automática pt)"
+  },
+  {
+    "capitulo": 16,
+    "titulo": "Modelo Transformer | Mecanismo de atenção: Self-Attention | Deep Learning e NLP | Leonardo Ribeiro",
+    "canal": "Aprendiz do Futuro",
+    "duracao_seg": 1073,
+    "url": "https://www.youtube.com/watch?v=9pEUkg_VHqg",
+    "id": "9pEUkg_VHqg",
+    "idioma_status": "pt original verificado via yt-dlp (language=pt, faixa de áudio pt, legenda automática pt)"
+  },
+  {
+    "capitulo": 16,
+    "titulo": "Embeddings e Vector Search para IA Generativa - O que são, como gerar e usar | Samuel Matioli",
+    "canal": "DataStax Developers",
+    "duracao_seg": 744,
+    "url": "https://www.youtube.com/watch?v=ygRurMXa5uw",
+    "id": "ygRurMXa5uw",
+    "idioma_status": "pt original verificado via yt-dlp (language=pt, faixa de áudio pt, legenda automática pt)"
+  },
+  {
+    "capitulo": 17,
+    "titulo": "Introdução a Redes Neurais e Deep Learning",
+    "canal": "Didática Tech",
+    "duracao_seg": 3992,
+    "url": "https://www.youtube.com/watch?v=Z2SGE3_2Grg",
+    "id": "Z2SGE3_2Grg",
+    "idioma_status": "pt original verificado via yt-dlp (language=pt, faixa de áudio pt, legenda automática pt)"
+  },
+  {
+    "capitulo": 17,
+    "titulo": "Implicações éticas e sociais da inteligência artificial - Dora Kaufman - USP Talks #48",
+    "canal": "Canal USP",
+    "duracao_seg": 1340,
+    "url": "https://www.youtube.com/watch?v=KZGYOl5mAzs",
+    "id": "KZGYOl5mAzs",
+    "idioma_status": "pt original verificado via yt-dlp (language=pt, faixa de áudio pt, legenda automática pt)"
+  },
+  {
+    "capitulo": 18,
+    "titulo": "Introdução ao Pensamento Computacional - Como Resolver Problemas com Lógica de Computador",
+    "canal": "Boson Treinamentos",
+    "duracao_seg": 1481,
+    "url": "https://www.youtube.com/watch?v=ZkQShfZV4r4",
+    "id": "ZkQShfZV4r4",
+    "idioma_status": "pt-BR original verificado via yt-dlp (language=pt-BR, faixa de áudio pt-BR, legenda automática pt)"
+  },
+  {
+    "capitulo": 18,
+    "titulo": "Como Usar o COPILOT | Tutorial Completo para Aplicar Inteligência Artificial no seu Trabalho",
+    "canal": "SquadHub ",
+    "duracao_seg": 1071,
+    "url": "https://www.youtube.com/watch?v=iGGiwhCgpAo",
+    "id": "iGGiwhCgpAo",
+    "idioma_status": "pt-BR original verificado via yt-dlp (language=pt-BR, faixa de áudio pt-BR, legenda automática pt)"
+  },
+  {
+    "capitulo": 19,
+    "titulo": "Design de Prompt: Introdução a Engenharia de Prompt - @CursoemVideo Inteligência Artificial",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 897,
+    "url": "https://www.youtube.com/watch?v=ATp4Q4UD-c8",
+    "id": "ATp4Q4UD-c8",
+    "idioma_status": "pt-BR original verificado via yt-dlp (language=pt-BR, faixa de áudio pt-BR, legenda automática pt)"
+  },
+  {
+    "capitulo": 19,
+    "titulo": "LLM: A tecnologia por trás da IA textual - @CursoemVideo Inteligência Artificial",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 1119,
+    "url": "https://www.youtube.com/watch?v=dqTZCknuctk",
+    "id": "dqTZCknuctk",
+    "idioma_status": "pt original verificado via yt-dlp (language=pt, faixa de áudio pt, legenda automática pt)"
+  },
+  {
+    "capitulo": 20,
+    "titulo": "CRIANDO UM CHATBOT QUE APRENDE EM PYTHON SUPER LEGAL!!!",
+    "canal": "Código Logo",
+    "duracao_seg": 789,
+    "url": "https://www.youtube.com/watch?v=EhphaG6bk0M",
+    "id": "EhphaG6bk0M",
+    "idioma_status": "pt-BR original verificado via yt-dlp (language=pt-BR, faixa de áudio pt-BR, legenda automática pt)"
+  },
+  {
+    "capitulo": 20,
+    "titulo": "Como integrar Python com Claude, Gemini, ChatGPT e Qualquer IA",
+    "canal": "Hashtag Programação",
+    "duracao_seg": 1869,
+    "url": "https://www.youtube.com/watch?v=XZiJ6rYWZyw",
+    "id": "XZiJ6rYWZyw",
+    "idioma_status": "pt-BR original verificado via yt-dlp (language=pt-BR, faixa de áudio pt-BR, legenda automática pt)"
+  },
+  {
+    "capitulo": 21,
+    "titulo": "Como implementar BUSCA BINÁRIA? *Você deveria aprender isso!* | Algoritmos #10",
+    "canal": "Programação Dinâmica",
+    "duracao_seg": 1261,
+    "url": "https://www.youtube.com/watch?v=EgLE5HwRy_M",
+    "id": "EgLE5HwRy_M",
+    "idioma_status": "pt original verificado via yt-dlp (language=pt, faixa de áudio pt, legenda automática pt)"
+  },
+  {
+    "capitulo": 21,
+    "titulo": "Inteligência Artificial - Busca Informada - Heurísticas",
+    "canal": "UNIVESP",
+    "duracao_seg": 1428,
+    "url": "https://www.youtube.com/watch?v=Y9Rs90WBZb8",
+    "id": "Y9Rs90WBZb8",
+    "idioma_status": "pt original verificado via yt-dlp (language=pt, faixa de áudio pt, legenda automática pt)"
+  },
+  {
+    "capitulo": 22,
+    "titulo": "Domine o N8N em 20 MINUTOS | Aula Completa Para Iniciantes",
+    "canal": "Luciana Papini | Automação com IA",
+    "duracao_seg": 1320,
+    "url": "https://www.youtube.com/watch?v=A7QYXmZ9hA8",
+    "id": "A7QYXmZ9hA8",
+    "idioma_status": "pt-BR original verificado via yt-dlp (language=pt-BR, faixa de áudio pt-BR, legenda automática pt)"
+  },
+  {
+    "capitulo": 22,
+    "titulo": "Guia Definitivo de Automação com n8n do ZERO!",
+    "canal": "Rafaella Ballerini",
+    "duracao_seg": 1242,
+    "url": "https://www.youtube.com/watch?v=MgEfWhl2gbo",
+    "id": "MgEfWhl2gbo",
+    "idioma_status": "pt-BR original verificado via yt-dlp (language=pt-BR, faixa de áudio pt-BR, legenda automática pt)"
+  },
+  {
+    "capitulo": 22,
+    "titulo": "API do ChatGPT em 5 Minutos: Tutorial ATUALIZADO 2026 (OpenAI)",
+    "canal": "Guilherme Emanuel SEO e Automação",
+    "duracao_seg": 310,
+    "url": "https://www.youtube.com/watch?v=mZXOY6xdAYQ",
+    "id": "mZXOY6xdAYQ",
+    "idioma_status": "pt original verificado via yt-dlp (language=pt, faixa de áudio pt, legenda manual pt-BR)"
+  },
+  {
+    "capitulo": 23,
+    "titulo": "Langchain em  menos de 10 minutos",
+    "canal": "Asimov Academy",
+    "duracao_seg": 532,
+    "url": "https://www.youtube.com/watch?v=GCQl9RFns_0",
+    "id": "GCQl9RFns_0",
+    "idioma_status": "pt original verificado via yt-dlp (language=pt, faixa de áudio pt, legenda automática pt)"
+  },
+  {
+    "capitulo": 23,
+    "titulo": "Construindo um RAG próprio do ZERO",
+    "canal": "Augusto Galego",
+    "duracao_seg": 1466,
+    "url": "https://www.youtube.com/watch?v=8juRvzZg_AI",
+    "id": "8juRvzZg_AI",
+    "idioma_status": "pt original verificado via yt-dlp (language=pt, faixa de áudio pt, legenda automática pt)"
+  },
+  {
+    "capitulo": 23,
+    "titulo": "NOVA ERA dos Agentes de IA: SAIA do básico com Langgraph (Guia Prático)",
+    "canal": "Ronnald Hawk | Engenharia de IA",
+    "duracao_seg": 1226,
+    "url": "https://www.youtube.com/watch?v=9bSzZ-9eUkM",
+    "id": "9bSzZ-9eUkM",
+    "idioma_status": "pt original verificado via yt-dlp (language=pt, faixa de áudio pt, legenda automática pt)"
+  },
+  {
+    "capitulo": 24,
+    "titulo": "Como Começar na Área de IA e Garantir uma Carreira de Sucesso",
+    "canal": "Meigarom | Comunidade DS",
+    "duracao_seg": 927,
+    "url": "https://www.youtube.com/watch?v=flIPXJljv5g",
+    "id": "flIPXJljv5g",
+    "idioma_status": "pt original verificado via yt-dlp (language=pt, faixa de áudio pt, legenda automática pt)"
+  },
+  {
+    "capitulo": 24,
+    "titulo": "Como se TORNAR um ENGENHEIRO de IA em 2027 (PLANO DE AÇÃO COMPLETO!)",
+    "canal": "Anwar Hermuche | Engenheiro de IA",
+    "duracao_seg": 3107,
+    "url": "https://www.youtube.com/watch?v=xBTz8wH6bIg",
+    "id": "xBTz8wH6bIg",
+    "idioma_status": "pt original verificado via yt-dlp (language=pt, faixa de áudio pt, legenda automática pt)"
+  },
+  {
+    "capitulo": 26,
+    "titulo": "Git Rebase: Como (e Quando) Usar Corretamente",
+    "canal": "Codigo Fonte TV",
+    "duracao_seg": 854,
+    "url": "https://www.youtube.com/watch?v=M4h5nieYBXQ",
+    "id": "M4h5nieYBXQ",
+    "idioma_status": "pt original verificado via yt-dlp (language=pt, faixa de áudio pt, legenda automática pt)"
+  },
+  {
+    "capitulo": 26,
+    "titulo": "O QUE É GIT E GITHUB? - definição e conceitos importantes 1/2",
+    "canal": "Rafaella Ballerini",
+    "duracao_seg": 942,
+    "url": "https://www.youtube.com/watch?v=DqTITcMq68k",
+    "id": "DqTITcMq68k",
+    "idioma_status": "pt-BR original verificado via yt-dlp (language=pt-BR, faixa de áudio pt-BR, legenda automática pt)"
+  },
+  {
+    "capitulo": 27,
+    "titulo": "Domine branches e merge requests com GitFlow no GitLab",
+    "canal": "Código & Carreira | com Luana",
+    "duracao_seg": 2337,
+    "url": "https://www.youtube.com/watch?v=XZwFwPr5iOw",
+    "id": "XZwFwPr5iOw",
+    "idioma_status": "pt original verificado via yt-dlp (language=pt, faixa de áudio pt, legenda automática pt)"
+  },
+  {
+    "capitulo": 27,
+    "titulo": "🪝Git Hooks - Verificando a qualidade do código antes de fazer um commit",
+    "canal": "Clube Full-Stack",
+    "duracao_seg": 1078,
+    "url": "https://www.youtube.com/watch?v=6pXG-FlEpew",
+    "id": "6pXG-FlEpew",
+    "idioma_status": "pt-BR original verificado via yt-dlp (language=pt-BR, faixa de áudio pt-BR, legenda automática pt)"
+  },
+  {
+    "capitulo": 27,
+    "titulo": "[GIT] Para que serve o Submodule",
+    "canal": "Cristiano Cunha",
+    "duracao_seg": 231,
+    "url": "https://www.youtube.com/watch?v=Y3CyHkTExSY",
+    "id": "Y3CyHkTExSY",
+    "idioma_status": "pt-BR original verificado via yt-dlp (language=pt-BR, faixa de áudio pt-BR, legenda automática pt)"
+  },
+  {
+    "capitulo": 28,
+    "titulo": "Shell Scripting - Usando variáveis nos scripts - 07 - Linux",
+    "canal": "Boson Treinamentos",
+    "duracao_seg": 705,
+    "url": "https://www.youtube.com/watch?v=laFqtoKLhT0",
+    "id": "laFqtoKLhT0",
+    "idioma_status": "pt-BR original verificado via yt-dlp (language=pt-BR, faixa de áudio pt-BR, legenda automática pt)"
+  },
+  {
+    "capitulo": 28,
+    "titulo": "Seu Terminal Linux não será mais o mesmo! - Como usar Bash Aliases",
+    "canal": "Diolinux",
+    "duracao_seg": 784,
+    "url": "https://www.youtube.com/watch?v=k8SycT32-yA",
+    "id": "k8SycT32-yA",
+    "idioma_status": "pt original verificado via yt-dlp (language=pt, faixa de áudio pt, legenda manual pt)"
+  },
+  {
+    "capitulo": 29,
+    "titulo": "Shell Scripting - Estrutura de decisão condicional if then else - 13 - Linux",
+    "canal": "Boson Treinamentos",
+    "duracao_seg": 913,
+    "url": "https://www.youtube.com/watch?v=aJdJFdAeHq0",
+    "id": "aJdJFdAeHq0",
+    "idioma_status": "pt-BR original verificado via yt-dlp (language=pt-BR, faixa de áudio pt-BR, legenda automática pt)"
+  },
+  {
+    "capitulo": 29,
+    "titulo": "Shell Scripting - Estrutura de Repetição While (loop) - 20 - Linux",
+    "canal": "Boson Treinamentos",
+    "duracao_seg": 439,
+    "url": "https://www.youtube.com/watch?v=Ex1Na4jfkAs",
+    "id": "Ex1Na4jfkAs",
+    "idioma_status": "pt original verificado via yt-dlp (language=pt, faixa de áudio pt, legenda automática pt)"
+  },
+  {
+    "capitulo": 30,
+    "titulo": "Shell Scripting - Criando Funções em scripts, parte 01 - 28",
+    "canal": "Boson Treinamentos",
+    "duracao_seg": 732,
+    "url": "https://www.youtube.com/watch?v=uHgcchg2VIM",
+    "id": "uHgcchg2VIM",
+    "idioma_status": "pt original verificado via yt-dlp (language=pt, faixa de áudio pt, legenda automática pt)"
+  },
+  {
+    "capitulo": 30,
+    "titulo": "Shell Scripting - Aliases e Funções no Bash - 04 - Linux",
+    "canal": "Boson Treinamentos",
+    "duracao_seg": 928,
+    "url": "https://www.youtube.com/watch?v=cru9166Gfss",
+    "id": "cru9166Gfss",
+    "idioma_status": "pt-BR original verificado via yt-dlp (language=pt-BR, faixa de áudio pt-BR, legenda automática pt)"
+  }
+]

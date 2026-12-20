@@ -1,0 +1,226 @@
+[
+  {
+    "capitulo": 1,
+    "titulo": "Curso Python #01 - Seja um Programador",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 1747,
+    "url": "https://www.youtube.com/watch?v=S9uPNppGsGo",
+    "id": "S9uPNppGsGo"
+  },
+  {
+    "capitulo": 1,
+    "titulo": "Curso Python #03 - Instalando o Python3 e o IDLE",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 1068,
+    "url": "https://www.youtube.com/watch?v=VuKvR1J2LQE",
+    "id": "VuKvR1J2LQE"
+  },
+  {
+    "capitulo": 1,
+    "titulo": "Curso Python #04 - Primeiros comandos em Python3",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 1653,
+    "url": "https://www.youtube.com/watch?v=31llNGKWDdo",
+    "id": "31llNGKWDdo"
+  },
+  {
+    "capitulo": 2,
+    "titulo": "Curso Python #06 - Tipos Primitivos e Saída de Dados",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 1780,
+    "url": "https://www.youtube.com/watch?v=hdDHg1p3YVc",
+    "id": "hdDHg1p3YVc"
+  },
+  {
+    "capitulo": 2,
+    "titulo": "Curso Python #07 - Operadores Aritméticos",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 2424,
+    "url": "https://www.youtube.com/watch?v=Vw6gLypRKmY",
+    "id": "Vw6gLypRKmY"
+  },
+  {
+    "capitulo": 2,
+    "titulo": "Curso Python #09 - Manipulando Texto",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 2806,
+    "url": "https://www.youtube.com/watch?v=a7DH88vk2Sk",
+    "id": "a7DH88vk2Sk"
+  },
+  {
+    "capitulo": 3,
+    "titulo": "Curso Python #10 - Condições (Parte 1)",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 2085,
+    "url": "https://www.youtube.com/watch?v=K10u3XIf1-Q",
+    "id": "K10u3XIf1-Q"
+  },
+  {
+    "capitulo": 3,
+    "titulo": "Curso Python #013 - Estrutura de repetição for",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 2125,
+    "url": "https://www.youtube.com/watch?v=cL4YDtFnCt4",
+    "id": "cL4YDtFnCt4"
+  },
+  {
+    "capitulo": 3,
+    "titulo": "Curso Python #014 - Estrutura de repetição while",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 2298,
+    "url": "https://www.youtube.com/watch?v=LH6OIn2lBaI",
+    "id": "LH6OIn2lBaI"
+  },
+  {
+    "capitulo": 3,
+    "titulo": "Curso Python #15 - Interrompendo repetições while",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 2490,
+    "url": "https://www.youtube.com/watch?v=1OFp_-R2B2A",
+    "id": "1OFp_-R2B2A"
+  },
+  {
+    "capitulo": 4,
+    "titulo": "Curso Python #16 - Tuplas",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 3220,
+    "url": "https://www.youtube.com/watch?v=0LB3FSfjvao",
+    "id": "0LB3FSfjvao"
+  },
+  {
+    "capitulo": 4,
+    "titulo": "Curso Python #17 - Listas (Parte 1)",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 2416,
+    "url": "https://www.youtube.com/watch?v=N1hTsbW50eM",
+    "id": "N1hTsbW50eM"
+  },
+  {
+    "capitulo": 4,
+    "titulo": "Curso Python #17 - Listas (Parte 2)",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 2341,
+    "url": "https://www.youtube.com/watch?v=YV_JQmZNFsk",
+    "id": "YV_JQmZNFsk"
+  },
+  {
+    "capitulo": 4,
+    "titulo": "Curso Python #19 - Dicionários",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 2716,
+    "url": "https://www.youtube.com/watch?v=ZWj8o692qGY",
+    "id": "ZWj8o692qGY"
+  },
+  {
+    "capitulo": 5,
+    "titulo": "Curso Python #20 - Funções (Parte 1)",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 3127,
+    "url": "https://www.youtube.com/watch?v=ezfr9d7wd_k",
+    "id": "ezfr9d7wd_k"
+  },
+  {
+    "capitulo": 5,
+    "titulo": "Curso Python #21 - Funções (Parte 2)",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 3003,
+    "url": "https://www.youtube.com/watch?v=etjJ_4Eqrk8",
+    "id": "etjJ_4Eqrk8"
+  },
+  {
+    "capitulo": 6,
+    "titulo": "POO para Iniciantes: Guia Definitivo - Classes, Objetos, Atributos, etc - Curso Python POO: Aula 03",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 1568,
+    "url": "https://www.youtube.com/watch?v=BQsv_BkoBCU",
+    "id": "BQsv_BkoBCU"
+  },
+  {
+    "capitulo": 6,
+    "titulo": "Python Orientado a Objetos: Criando Classes e Objetos na Prática - Curso Python POO: Aula 04",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 2121,
+    "url": "https://www.youtube.com/watch?v=dJyZmwLpxnE",
+    "id": "dJyZmwLpxnE"
+  },
+  {
+    "capitulo": 6,
+    "titulo": "Herança em Python explicada como nunca fizeram - Curso Python POO: Aula 7",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 2831,
+    "url": "https://www.youtube.com/watch?v=wZT-nuBMW7o",
+    "id": "wZT-nuBMW7o"
+  },
+  {
+    "capitulo": 6,
+    "titulo": "Polimorfismo em Python: Override, Overload e Duck Typing Explicados- Curso Python POO: Aula 13",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 2493,
+    "url": "https://www.youtube.com/watch?v=qFW7s4WjNNg",
+    "id": "qFW7s4WjNNg"
+  },
+  {
+    "capitulo": 8,
+    "titulo": "Curso MySQL #01 - O que é um Banco de Dados?",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 1347,
+    "url": "https://www.youtube.com/watch?v=Ofktsne-utM",
+    "id": "Ofktsne-utM"
+  },
+  {
+    "capitulo": 8,
+    "titulo": "Curso MySQL #03 - Criando o primeiro Banco de Dados",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 1675,
+    "url": "https://www.youtube.com/watch?v=m9YPlX0fcJk",
+    "id": "m9YPlX0fcJk"
+  },
+  {
+    "capitulo": 8,
+    "titulo": "Curso MySQL #11 - SELECT (Parte 1)",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 2071,
+    "url": "https://www.youtube.com/watch?v=GaOlyL3Uv9M",
+    "id": "GaOlyL3Uv9M"
+  },
+  {
+    "capitulo": 8,
+    "titulo": "Banco de Dados com Python: Aprenda SQL do Zero  - Curso Python POO: Aula 16",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 1384,
+    "url": "https://www.youtube.com/watch?v=lmuRZRwquXg",
+    "id": "lmuRZRwquXg"
+  },
+  {
+    "capitulo": 25,
+    "titulo": "O que é Git? O que é versionamento? - Curso de Git e GitHub",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 1826,
+    "url": "https://www.youtube.com/watch?v=xEKo29OWILE",
+    "id": "xEKo29OWILE"
+  },
+  {
+    "capitulo": 25,
+    "titulo": "Instalações e configurações importantes - Curso de Git e GitHub",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 2016,
+    "url": "https://www.youtube.com/watch?v=gMh6lrXibWY",
+    "id": "gMh6lrXibWY"
+  },
+  {
+    "capitulo": 25,
+    "titulo": "Criando o primeiro Repositório - Curso de Git e GitHub",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 2061,
+    "url": "https://www.youtube.com/watch?v=5BYm7UdCrX0",
+    "id": "5BYm7UdCrX0"
+  },
+  {
+    "capitulo": 25,
+    "titulo": "Git Branches de forma fácil e com exemplo - Curso de Git e GitHub",
+    "canal": "Curso em Vídeo",
+    "duracao_seg": 2976,
+    "url": "https://www.youtube.com/watch?v=xAOBQtSVI_k",
+    "id": "xAOBQtSVI_k"
+  }
+]
